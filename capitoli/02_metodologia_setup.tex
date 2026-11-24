@@ -9,11 +9,18 @@
 \section{Introduction and objectives}
 \label{sec:val_intro}
 
-Since its introduction for the fourth AIAA CFD Drag Prediction Workshop (DPW-IV), the NASA Common Research Model (CRM) has become one of the reference configurations for the validation of CFD methods applied to transonic transport aircraft~\cite{vassberg2008}. It combines a contemporary supercritical wing, with an aspect ratio of 9 and a quarter-chord sweep angle of \SI{35}{\degree}, with a fuselage representative of a wide-body airliner, and it was designed to cruise at $M_\infty = 0.85$ with a lift coefficient $C_L = 0.5$. The geometry is publicly available and, over the years, the model has been tested in several transonic wind tunnels and simulated with a wide variety of solvers, grids and turbulence models, many of them within the DPW series. The resulting body of experimental and numerical data makes the CRM a natural starting point for this work, which moves from the steady cruise condition to the unsteady buffet regime.
+Since its introduction for the fourth AIAA CFD Drag Prediction Workshop (DPW-IV), the NASA Common Research Model (CRM), shown in Figure~\ref{fig:val_crm_iso}, has become one of the reference configurations for the validation of CFD methods applied to transonic transport aircraft~\cite{vassberg2008}. It combines a contemporary supercritical wing, with an aspect ratio of 9 and a quarter-chord sweep angle of \SI{35}{\degree}, with a fuselage representative of a wide-body airliner, and it was designed to cruise at $M_\infty = 0.85$ with a lift coefficient $C_L = 0.5$. The geometry is publicly available and, over the years, the model has been tested in several transonic wind tunnels and simulated with a wide variety of solvers, grids and turbulence models, many of them within the DPW series. The resulting body of experimental and numerical data makes the CRM a natural starting point for this work, which moves from the steady cruise condition to the unsteady buffet regime.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{fig_crm_iso}
+  \caption{Isometric view of the NASA Common Research Model in the WBT0 configuration.}
+  \label{fig:val_crm_iso}
+\end{figure}
 
 Before turning to high-fidelity simulations of buffet, however, it is necessary to verify that the numerical chain as a whole, from the computational grid to the physical model and the flow solver, gives reliable results in a simpler situation. The design cruise point is well suited to this purpose, since the flow is steady and largely attached and reference data are abundant. This chapter presents such a validation, carried out by means of steady Reynolds-Averaged Navier-Stokes (RANS) simulations of the CRM in the wing-body-tail configuration (WBT0) at $M_\infty = 0.85$ and $Re = 5\times10^{6}$, based on the mean aerodynamic chord.
 
-The work was carried out in two stages. In the first one, the computational grids generated with Ansys Fluent Meshing were assessed with the commercial solver Ansys Fluent. Relying on a well-established code at this stage made it possible to evaluate the grids and the meshing strategy on their own, by comparing the results with the experimental measurements of Rivers et al.~\cite{rivers2015} and with the numerical results of Du and Agarwal~\cite{du2017}, which were obtained with the same software. After a mesh sensitivity analysis, the reference grid was used to compare the $k$--$\omega$ and Spalart--Allmaras turbulence models and to perform an angle-of-attack sweep from \SI{0}{\degree} to \SI{3}{\degree}. Higher incidences were not considered, since the growth of shock-induced separation progressively drives the flow towards buffet, a regime that a steady RANS approach cannot describe.
+The work was carried out in two stages. In the first one, the computational grids generated with Ansys Fluent Meshing were assessed with the commercial solver Ansys Fluent. Relying on a well-established code at this stage made it possible to evaluate the grids and the meshing strategy on their own, by comparing the results with the experimental measurements of Rivers et al.~\cite{rivers2015} and with the numerical results of Du and Agarwal~\cite{du2017}, which were obtained with the same software. After a mesh sensitivity analysis, the reference grid was used to compare the $k$--$\omega$ and Spalart--Allmaras turbulence models, while an angle-of-attack sweep from \SI{0}{\degree} to \SI{3}{\degree} was performed on a slightly coarser grid of the same family. Higher incidences were not considered, since the growth of shock-induced separation progressively drives the flow towards buffet, a regime that a steady RANS approach cannot describe.
 
 In the second stage, the same grid was used to run Spalart--Allmaras simulations with STREAmS, the in-house solver developed at Sapienza University of Rome that is also employed for the high-fidelity simulations presented later in this thesis. Since the grid and the turbulence model are the same as in the Fluent computations, the differences between the two solutions can be attributed to the solver itself. The STREAmS results are compared with both the Fluent solution and the experimental data.
 
@@ -26,35 +33,6 @@ The chapter follows the same order: after the description of the test case and o
 \label{sec:val_geometry}
 
 The geometry considered in this work is the wing/body/horizontal tail configuration of the CRM with the stabiliser set at \SI{0}{\degree} incidence (WBT0), in its nominal, undeformed full-scale version~\cite{vassberg2008}, shown in Figure~\ref{fig:val_crm_iso}. The models tested in wind tunnels are scaled replicas of this geometry: the one used in the ETW and NTF campaigns has a mean aerodynamic chord of \SI{7.45}{in}, which corresponds to a scale factor of about 2.7\%~\cite{rivers2015}. Since the flow condition is defined through non-dimensional parameters, computations on the full-scale geometry and measurements on the scaled models refer to the same aerodynamic condition, as discussed in Section~\ref{sec:val_flow}.
-
-\begin{figure}[htbp]
-  \centering
-  \begin{subfigure}{0.8\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{fig_crm_iso}
-    \caption{Isometric view of the complete aircraft.}
-    \label{fig:val_crm_iso}
-  \end{subfigure}
-  \par\medskip
-  \begin{subfigure}{\linewidth}
-    \centering
-    \begin{tikzpicture}
-      \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{fig_crm_eta_stazioni}};
-      \begin{scope}[x={(img.south east)}, y={(img.north west)}]
-        \node[anchor=west, font=\footnotesize] at (0.703,0.925) {$\eta = 0.950$};
-        \node[anchor=west, font=\footnotesize] at (0.679,0.826) {$\eta = 0.846$};
-        \node[anchor=west, font=\footnotesize] at (0.623,0.597) {$\eta = 0.603$};
-        \node[anchor=west, font=\footnotesize] at (0.600,0.501) {$\eta = 0.502$};
-        \node[anchor=west, font=\footnotesize] at (0.563,0.293) {$\eta = 0.283$};
-        \node[anchor=west, font=\footnotesize] at (0.557,0.215) {$\eta = 0.201$};
-      \end{scope}
-    \end{tikzpicture}
-    \caption{Top view of the half model with the spanwise stations of the pressure measurements.}
-    \label{fig:val_crm_eta}
-  \end{subfigure}
-  \caption{The NASA Common Research Model in the WBT0 configuration.}
-  \label{fig:val_crm}
-\end{figure}
 
 Since both the configuration and the flow at zero sideslip are symmetric with respect to the vertical plane containing the fuselage axis, only half of the aircraft is simulated and a symmetry condition is imposed on that plane. Aerodynamic coefficients are therefore computed with half of the reference area, so that they correspond to those of the complete aircraft. The reference quantities are summarised in Table~\ref{tab:val_refquantities}.
 % TODO: se si calcola C_M, aggiungere: "the pitching moment is evaluated about the moment reference centre of the DPW-IV geometry" + riga in tabella
@@ -121,9 +99,26 @@ The reference cruise condition is computed at an angle of attack $\alpha = \SI{2
 
 The results are compared with two kinds of reference data: experimental measurements and numerical results from the literature. The sources used and the quantities taken from each of them are summarised in Table~\ref{tab:val_refdata}.
 
-The experimental data are taken from the work of Rivers et al.~\cite{rivers2015}, who compared the measurements obtained on the same CRM model in three facilities, the NASA Langley National Transonic Facility (NTF), the NASA Ames \SI{11}{ft} Transonic Wind Tunnel and the European Transonic Wind Tunnel (ETW), at different conditions, including the DPW4 main test case, which is the one investigated here. 
+The experimental data are taken from the work of Rivers et al.~\cite{rivers2015}, who compared the measurements obtained on the same CRM model in three facilities, the NASA Langley National Transonic Facility (NTF), the NASA Ames \SI{11}{ft} Transonic Wind Tunnel and the European Transonic Wind Tunnel (ETW), at different conditions, including the DPW-IV main test case, which is the one investigated here. 
 
 The main comparison concerns the wing pressure distributions, which describe in detail the flow at the cruise point. Among the measurements available at $M_\infty = 0.85$ and $Re = 5\times10^{6}$, the ETW data point with the lift coefficient closest to the design value was selected (run 153, point 345), corresponding to $\alpha = \SI{2.88}{\degree}$ and $C_L = 0.498$. Pressure distributions are reported for this point at six spanwise stations, $\eta = 0.201$, $0.283$, $0.502$, $0.603$, $0.846$ and $0.950$, where $\eta$ is the spanwise coordinate normalised by the semi-span (Figure~\ref{fig:val_crm_eta}), and all of them are used in the comparison; the measurement uncertainty on $C_p$ is estimated at $\pm 0.0026$~\cite{rivers2015}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{fig_crm_eta_stazioni}};
+    \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+      \node[anchor=west, font=\footnotesize] at (0.703,0.925) {$\eta = 0.950$};
+      \node[anchor=west, font=\footnotesize] at (0.679,0.826) {$\eta = 0.846$};
+      \node[anchor=west, font=\footnotesize] at (0.623,0.597) {$\eta = 0.603$};
+      \node[anchor=west, font=\footnotesize] at (0.600,0.501) {$\eta = 0.502$};
+      \node[anchor=west, font=\footnotesize] at (0.563,0.293) {$\eta = 0.283$};
+      \node[anchor=west, font=\footnotesize] at (0.557,0.215) {$\eta = 0.201$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Top view of the half model with the six spanwise stations at which the measured pressure distributions are compared with the computations.}
+  \label{fig:val_crm_eta}
+\end{figure}
 
 The same work reports the lift, drag and pitching moment coefficients measured in the three facilities as functions of the angle of attack. These data are used, first, to assess the integral coefficients at the cruise point and, secondly, as a reference for the angle-of-attack sweep. The three data sets do not coincide exactly: at $M_\infty = 0.85$, for instance, the drag measured in the NTF is 16 counts lower than that measured in the ETW~\cite{rivers2015}. The spread among the facilities is therefore taken as a practical measure of the experimental uncertainty.
 
@@ -155,7 +150,7 @@ Finally, Sclafani et al.~\cite{sclafani2010} compared the two turbulence models 
 \section{Grid generation strategy}
 \label{sec:val_grid}
 
-The computational grids were generated with Ansys Fluent Meshing (2024 R2), using the Watertight Geometry workflow. The resulting grids are hybrid and unstructured: layers of prismatic cells are extruded from the walls to resolve the boundary layer, while the rest of the domain is filled with polyhedral cells. The meshing strategy aims at refining the grid where the flow is most complex, while keeping the overall number of cells affordable. Two kinds of regions are involved: those of high surface curvature, such as the leading and trailing edges and the wing--body junction, which are handled through the surface sizing controls, and those associated with flow features that extend into the field, namely the shock on the upper surface of the wing and the wake shed by the wing and the horizontal tail, which are covered by dedicated refinement regions. This section describes the baseline grid, from which the coarser and finer grids of the mesh sensitivity analysis were derived (Section~\ref{sec:val_mesh}). The adequacy of the grid is assessed through that analysis and through the a posteriori checks of grid quality and wall resolution reported in Section~\ref{sec:val_gridquality}.
+The computational grids were generated with Ansys Fluent Meshing (2024 R2), using the Watertight Geometry workflow. The resulting grids are hybrid and unstructured: layers of prismatic cells are extruded from the walls to resolve the boundary layer, while the rest of the domain is filled with polyhedral cells. The meshing strategy aims at refining the grid where the flow is most complex, while keeping the overall number of cells affordable. Two kinds of regions are involved: those of high surface curvature, such as the leading and trailing edges and the fuselage nose, which are handled through the surface sizing controls, and those associated with flow features that extend into the field, namely the shock on the upper surface of the wing and the wake shed by the wing and the horizontal tail, which are covered by dedicated refinement regions. This section describes the baseline grid, from which the coarser grids of the mesh sensitivity analysis were derived (Section~\ref{sec:val_mesh}). The adequacy of the grid is assessed through that analysis and through the a posteriori checks of grid quality and wall resolution reported in Section~\ref{sec:val_gridquality}.
 
 \subsection{Geometry and computational domain}
 \label{sec:val_domain}
@@ -186,11 +181,27 @@ The computational domain, shown in Figure~\ref{fig:val_domain}, consists of a ha
 \label{sec:val_surfmesh}
 The surface mesh was generated with curvature-based size functions. On each surface, the local face size is chosen so that a face does not span more than a prescribed angle along a curved surface (the curvature normal angle), within the bounds set by a minimum and a maximum size; the growth rate limits the size ratio between adjacent faces, ensuring a smooth variation of the resolution. Global bounds of \SI{2}{mm} and \SI{18}{m} were set, the largest sizes being reached only on the outer boundaries of the domain.
 
-Separate sizing controls were then applied to the aircraft components, with the values reported in Table~\ref{tab:val_meshparams}. On the wing and on the horizontal tail, the curvature control concentrates the faces around the leading edge, where the radius of curvature is smallest, so as to resolve the suction peak and the strong pressure gradients that follow it, while the maximum size of \SI{50}{mm} limits the face size on the flatter regions of the upper and lower surfaces. On the fuselage, a similar control refines the nose and the after-body, while larger faces are allowed on the cylindrical central part. Along the wing--body intersection the two controls meet and the local curvature is high, so that the mesh is naturally refined in the region where the side-of-body separation develops.
+Separate sizing controls were then applied to the aircraft components, with the values reported in Table~\ref{tab:val_meshparams}. On the wing and on the horizontal tail, the curvature control concentrates the faces around the leading edge, where the radius of curvature is smallest, so as to resolve the suction peak and the strong pressure gradients that follow it, while the maximum size of \SI{50}{mm} limits the face size on the flatter regions of the upper and lower surfaces. On the fuselage, a similar control refines the nose and the after-body, while larger faces are allowed on the cylindrical central part. 
 
-The blunt trailing-edge bases of the wing and of the tail, whose mean thickness is about \SI{13}{mm}, were treated with a dedicated control, since the flow in these regions affects the development of the wake and contributes to the drag. Sizes between \SI{2}{mm} and \SI{4}{mm} were used, which place about four faces across the base thickness; this resolution was considered a reasonable compromise between the accuracy in these regions and the overall number of cells.
+The blunt trailing-edge bases of the wing and of the tail, whose mean thickness is about \SI{13}{mm}, were treated with a dedicated control, since the flow in these regions affects the development of the wake and contributes to the drag. Sizes between \SI{2}{mm} and \SI{4}{mm} were used, which place about four faces across the base thickness (Figure~\ref{fig:val_surfmesh}); this resolution was considered a reasonable compromise between the accuracy in these regions and the overall number of cells.
 
-% FIGURA (da decidere): dettagli della mesh di superficie (bordo d'attacco, bordo d'uscita, giunzione ala-fusoliera)
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{fig_mesh_radice_te}
+    \caption{Junction between the wing trailing edge and the fuselage.}
+    \label{fig:val_surf_root}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{fig_mesh_base_te}
+    \caption{Blunt trailing-edge base (lighter band) and upper surface of the wing.}
+    \label{fig:val_surf_te}
+  \end{subfigure}
+  \caption{Details of the surface mesh near the trailing edge of the wing.}
+  \label{fig:val_surfmesh}
+\end{figure}
 
 \begin{table}[htbp]
   \centering
@@ -217,7 +228,7 @@ The blunt trailing-edge bases of the wing and of the tail, whose mean thickness 
 
 \subsection{Boundary-layer and volume mesh}
 \label{sec:val_volmesh}
-Prismatic layers were grown from all the aircraft walls, including the trailing-edge bases, using the last-ratio method of Fluent Meshing, with the parameters listed in Table~\ref{tab:val_meshparams}. In this method the first-cell height, the number of layers and the transition ratio are prescribed, the latter being the ratio between the height of the last prismatic layer and the size of the first cell of the volume mesh. The growth rate of the layers is then determined locally so as to satisfy these constraints, which ensures a smooth transition from the boundary-layer mesh to the polyhedral cells of the core. Thirty layers were used, with the default transition ratio of 0.272.
+Prismatic layers were grown from all the aircraft walls, including the trailing-edge bases, using the last-ratio method of Fluent Meshing, with the parameters listed in Table~\ref{tab:val_meshparams}. In this method the first-cell height, the number of layers and the transition ratio are prescribed, the latter being the ratio between the height of the last prismatic layer and the size of the first cell of the volume mesh. The growth rate of the layers is then determined locally so as to satisfy these constraints, which ensures a smooth transition from the boundary-layer mesh to the polyhedral cells of the core (Figure~\ref{fig:val_section}). Thirty layers were used, with the default transition ratio of 0.272.
 
 The first-cell height was chosen to obtain a wall resolution of the order of $y^+ \simeq 1$, as required to integrate the turbulence models down to the wall. A first estimate was obtained from the Schlichting correlation~\cite{schlichting1979} for the skin friction of a turbulent flat plate, evaluated at the Reynolds number based on $c_\mathrm{ref}$:
 \begin{equation}
@@ -229,11 +240,65 @@ The first-cell height was chosen to obtain a wall resolution of the order of $y^
 which, for the conditions of Table~\ref{tab:val_flowconditions} and $y^+ = 1$, gives $\Delta y_1 \simeq \SI{0.037}{mm}$. Preliminary computations with this value returned values of $y^+$ well below unity over most of the surface. Since such a fine resolution is not required by the turbulence models and increases the aspect ratio of the near-wall cells, which can slow down the convergence of the simulations, the first-cell height was doubled to \SI{0.074}{mm}. With this value, $y^+$ remains of the order of unity over most of the walls and below 2 on almost all of the wall faces, as discussed in Section~\ref{sec:val_gridquality}.
 
 The rest of the domain was filled with polyhedral cells, with a growth rate of 1.2 and a maximum size of \SI{24}{m}, reached far from the aircraft.
-% FIGURA (da decidere): sezione dell'ala con i prismi e la transizione ai poliedri
 
-Two bodies of influence were used to control the cell size away from the walls. The first is a box enclosing the wing, \SI{28.5}{m} long, \SI{27.7}{m} wide in the spanwise direction and \SI{11.2}{m} high, inside which the cell size is limited to \SI{200}{mm}; its purpose is to resolve the supersonic region on the upper surface of the wing and the shock that terminates it. The second is a larger box, \SI{250.3}{m} long, \SI{40.0}{m} wide and \SI{28.3}{m} high, with a cell size of \SI{500}{mm}. It encloses the whole aircraft and extends far downstream, so as to refine with a uniform cell size the flow field around the aircraft and its entire wake, including the region behind the fuselage after-body.
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{\linewidth}
+    \centering
+    \includegraphics[width=0.9\linewidth]{fig_sez_intera}
+    \caption{Wing section.}
+    \label{fig:val_sec_full}
+  \end{subfigure}
+  \par\medskip
+  \begin{subfigure}{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{fig_sez_strato}
+    \caption{Prismatic layers and transition to the polyhedral cells.}
+    \label{fig:val_sec_bl}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{fig_sez_te}
+    \caption{Blunt trailing edge.}
+    \label{fig:val_sec_te}
+  \end{subfigure}
+  \caption{Volume mesh on the plane $\eta = 0.502$ around the wing section.}
+  \label{fig:val_section}
+\end{figure}
 
-% FIGURA (da decidere): piano con i due livelli di raffinamento dei BOI
+Two bodies of influence were used to control the cell size away from the walls (Figure~\ref{fig:val_boi}). The first is a box enclosing the wing, \SI{28.5}{m} long, \SI{27.7}{m} wide in the spanwise direction and \SI{11.2}{m} high, inside which the cell size is limited to \SI{200}{mm}; its purpose is to resolve the supersonic region on the upper surface of the wing and the shock that terminates it. The second is a larger box, \SI{250.3}{m} long, \SI{40.0}{m} wide and \SI{28.3}{m} high, with a cell size of \SI{500}{mm}. It encloses the whole aircraft and extends far downstream, so as to refine with a uniform cell size the flow field around the aircraft and its entire wake, including the region behind the fuselage after-body.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{0.49\linewidth}
+    \centering
+    \begin{tikzpicture}
+      \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{fig_boi_dominio}};
+      \begin{scope}[x={(img.south east)}, y={(img.north west)},
+                    lab/.style={font=\scriptsize, fill=white, fill opacity=0.8, text opacity=1, rounded corners=1pt, inner sep=1.5pt}]
+        \node[lab] (w) at (0.50,0.30) {Wake region};
+        \draw[-latex, thin] (w.north) -- (0.50,0.475);
+      \end{scope}
+    \end{tikzpicture}
+    \caption{Whole domain.}
+    \label{fig:val_boi_domain}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.49\linewidth}
+    \centering
+    \begin{tikzpicture}
+      \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{fig_boi_ala}};
+      \begin{scope}[x={(img.south east)}, y={(img.north west)},
+                    lab/.style={font=\scriptsize, fill=white, fill opacity=0.8, text opacity=1, rounded corners=1pt, inner sep=1.5pt}]
+        \node[lab] at (0.50,0.66) {Wing region, \SI{200}{mm}};
+        \node[lab] at (0.22,0.75) {Wake region, \SI{500}{mm}};
+      \end{scope}
+    \end{tikzpicture}
+    \caption{Region around the wing.}
+    \label{fig:val_boi_wing}
+  \end{subfigure}
+  \caption{Volume mesh on the plane $\eta = 0.502$, showing the two bodies of influence.}
+  \label{fig:val_boi}
+\end{figure}
 
 The resulting baseline grid contains about $27.6 \times 10^{6}$ cells.
 
@@ -241,20 +306,95 @@ The resulting baseline grid contains about $27.6 \times 10^{6}$ cells.
 \label{sec:val_gridquality}
 The quality of the baseline grid was assessed with the metrics provided by Fluent. The orthogonal quality, which ranges from 0 for the worst cells to 1 for the best ones, has a minimum of 0.025 and an average of 0.92, while the Fluent documentation recommends a minimum above 0.01~\cite{fluent2024}. Only 534 cells, about 0.002\% of the total, have an orthogonal quality below 0.075, and the lowest value is found at the aft end of the fuselage, where the after-body closes on the symmetry plane. On the surface mesh the average skewness is 0.008, and values above 0.9 are limited to about thirty isolated faces, with a maximum of 0.96. The maximum aspect ratio, of about 2500, is found inside the prismatic layers near the wing--body junction. Such values are expected in the boundary-layer mesh, given the small first-cell height and the size of the surface faces, and the short side of these cells is normal to the wall, along the direction of the largest gradients.
 
-The wall resolution was checked a posteriori on the SST $k$--$\omega$ solution at cruise conditions. The area-weighted average of $y^+$ is 0.89 on the wing, 0.82 on the fuselage and 0.95 on the horizontal tail, and about 0.45 on the trailing-edge bases. On more than 99.9\% of the wall faces $y^+$ is below 2, and its maximum is about 2.4 on both the wing and the tail. The only exception is a single face at the aft end of the fuselage, at the same location as the minimum orthogonal quality, where $y^+$ reaches about 20; being limited to one face, it has a negligible effect on the integrated quantities. The highest values are found close to the leading edges, where the flow accelerates and the wall shear stress is largest, and the lowest ones on the upper surface of the wing downstream of the shock and near the trailing edges, where the skin friction decreases. The grid therefore provides the wall resolution of the order of unity targeted in Section~\ref{sec:val_volmesh}.
+The wall resolution was checked a posteriori on the SST $k$--$\omega$ solution at cruise conditions (Figure~\ref{fig:val_yplus}). The area-weighted average of $y^+$ is 0.89 on the wing, 0.82 on the fuselage and 0.95 on the horizontal tail, and about 0.45 on the trailing-edge bases. On more than 99.9\% of the wall faces $y^+$ is below 2, and its maximum is about 2.4 on both the wing and the tail. The only exception is a single face at the aft end of the fuselage, at the same location as the minimum orthogonal quality, where $y^+$ reaches about 20; being limited to one face, it has a negligible effect on the integrated quantities. The highest values are found close to the leading edges, where the flow accelerates and the wall shear stress is largest, and the lowest ones on the upper surface of the wing downstream of the shock and near the trailing edges, where the skin friction decreases. The grid therefore provides the wall resolution of the order of unity targeted in Section~\ref{sec:val_volmesh}.
 
-% FIGURA (da decidere): contour di y+ su ala, fusoliera e coda
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{fig_yplus_alto}};
+    \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+      \node[anchor=south, font=\small] at (0.030,0.81) {$y^+$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Wall $y^+$ on the half model at the cruise condition, seen from above (SST $k$--$\omega$ solution). The colour scale is limited to $y^+ = 2$, so that the few faces above this value appear in red.}
+  \label{fig:val_yplus}
+\end{figure}
 
 \section{Numerical setup}
 \label{sec:val_setup}
-% TODO: solver density/pressure-based, schemi, k-omega (SST?),
-%       condizioni al contorno, inizializzazione, criteri di convergenza.
-% TODO: giustificazione di alpha fissato invece di CL fissato.
+
+The steady RANS computations were performed with Ansys Fluent 2024 R2 in double precision. The compressible Reynolds-averaged Navier--Stokes equations, together with the energy equation, are solved with the pressure-based solver, using the coupled algorithm in its pseudo-transient formulation. The main settings are summarised in Table~\ref{tab:val_setup}.
+
+Air is treated as a calorically perfect gas, with $c_p = \SI{1006.43}{J/(kg.K)}$. The dynamic viscosity is evaluated using Sutherland's law, Eq.~\eqref{eq:val_sutherland}, with the same coefficients used to define the freestream state, while the thermal conductivity is kept constant at the default value of \SI{0.0242}{W/(m.K)}. 
+
+Turbulence is modelled with the SST $k$--$\omega$ model, which is used for all the computations of this chapter except those of Section~\ref{sec:val_turb}, where it is replaced by the Spalart--Allmaras model. Both models are used in their standard formulation.
+% TODO: aggiungere il rimando al capitolo di teoria in cui sono descritti i modelli di turbolenza
+
+A pressure far-field condition is imposed on the upstream cap and on the lateral surface of the domain, with the freestream Mach number, static pressure and static temperature of Table~\ref{tab:val_flowconditions}. The angle of attack is introduced through the direction of the freestream velocity, whose components along $x$ and $z$ are $\cos\alpha$ and $\sin\alpha$, so that the geometry of the aircraft does not change when the incidence is varied. A pressure-outlet condition is applied on the outlet, with the static pressure equal to the freestream value. The freestream turbulence is specified through a turbulence intensity of 5\% and a ratio of 10 between the turbulent and the molecular viscosity, as in the standard settings of the code. A symmetry condition is applied on the plane $y = 0$, and all the aircraft walls, including the trailing-edge bases, are treated as adiabatic no-slip walls. The operating pressure is set to zero, so that all the pressures imposed at the boundaries are absolute values.
+
+The convective terms of all the equations are discretised with second-order upwind schemes, and a second-order scheme is used for the pressure. The flow field is initialised with the hybrid initialisation available in Fluent. The computations were advanced until the lift and drag coefficients, monitored during the iterations, had settled to constant values. For the baseline computation at cruise conditions with the SST $k$--$\omega$ model, this required about 800 iterations, during which the scaled residuals of all the equations decreased by at least eight orders of magnitude. The computations were run in parallel on workstations with 12 to 30 cores.
+
+The aerodynamic coefficients are obtained by integrating the pressure and the viscous stresses over the aircraft walls, and are made non-dimensional with the freestream conditions of Table~\ref{tab:val_flowconditions} and the reference quantities of Table~\ref{tab:val_refquantities}, using half of the reference area as discussed in Section~\ref{sec:val_geometry}. Since the pressure and viscous contributions are integrated separately, the drag coefficient can also be split into its pressure and friction parts. Likewise, the pressure coefficient is defined with respect to the freestream static and dynamic pressures, $C_p = (p - p_\infty)/(\tfrac{1}{2}\rho_\infty U_\infty^2)$.
+% TODO C_M: indicare il centro dei momenti quando il coefficiente di momento sara' calcolato
+
+\begin{table}[htbp]
+  \centering
+  \caption{Main settings of the Fluent computations.}
+  \label{tab:val_setup}
+  \small
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{8.4cm}}
+    \hline
+    Item & Setting \\
+    \hline
+    Solver & Ansys Fluent 2024 R2, steady, pressure-based, coupled algorithm, pseudo-transient formulation, double precision \\[2pt]
+    Turbulence model & SST $k$--$\omega$ (Spalart--Allmaras in Section~\ref{sec:val_turb}), fully turbulent \\[2pt]
+    Gas model & Calorically perfect gas, $c_p = \SI{1006.43}{J/(kg.K)}$, Sutherland's law for $\mu$, constant thermal conductivity \SI{0.0242}{W/(m.K)} \\[2pt]
+    Spatial discretisation & Second-order upwind for density, momentum, energy and turbulence quantities; second order for pressure \\[2pt]
+    Upstream cap and lateral surface & Pressure far field: $M_\infty$, $p_\infty$, $T_\infty$, flow direction $(\cos\alpha, 0, \sin\alpha)$, turbulence intensity 5\%, viscosity ratio 10 \\[2pt]
+    Outlet & Pressure outlet, $p = p_\infty$ \\[2pt]
+    Plane $y = 0$ & Symmetry \\[2pt]
+    Aircraft walls & No-slip, adiabatic \\[2pt]
+    Initialisation & Hybrid \\
+    \hline
+  \end{tabular}
+\end{table}
 
 \section{Mesh sensitivity analysis}
 \label{sec:val_mesh}
-% TODO: tabella famiglia di griglie (n. celle, y+, ...),
-%       CL/CD/CM vs N^{-2/3}, eventuale Richardson/GCI, mesh scelta.
+
+The sensitivity of the solution to the grid resolution was assessed on a family of four grids, obtained from the baseline grid of Section~\ref{sec:val_grid} by coarsening it in a systematic way. At each level, all the sizes of the surface controls of the wing, the horizontal tail and the fuselage were multiplied by 1.25, and the cell sizes of the two bodies of influence were increased by approximately the same factor. The trailing-edge control was kept unchanged in all the grids, since it could not be modified without compromising the generation of the mesh, and the prism-layer parameters were also kept constant, so as to obtain the same wall resolution, in terms of $y^+$, on all the grids. The analysis therefore addresses the resolution of the surfaces and of the flow field around the aircraft, but not that of the boundary layer in the wall-normal direction or of the trailing-edge bases. A finer grid could not be obtained by reducing the sizes further by the same factor, since the surface mesher failed to satisfy the resulting curvature constraints, so that the baseline is the finest grid of the family. The main parameters of the four grids are listed in Table~\ref{tab:val_gridfamily}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Grid family of the sensitivity analysis and integral coefficients at $\alpha = \SI{2.38}{\degree}$ (SST $k$--$\omega$). The size factor is applied to the surface controls of the wing, tail and fuselage and, approximately, to the two refinement regions; the trailing-edge control and the prism layers are the same for all the grids.}
+  \label{tab:val_gridfamily}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lccccccc}
+    \hline
+    Grid & \begin{tabular}[c]{@{}c@{}}Cells\\($10^6$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}Size\\factor\end{tabular} & \begin{tabular}[c]{@{}c@{}}Wing and\\tail (mm)\end{tabular} & \begin{tabular}[c]{@{}c@{}}Wing\\region (mm)\end{tabular} & \begin{tabular}[c]{@{}c@{}}Wake\\region (mm)\end{tabular} & $C_L$ & \begin{tabular}[c]{@{}c@{}}$C_D$\\(counts)\end{tabular} \\
+    \hline
+    Very coarse & 13.0 & 1.95 & 11.7--97.5 & 400 & 1000 & 0.5005 & 279.7 \\
+    Coarse      & 16.0 & 1.56 & 9.36--78   & 320 & 800  & 0.5009 & 279.1 \\
+    Medium      & 20.0 & 1.25 & 7.5--62.5  & 250 & 640  & 0.5006 & 278.5 \\
+    Baseline    & 27.6 & 1    & 6--50      & 200 & 500  & 0.4993 & 277.6 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:val_gridfamily} also reports the lift and drag coefficients computed at $\alpha = \SI{2.38}{\degree}$ with the SST $k$--$\omega$ model on each grid, and Figure~\ref{fig:val_meshconv} shows them as functions of the number of cells. The drag coefficient decreases monotonically as the grid is refined, from 279.7 counts on the coarsest grid to 277.6 counts on the baseline, one drag count corresponding to $\Delta C_D = 10^{-4}$. The variation between successive grids is below one count, and the trend is regular, with no oscillations.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_mesh_conv}
+  \caption{Lift (a) and drag (b) coefficients at $\alpha = \SI{2.38}{\degree}$ as functions of the number of cells, for the four grids of the family (SST $k$--$\omega$).}
+  \label{fig:val_meshconv}
+\end{figure}
+
+The lift coefficient does not vary monotonically: it increases slightly from the coarsest to the coarse grid and then decreases, the largest variation being found between the medium and the baseline grids. All the values, however, lie within 0.3\% of the baseline value, $C_L = 0.4993$. With the lift slope obtained in the angle-of-attack sweep of Section~\ref{sec:val_alpha}, about 0.15 per degree, this spread corresponds to a change in incidence of about \SI{0.01}{\degree}, much smaller than the standard deviation of the angle of attack at $C_L = 0.5$ among the DPW-IV solutions, about \SI{0.08}{\degree}~\cite{morrison2010}.
+% TODO: confronto delle distribuzioni di Cp tra le mesh (eta = 0.283, 0.502, 0.846) quando saranno disponibili le esportazioni
+
+On the basis of these results, the baseline grid is used for all the computations at cruise conditions presented in the following sections, including the comparisons between the turbulence models and between Fluent and STREAmS. Over the whole family the drag coefficient changes by about two counts and the lift coefficient by less than 0.3\%, and between the medium and the baseline grids the change in drag is below one count. These variations are well below both the scatter of the DPW-IV solutions, about six counts, and the differences among the wind tunnels discussed in Section~\ref{sec:val_refdata}, so that the integral coefficients of the baseline grid can be considered independent of the grid resolution for the purposes of this validation. The angle-of-attack sweep of Section~\ref{sec:val_alpha}, which requires a larger number of computations, was instead performed on the medium grid, whose integral coefficients differ from those of the baseline by less than one count in drag and by about 0.3\% in lift.
 
 \section{Validation at cruise conditions}
 \label{sec:val_cruise}
