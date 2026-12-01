@@ -34,8 +34,7 @@ The chapter follows the same order: after the description of the test case and o
 
 The geometry considered in this work is the wing/body/horizontal tail configuration of the CRM with the stabiliser set at \SI{0}{\degree} incidence (WBT0), in its nominal, undeformed full-scale version~\cite{vassberg2008}, shown in Figure~\ref{fig:val_crm_iso}. The models tested in wind tunnels are scaled replicas of this geometry: the one used in the ETW and NTF campaigns has a mean aerodynamic chord of \SI{7.45}{in}, which corresponds to a scale factor of about 2.7\%~\cite{rivers2015}. Since the flow condition is defined through non-dimensional parameters, computations on the full-scale geometry and measurements on the scaled models refer to the same aerodynamic condition, as discussed in Section~\ref{sec:val_flow}.
 
-Since both the configuration and the flow at zero sideslip are symmetric with respect to the vertical plane containing the fuselage axis, only half of the aircraft is simulated and a symmetry condition is imposed on that plane. Aerodynamic coefficients are therefore computed with half of the reference area, so that they correspond to those of the complete aircraft. The reference quantities are summarised in Table~\ref{tab:val_refquantities}.
-% TODO: se si calcola C_M, aggiungere: "the pitching moment is evaluated about the moment reference centre of the DPW-IV geometry" + riga in tabella
+Since both the configuration and the flow at zero sideslip are symmetric with respect to the vertical plane containing the fuselage axis, only half of the aircraft is simulated and a symmetry condition is imposed on that plane. Aerodynamic coefficients are therefore computed with half of the reference area, so that they correspond to those of the complete aircraft. The reference quantities are summarised in Table~\ref{tab:val_refquantities}, together with the moment reference centre specified for the CRM~\cite{vassberg2008}, about which the pitching moment is evaluated.
 
 \begin{table}[htbp]
   \centering
@@ -48,8 +47,11 @@ Since both the configuration and the flow at zero sideslip are symmetric with re
     Reference area, $S_\mathrm{ref}$ & \SI{594720}{in^2} & \SI{383.69}{m^2} \\
     Half-model reference area, $S_\mathrm{ref}/2$ & \SI{297360}{in^2} & \SI{191.845}{m^2} \\
     Mean aerodynamic chord, $c_\mathrm{ref}$ & \SI{275.8}{in} & \SI{7.005}{m} \\
-    Wing span, $b$ & \SI{2313.4}{in} & \SI{58.76}{m} \\
+    Wing span, $b$ & \SI{2313.5}{in} & \SI{58.76}{m} \\
     Aspect ratio, $AR$ & \multicolumn{2}{c}{9.0} \\
+    Moment reference centre, $x_\mathrm{ref}$ & \SI{1325.90}{in} & \SI{33.678}{m} \\
+    Moment reference centre, $y_\mathrm{ref}$ & \SI{468.75}{in} & \SI{11.906}{m} \\
+    Moment reference centre, $z_\mathrm{ref}$ & \SI{177.95}{in} & \SI{4.520}{m} \\
     \hline
   \end{tabular}
 \end{table}
@@ -120,7 +122,7 @@ The main comparison concerns the wing pressure distributions, which describe in 
   \label{fig:val_crm_eta}
 \end{figure}
 
-The same work reports the lift, drag and pitching moment coefficients measured in the three facilities as functions of the angle of attack. These data are used, first, to assess the integral coefficients at the cruise point and, secondly, as a reference for the angle-of-attack sweep. The three data sets do not coincide exactly: at $M_\infty = 0.85$, for instance, the drag measured in the NTF is 16 counts lower than that measured in the ETW~\cite{rivers2015}. The spread among the facilities is therefore taken as a practical measure of the experimental uncertainty.
+The same work reports the lift, drag and pitching moment coefficients measured in the three facilities as functions of the angle of attack. These data are used, first, to assess the integral coefficients at the cruise point and, secondly, as a reference for the angle-of-attack sweep. The three data sets do not coincide exactly: at $M_\infty = 0.85$, the drag measured in the NTF is up to 16 counts lower than that measured in the ETW at the same incidence~\cite{rivers2015}, and at $C_L = 0.5$ the three facilities differ by about ten counts. The spread among the facilities is therefore taken as a practical measure of the experimental uncertainty.
 
 The experimental lift coefficient is reached at an angle of attack about half a degree higher than in the computations. For this reason the pressure distributions are compared at matched lift coefficient rather than at matched incidence, which is also the criterion followed in~\cite{rivers2015} to compare data from different facilities. The difference in incidence reflects effects that are present in the experiment but not in the simulations, such as the deformation of the wing under load, which was measured during the tests, and the interference of the model support, for which the published data were not corrected~\cite{rivers2015}; this point is discussed further in Section~\ref{sec:val_cruise}.
 
@@ -138,9 +140,9 @@ Finally, Sclafani et al.~\cite{sclafani2010} compared the two turbulence models 
     Source & Type & Data used & Section \\
     \hline
     Rivers et al.~\cite{rivers2015}, ETW run 153, point 345 & Experimental & $C_p$ at six spanwise stations ($\alpha = \SI{2.88}{\degree}$, $C_L = 0.498$) & \ref{sec:val_cruise} \\[2pt]
-    Rivers et al.~\cite{rivers2015}, NTF, Ames and ETW & Experimental & $C_L$, $C_D$ and $C_M$ versus $\alpha$ & \ref{sec:val_cruise}, \ref{sec:val_alpha} \\[2pt]
+    Rivers et al.~\cite{rivers2015}, NTF, Ames and ETW & Experimental & $C_L$, $C_D$ and $C_M$ versus $\alpha$; wing twist & \ref{sec:val_cruise}, \ref{sec:val_alpha} \\[2pt]
     DPW-IV~\cite{vassberg2010,morrison2010} & Numerical, workshop ensemble & $\alpha$ at $C_L = 0.5$, $C_D$ (pressure and friction), $C_M$; lift curves and polars & \ref{sec:val_mesh}, \ref{sec:val_cruise}, \ref{sec:val_alpha} \\[2pt]
-    Du and Agarwal~\cite{du2017} & Numerical, Fluent (SA, SST) & $C_L$ and $C_D$ versus $\alpha$, drag polar & \ref{sec:val_cruise}, \ref{sec:val_turb}, \ref{sec:val_alpha} \\[2pt]
+    Du and Agarwal~\cite{du2017} & Numerical, Fluent (SA, SST) & $\alpha$ at $C_L = 0.5$; $C_p$ at $\eta = 0.502$ and $0.846$; $C_L$ and $C_D$ versus $\alpha$ & \ref{sec:val_cruise}, \ref{sec:val_turb}, \ref{sec:val_alpha} \\[2pt]
     % PROVVISORIO: riga Sclafani et al.
     Sclafani et al.~\cite{sclafani2010} & Numerical, CFL3D and OVERFLOW (SA, SST) & Effect of the turbulence model on shock position, $C_D$, $\alpha$ and $C_p$ & \ref{sec:val_turb} \\
     \hline
@@ -334,8 +336,7 @@ A pressure far-field condition is imposed on the upstream cap and on the lateral
 
 The convective terms of all the equations are discretised with second-order upwind schemes, and a second-order scheme is used for the pressure. The flow field is initialised with the hybrid initialisation available in Fluent. The computations were advanced until the lift and drag coefficients, monitored during the iterations, had settled to constant values. For the baseline computation at cruise conditions with the SST $k$--$\omega$ model, this required about 800 iterations, during which the scaled residuals of all the equations decreased by at least eight orders of magnitude. The computations were run in parallel on workstations with 12 to 30 cores.
 
-The aerodynamic coefficients are obtained by integrating the pressure and the viscous stresses over the aircraft walls, and are made non-dimensional with the freestream conditions of Table~\ref{tab:val_flowconditions} and the reference quantities of Table~\ref{tab:val_refquantities}, using half of the reference area as discussed in Section~\ref{sec:val_geometry}. Since the pressure and viscous contributions are integrated separately, the drag coefficient can also be split into its pressure and friction parts. Likewise, the pressure coefficient is defined with respect to the freestream static and dynamic pressures, $C_p = (p - p_\infty)/(\tfrac{1}{2}\rho_\infty U_\infty^2)$.
-% TODO C_M: indicare il centro dei momenti quando il coefficiente di momento sara' calcolato
+The aerodynamic coefficients are obtained by integrating the pressure and the viscous stresses over the aircraft walls, and are made non-dimensional with the freestream conditions of Table~\ref{tab:val_flowconditions} and the reference quantities of Table~\ref{tab:val_refquantities}, using half of the reference area as discussed in Section~\ref{sec:val_geometry}. Since the pressure and viscous contributions are integrated separately, the drag coefficient can also be split into its pressure and friction parts. Likewise, the pressure coefficient is defined with respect to the freestream static and dynamic pressures, $C_p = (p - p_\infty)/(\tfrac{1}{2}\rho_\infty U_\infty^2)$. Finally, the pitching moment coefficient is computed about the moment reference centre of Table~\ref{tab:val_refquantities}, using the same reference area and $c_\mathrm{ref}$ as reference length, and is taken as positive nose-up.
 
 \begin{table}[htbp]
   \centering
@@ -398,10 +399,124 @@ On the basis of these results, the baseline grid is used for all the computation
 
 \section{Validation at cruise conditions}
 \label{sec:val_cruise}
+
+This section compares the Fluent solution on the baseline grid at the reference cruise condition, computed with the SST $k$--$\omega$ model at $\alpha = \SI{2.38}{\degree}$, with the reference data of Section~\ref{sec:val_refdata}. At this incidence the computed lift coefficient is $C_L = 0.4993$, practically equal to the design value and to that of the ETW data point used for the pressure distributions, $C_L = 0.498$, so that all the comparisons are made at matched lift coefficient.
+
 \subsection{Integral coefficients}
-% TODO: CL, CD (pressione/attrito), CM vs paper numerico.
+\label{sec:val_cruise_coeffs}
+
+The integral coefficients are summarised in Table~\ref{tab:val_cruise}, together with the statistics of DPW-IV, the SST solution of Du and Agarwal~\cite{du2017} and the values measured in the three wind tunnels~\cite{rivers2015}. None of the measured points falls exactly at the design lift coefficient: for the NTF and the Ames tunnel the coefficients are therefore interpolated linearly between the two measured points bracketing $C_L = 0.5$, while for the ETW the measured point at $C_L = 0.498$, the same used for the pressure distributions, is taken.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Integral coefficients at the cruise condition. Drag coefficients are given in counts, $C_{D,p}$ and $C_{D,f}$ being the pressure and friction contributions. For DPW-IV the median of the submitted solutions is reported, with the standard deviation in parentheses. The values of the NTF and of the Ames tunnel, marked with an asterisk, are interpolated between the two measured points bracketing $C_L = 0.5$; for the ETW the measured point closest to the design lift is used.}
+  \label{tab:val_cruise}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccccc}
+    \hline
+    Source & $\alpha$ (deg) & $C_L$ & $C_D$ & $C_{D,p}$ & $C_{D,f}$ & $C_M$ \\
+    \hline
+    Present (Fluent, SST)             & 2.38        & 0.4993 & 277.6     & 151.1 & 126.5 & $-0.039$ \\
+    DPW-IV median~\cite{morrison2010} & 2.32 (0.08) & 0.5    & 274 (6.1) & 151   & 125   & $-0.041$ (0.006) \\
+    Du and Agarwal~\cite{du2017}      & 2.38        & 0.499  & 272       & --    & --    & -- \\
+    NTF~\cite{rivers2015}             & 3.02        & 0.5$^{*}$ & 267       & --    & --    & $+0.040$ \\
+    Ames 11-ft~\cite{rivers2015}      & 2.99        & 0.5$^{*}$ & 260       & --    & --    & $+0.045$ \\
+    ETW~\cite{rivers2015}             & 2.88        & 0.498  & 269       & --    & --    & $+0.036$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The angle of attack required to reach the design lift coefficient, \SI{2.38}{\degree}, coincides with the value found by Du and Agarwal with the same solver~\cite{du2017} and lies within one standard deviation of the DPW-IV median. All the wind tunnels require a higher incidence, between \SI{2.88}{\degree} and \SI{3.02}{\degree}, that is about half a degree more than the computations. This offset, already mentioned in Section~\ref{sec:val_refdata}, is common to the computations performed on the rigid geometry, and its origin is discussed in Section~\ref{sec:val_cruise_cp} together with the pressure distributions.
+
+The drag coefficient, 277.6 counts, is 3.6 counts above the DPW-IV median, well within the scatter of the workshop solutions, and 5.7 counts above the value obtained by Du and Agarwal with the same solver and turbulence model. Its breakdown agrees closely with the DPW-IV statistics: the pressure drag is 151.1 counts against a median of 151, and the friction drag 126.5 counts against 125. The comparison with the measurements is less direct. At $C_L = 0.5$ the three facilities give values between 260 and 269 counts, 8 to 18 counts below the present computation. These data, however, are corrected for wall interference but not for the interference of the model support~\cite{rivers2015}, and the same support was used in the three facilities~\cite{cartieri2017}. Computations of the CRM with and without the support showed that its presence reduces the drag of the aircraft by 26 to 60 counts at incidences between \SI{0}{\degree} and \SI{5}{\degree}~\cite{rivers2012support}, and for the ETW tests the far-field correction for the support alone amounts to 25--30 counts~\cite{cartieri2017}, more than the difference found here. Once corrected for both wall and support interference, the ETW and ONERA S1MA data for the same configuration lie 20--25 counts above the average of the DPW-IV computations at the design point, so that the apparent agreement between the computations and the uncorrected measurements is coincidental~\cite{cartieri2017}. A further uncertainty comes from the boundary-layer transition, which in the experiments is fixed by trips at 10\% of the chord, whereas the computations are fully turbulent. The measured drag is therefore not used for a quantitative assessment of the present computation, which relies instead on the comparison with the DPW-IV statistics.
+
+The pitching moment coefficient, $-0.039$, agrees with the DPW-IV median, $-0.041$, to within half of its standard deviation. The measured values are instead positive, between $+0.036$ and $+0.045$, so that the computations predict a markedly more nose-down moment, by about 0.08. This difference too is shared by the whole DPW-IV ensemble. Two effects that are absent from computations on the rigid, isolated geometry contribute to this difference. The first is the interference of the model support: computations of the same configuration with and without the support showed that it shifts the pitching moment in the nose-up direction by about 0.047 at $\alpha = \SI{2.5}{\degree}$, towards the measured values but without reaching them~\cite{rivers2012support}. The second is the aeroelastic twist of the wind-tunnel model, discussed in the next section: outboard of $\eta \approx 0.4$ the quarter-chord line lies behind the moment reference centre, so that the reduced load on the outboard wing gives a nose-up increment~\cite{keye2013}. Including the measured deformation in the computations substantially reduces the deviation from the measured pitching moment, and a further improvement is obtained when the effect of the support is added~\cite{keye2013, eberhardt2014}; in both studies, however, a residual difference remains.
+
 \subsection{Pressure distributions}
-% TODO: Cp alle stazioni eta vs sperimentale e numerico; posizione urto.
+\label{sec:val_cruise_cp}
+An overall view of the solution is given in Figure~\ref{fig:val_cp_contour}, which shows the pressure coefficient on the upper and lower surfaces of the half model, together with the six stations. On the upper surface of the wing (Figure~\ref{fig:val_cp_contour_up}), a region of strong suction extends from the leading edge over the forward part of the chord and is terminated by a shock that runs over most of the span. Inboard of the trailing-edge break, at $\eta \approx 0.37$, the pressure recovery is gradual and the shock is weak, at about 60\% of the chord. The shock is sharpest between $\eta \approx 0.4$ and $0.6$, where it lies just downstream of mid-chord, and then weakens and moves upstream towards the tip, reaching about 45\% of the chord at $\eta = 0.846$. On the outer wing a second, weaker compression is visible between the shock and the trailing edge; its origin is discussed in Section~\ref{sec:val_cruise_flow}.
+
+On the lower surface (Figure~\ref{fig:val_cp_contour_low}) the flow is subsonic and the pressure coefficient is only moderately negative over the central part of the chord, with minima of about $-0.4$ at the inboard stations and $-0.15$ outboard. Towards the trailing edge it becomes positive along the whole span, reaching about $+0.3$: this is the rear loading produced by the aft camber of the supercritical sections. On the horizontal tail, instead, the strongest suction is found near the leading edge of the lower surface, consistently with the negative lift of the tail, which gives a nose-up contribution to the pitching moment.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{\linewidth}
+    \centering
+    \begin{tikzpicture}
+      \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{fig_cp_contour_alto}};
+      \begin{scope}[x={(img.south east)}, y={(img.north west)},
+                    st/.style={densely dashed, line width=0.6pt},
+                    lab/.style={font=\scriptsize, anchor=west, inner sep=1pt, xshift=2pt}]
+        \draw[st] (0.3900,0.2085) -- (0.5460,0.2085) node[lab] {$\eta = 0.201$};
+        \draw[st] (0.4182,0.2885) -- (0.5525,0.2885) node[lab] {$\eta = 0.283$};
+        \draw[st] (0.4934,0.5020) -- (0.5902,0.5020) node[lab] {$\eta = 0.502$};
+        \draw[st] (0.5280,0.6004) -- (0.6137,0.6004) node[lab] {$\eta = 0.603$};
+        \draw[st] (0.6114,0.8374) -- (0.6703,0.8374) node[lab] {$\eta = 0.846$};
+        \draw[st] (0.6471,0.9387) -- (0.6945,0.9387) node[lab] {$\eta = 0.950$};
+        \node[anchor=north west, inner sep=0] at (0.03,0.98) {\includegraphics{fig_cbar_cp}};
+      \end{scope}
+    \end{tikzpicture}
+    \caption{Upper surface, seen from above.}
+    \label{fig:val_cp_contour_up}
+  \end{subfigure}
+  \par\bigskip
+  \begin{subfigure}{\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{fig_cp_contour_basso}
+    \caption{Lower surface, seen from below and mirrored.}
+    \label{fig:val_cp_contour_low}
+  \end{subfigure}
+  \caption{Pressure coefficient on the upper (a) and lower (b) surfaces of the half model at the cruise condition (SST $k$--$\omega$ solution, $\alpha = \SI{2.38}{\degree}$). The lower surface is mirrored so as to have the same orientation as the upper one, and the colour scale is common to the two views. The dashed lines mark the six spanwise stations at which the pressure distributions are compared with the measurements.}
+  \label{fig:val_cp_contour}
+\end{figure}
+
+Figure~\ref{fig:val_cp_cruise} compares the computed pressure distributions with the ETW measurements at the six spanwise stations of Figure~\ref{fig:val_crm_eta}; at $\eta = 0.502$ and $0.846$ the SST solution of Du and Agarwal~\cite{du2017} is also reported.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_cp_cruise}
+  \caption{Pressure distributions at the six spanwise stations at the cruise condition: present Fluent SST solution ($\alpha = \SI{2.38}{\degree}$, $C_L = 0.4993$), ETW measurements ($\alpha = \SI{2.88}{\degree}$, $C_L = 0.498$)~\cite{rivers2015} and SST solution of Du and Agarwal~\cite{du2017} at $\eta = 0.502$ and $0.846$.}
+  \label{fig:val_cp_cruise}
+\end{figure}
+
+On the lower surface the agreement is very good at all the stations. On the upper surface, at the two inboard stations, the computed distributions follow the measurements closely, apart from a slightly lower suction peak near the leading edge, about $-0.96$ against $-1.02$ at $\eta = 0.201$, and the weak shock found around 60\% of the chord is consistent with the measured pressures. At $\eta = 0.502$ the computed shock lies at about 53\% of the chord, consistently with the measurements, whose pressure taps place it between 50\% and 60\%, and both the plateau of the supersonic region and the pressure recovery downstream of the shock are well reproduced.
+
+Moving outboard, the agreement deteriorates. At $\eta = 0.603$ the computed shock lies slightly downstream of 50\% of the chord, while the measurements place it between 40\% and 50\%; at $\eta = 0.846$ the computed shock is found at about 45\% of the chord, whereas the measured one lies between 20\% and 40\%; at $\eta = 0.950$ the measured suction is markedly lower than the computed one over the whole forward part of the upper surface. At the outboard stations the computation therefore overestimates the loading of the upper surface and places the shock too far downstream.
+
+At $\eta = 0.502$ and $0.846$ the present distributions practically coincide with the SST solution of Du and Agarwal, obtained with the same solver on a structured grid of about 11 million nodes at the same lift coefficient, including the position of the shock. The discrepancy with the measurements at the outboard stations is therefore not related to the grid or to the numerical setup of the present computation, but is shared by computations performed on the rigid geometry. Similarly, in the DPW-5 computations of DLR the differences at the outboard stations were nearly independent of the grid refinement~\cite{keye2013}.
+
+Part of this discrepancy is explained by the deformation of the wind-tunnel model under load, which is not represented in the rigid geometry of the computations. The measurements of wing bending and twist taken during the same tests show that, at $C_L \simeq 0.5$, the aeroelastic twist increases from about \SI{-0.4}{\degree} at $\eta = 0.5$ to about \SI{-1.0}{\degree} at $\eta = 0.8$ and \SI{-1.1}{\degree} near the tip, with practically identical values in the NTF and in the ETW~\cite{rivers2015}, so that the outboard sections of the model operate at a lower local incidence than in the computations. Computations of the CRM that included the measured twist~\cite{eberhardt2014}, or obtained the deformation through fluid--structure coupling~\cite{keye2013}, showed that it reduces the lift at a given incidence, so that at $\alpha = \SI{3}{\degree}$ the deviation from the NTF lift dropped from 0.057 to 0.012~\cite{keye2013}, and that it lowers the excessive suction predicted on the rigid geometry over the outer wing; at the tip station the suction remained overpredicted even with the measured twist, which suggests that the actual twist was larger than the published one~\cite{eberhardt2014}. To reach the same overall lift, the deformed model has to be set at a higher angle of attack, consistently with the incidence offset of Table~\ref{tab:val_cruise}, while the inboard sections, less affected by the twist, carry a larger share of the load, consistently with the higher suction peaks measured at $\eta = 0.201$ and $0.283$. The twist does not, however, account for the position of the shock: even with the measured deformation and at the same lift coefficient, the computed shock on the outer wing remained downstream of the measured one, with a higher aft loading, a behaviour shared by most of the DPW-5 solutions and whose cause has not been identified~\cite{eberhardt2014}, and which was also found on the deformed geometries adopted in DPW-6~\cite{cartieri2017}.
+
+\subsection{Flow-field features}
+\label{sec:val_cruise_flow}
+The structure of the supersonic region is shown in Figure~\ref{fig:val_mach} through the Mach number on the planes $\eta = 0.502$ and $0.846$, which are representative of the two shock systems found on the wing.
+
+At $\eta = 0.502$ the flow becomes supersonic just downstream of the leading edge, and the supersonic region covers the first half of the chord, extending to a height of about three quarters of the local chord above the upper surface. Near the wall the Mach number is about 1.3 over most of the region and reaches about 1.35 just upstream of the shock, an almost normal shock located at 53\% of the chord. Downstream of the shock the flow is close to sonic conditions and then decelerates towards the trailing edge, while the boundary layer thickens and merges into the wake, visible as the region of low Mach number behind the section. The flow on the lower surface remains subsonic, with a maximum Mach number of about 0.95.
+
+At $\eta = 0.846$ the supersonic region is shallower, extending to about half of the local chord above the surface, and the Mach number near the wall is lower, about 1.25. The shock lies further upstream, at about 45\% of the chord, and is weaker: downstream of it the flow remains slightly supersonic, at a Mach number of about 1.1, and returns to subsonic conditions only at about 80\% of the chord, through a second and weaker compression. This secondary supersonic region produces the plateau of the pressure distribution between 50\% and 70\% of the chord at this station (Figure~\ref{fig:val_cp_cruise}), which is also present in the solution of Du and Agarwal, and the second compression visible on the outer wing in Figure~\ref{fig:val_cp_contour_up}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{\linewidth}
+    \centering
+    \includegraphics[width=0.95\linewidth]{fig_mach_eta0502}
+    \caption{$\eta = 0.502$.}
+    \label{fig:val_mach_0502}
+  \end{subfigure}
+  \par\medskip
+  \begin{subfigure}{\linewidth}
+    \centering
+    \includegraphics[width=0.95\linewidth]{fig_mach_eta0846}
+    \caption{$\eta = 0.846$.}
+    \label{fig:val_mach_0846}
+  \end{subfigure}
+  \par\medskip
+  \includegraphics{fig_cbar_mach}
+  \caption{Mach number on two spanwise planes at the cruise condition (SST $k$--$\omega$ solution, $\alpha = \SI{2.38}{\degree}$). Both sections are shown at the same scale relative to their local chord.}
+  \label{fig:val_mach}
+\end{figure}
+% TODO: eventuale contour dello sforzo d'attrito in x alla radice del bordo d'uscita (separazione side-of-body), confronto con Du e Agarwal (Table 2)
 
 \section{Turbulence model sensitivity}
 \label{sec:val_turb}
