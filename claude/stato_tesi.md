@@ -29,7 +29,7 @@
 | 2.3 Grid generation strategy | fatto, con figure |
 | 2.4 Numerical setup | fatto; TODO rimando al capitolo di teoria sui modelli di turbolenza |
 | 2.5 Mesh sensitivity analysis | fatto su $C_L$ e $C_D$; TODO confronto dei $C_p$ fra le mesh; test con la mesh da 47 M in sospeso |
-| 2.6 Validation at cruise conditions (2.6.1 coefficienti, 2.6.2 $C_p$, 2.6.3 campo di moto) | fatto; TODO facoltativo: contour della separazione side-of-body |
+| 2.6 Validation at cruise conditions (2.6.1 coefficienti, 2.6.2 $C_p$, 2.6.3 campo di moto, 2.6.4 fonti di discrepanza con gli esperimenti) | riorganizzata e inserita il 2 dicembre. Scelta: in 2.6.1 e 2.6.2 solo presentazione dei risultati e confronto, tutte le spiegazioni degli scarti nella 2.6.4. 2.6.1 e 2.6.2 riviste con Francesco; TODO rivedere la 2.6.4 paragrafo per paragrafo; TODO facoltativo: contour della separazione side-of-body |
 | 2.7 Turbulence model sensitivity | da scrivere (serve il run Fluent SA sulla baseline) |
 | 2.8 Angle-of-attack sweep | da scrivere (α = 0–3°, mesh medium) |
 | 2.9 Validation of STREAmS | da scrivere |
@@ -38,7 +38,7 @@
 | 04 Conclusioni | segnaposto |
 
 - **Label principali del capitolo 2:**
-  - sezioni: `sec:val_intro`, `sec:val_testcase`, `sec:val_geometry`, `sec:val_flow`, `sec:val_refdata`, `sec:val_grid`, `sec:val_domain`, `sec:val_surfmesh`, `sec:val_volmesh`, `sec:val_gridquality`, `sec:val_setup`, `sec:val_mesh`, `sec:val_cruise`, `sec:val_cruise_coeffs`, `sec:val_cruise_cp`, `sec:val_cruise_flow`;
+  - sezioni: `sec:val_intro`, `sec:val_testcase`, `sec:val_geometry`, `sec:val_flow`, `sec:val_refdata`, `sec:val_grid`, `sec:val_domain`, `sec:val_surfmesh`, `sec:val_volmesh`, `sec:val_gridquality`, `sec:val_setup`, `sec:val_mesh`, `sec:val_cruise`, `sec:val_cruise_coeffs`, `sec:val_cruise_cp`, `sec:val_cruise_flow`, `sec:val_cruise_exp`;
   - sezioni citate ma ancora da scrivere: `sec:val_turb`, `sec:val_alpha`;
   - tabelle: `tab:val_refquantities`, `tab:val_flowconditions`, `tab:val_refdata`, `tab:val_meshparams`, `tab:val_setup`, `tab:val_gridfamily`, `tab:val_cruise`.
 - **Figure del capitolo 2, nell'ordine:**
@@ -191,7 +191,7 @@
   - Scarto sul $C_M$ ridotto, ma "considerable differences remain".
   - Pressioni e urto migliori a η 0.502 e 0.727; a 0.95 l'urto si sposta a valle.
   - "From η ≈ 0.40 outward the c/4-line lies behind the model reference center".
-  - Differenze sull'ala esterna quasi indipendenti dalla griglia (L2–L6).
+  - Introduzione (p. 2, Fig. 2 e 3, η 0.501 e 0.95): i risultati DLR di DPW-4 e DPW-5 differiscono dalle pressioni NTF soprattutto alle sezioni più esterne, "nearly independent" dalla griglia (L2 coarse – L6 ultra fine). Citato così nella 2.6.2.
 - **`eberhardt2014`** (AIAA 2014-0251): WBT, CFD++, griglie da circa 10 M (modello di turbolenza non dichiarato).
   - A α 2.90°: $C_L$ NTF 0.494, con twist 0.535, rigido 0.596; il supporto vale circa −0.025 di $C_L$.
   - Con il twist torna l'aspirazione sull'ala esterna; a η 0.95 resta un eccesso.
@@ -204,10 +204,20 @@
   - ΔCM del supporto 0.036 a $C_L$ ≈ 0.4 (citato dal riassunto del DPW-IV);
   - sulle geometrie deformate del DPW-6, a $C_L$ 0.5, buon accordo tranne il carico posteriore sull'ala esterna; a $C_L$ 0.6 urto troppo a valle da η 0.502 in fuori (utile per il buffet);
   - separazione side-of-body con olio (scala reale): larga 21–26 cm, lunga 120–205 cm; SST circa 24 × 90–100 cm, SA 26 × 120–140 cm.
-- **Nel testo è stato scritto:**
-  - il supporto spiega parte del $C_M$ e rende inutilizzabile il confronto quantitativo sulla resistenza;
-  - il twist spiega lo scarto di incidenza, la portanza, il livello di aspirazione e l'eccesso a 0.95;
-  - **non** spiega la posizione dell'urto sull'ala esterna.
+- **Altri fatti verificati il 2 dicembre (per la 2.6.4):**
+  - `vassberg2010`: l'α sperimentale è "a derived quantity", influenzato da supporto, pareti e aeroelasticità (fino a 0.3–0.4° per un modello come il CRM; numero non usato nel testo). NTF α 3.02°, cioè 0.68° sopra il continuo CFD. $C_M$ NTF +0.03785, "a good part" dovuta al supporto. $C_{L\alpha}$ ≈ 0.149/° (WBH), 0.139/° (WB).
+  - `rivers2012support`: a 2.5° il supporto dà uno "stronger shock loading" sul dorso dell'ala; le variazioni più forti sono su fusoliera posteriore e coda. TWICS (NTF e Ames): wall signature, potenziale linearizzato con Prandtl–Glauert, ipotesi violata vicino a M = 1; parete omogenea in NTF, discreta in Ames; con la formulazione discreta la correzione d'incidenza dell'NTF potrebbe ridursi.
+  - `rivers2015`: blade sting in tutte e tre le gallerie, nessuna correzione. NTF corretto per blockage del modello e della scia, buoyancy, lift interference; Ames per buoyancy e lift interference; ETW con la propria procedura. Upflow 0.092–0.173° (NTF), 0.013–0.067° (Ames). L'NTF ha sempre portanza più bassa di Ames ed ETW.
+  - Trip dots (`rivers2015`): NTF Evercoat, diametro 0.05 in, passo 0.1 in, altezza 0.0035 in fino allo Yehudi break e 0.003 in oltre, al 10% della corda; coda al 10%; naso con dots in vinile. Ames: stessa disposizione con dots in vinile. ETW: banda di transizione applicata con gli esperti NTF. Nel testo in mm (1.27, 0.089, 0.076: conversione nostra).
+  - `cartieri2017`: dati NASA ed ETW simili prima della correzione del supporto, quindi "wall corrections are well taken into account"; correzioni di parete a potenziale linearizzato meno valide vicino a M = 1; zona laminare fino al 10% (meno resistenza) e trip non modellati (più resistenza); la differenza di twist ha "very little effect on the drag polar"; a $C_L$ 0.5 l'urto a η 0.727 e 0.846 è più a valle in ETW e S1MA che in NTF e Ames.
+  - `eberhardt2014`: il supporto riduce la portanza a pari α e rende il $C_M$ più positivo; il twist riduce la pendenza della retta di portanza e la stabilità.
+  - Stime nostre nel testo (non dalle fonti): supporto 0.027 / 0.149 ≈ 0.2° di α; twist più supporto (0.596 − 0.535 + 0.025) / 0.149 ≈ 0.6°.
+- **Nel testo della 2.6.4** (blocchi `\paragraph` nell'ordine supporto, pareti, transizione, deformazione):
+  - scarto di α: supporto (circa 0.2°) più twist, insieme circa 0.6°;
+  - $C_M$: soprattutto supporto, più twist, senza chiudere lo scarto;
+  - resistenza misurata dominata dal supporto, con un'ulteriore incertezza dalla transizione;
+  - pareti coerenti fra le gallerie (α entro 0.15°, $C_D$ entro circa 10 counts): contribuiscono alla dispersione, non agli scarti sistematici;
+  - il twist spiega il livello di aspirazione e l'eccesso a 0.95; **non** spiega posizione dell'urto e carico posteriore sull'ala esterna (causa non identificata).
 - **Non necessari per il capitolo 2:** Rivers, Hunter & Campbell 2012 (AIAA 2012-3209); König & Fares 2016 (Lattice-Boltzmann, numeri non verificati).
   - Per il buffet serviranno il riassunto del DPW-6 (Tinoco et al.) e i dati JAXA.
 - **Errori dell'analisi NotebookLM:** anno di Eberhardt (2014, non 2012) e di Rivers-Hunter-Campbell (2012, non 2013).
@@ -223,6 +233,7 @@
   - Commit e push li fa Francesco.
   - `*.pdf` è in `.git/info/exclude`: per le figure PDF serve `git add -f`.
   - Non tracciati (lasciarli così): `sapthesis/`, `prova.txt`, file di compilazione.
+  - Backup fatti prima delle modifiche: `claude/backup/` (file con data e ora nel nome).
 - **Altre cartelle:**
   - `~/Desktop/tesi_latex`: versione vecchia, non usarla.
   - `~/Documents/MATLAB/tesi/RANS/cp_eta_diversi`, che contiene:
@@ -272,13 +283,14 @@
   - il ventre è specchiato e riportato alla stessa scala.
 
 ## 11. Cose in sospeso
-1. Contour della separazione side-of-body (wall shear in x alla radice del bordo d'uscita), da confrontare con la Table 2 di Du e con l'olio di Cartieri. Facoltativo, nella 2.6.3.
-2. Sezione 2.7, SST contro SA: serve il run Fluent SA sulla baseline; eventualmente Sclafani et al.
-3. Sezione 2.8, sweep in α da 0 a 3° sulla mesh medium: confronto con NTF, Ames, ETW, DPW-IV e Du (cl e cd di Du digitalizzati: `cl_WBT_paper_Du.csv`, `cd_WBT_paper_Du.csv`, tre serie concatenate: exp 10 punti, SST 8, SA 3).
-4. Sezione 2.9, STREAmS: setup, trasferimento della mesh, confronto con Fluent SA e con le misure.
-5. Sezione 2.10, sintesi e implicazioni per le WMLES.
-6. Sezione 2.5: $C_p$ per mesh, test da 47 M, numero esatto di celle delle mesh rade.
-7. Rimando al capitolo di teoria sui modelli di turbolenza (2.4).
-8. Titolo in `MAIN_TESI.tex`, titoli dei capitoli in inglese, abstract, coerenza "Modeled"/"Modelled".
-9. Decidere se togliere `rivers2010` dal .bib e Sclafani dalla 2.2.3.
-10. Da qui in poi: capitoli WMLES (Koike 2016, lavoro WMLES di riferimento, deformazione del modello JAXA).
+1. **Revisione della 2.6.4**, paragrafo per paragrafo come per 2.6.1 e 2.6.2: asciugare l'introduzione (non ripetere che gli scarti in α e $C_M$ sono comuni alle altre soluzioni numeriche, già detto nella 2.6.1); decidere `\paragraph` o `\subsubsection`. La bozza `capitoli/bozza_2_6_cruise.tex` è superata (inserita nel capitolo il 2 dicembre) e si può togliere.
+2. Contour della separazione side-of-body (wall shear in x alla radice del bordo d'uscita), da confrontare con la Table 2 di Du e con l'olio di Cartieri. Facoltativo, nella 2.6.3.
+3. Sezione 2.7, SST contro SA: serve il run Fluent SA sulla baseline; eventualmente Sclafani et al.
+4. Sezione 2.8, sweep in α da 0 a 3° sulla mesh medium: confronto con NTF, Ames, ETW, DPW-IV e Du (cl e cd di Du digitalizzati: `cl_WBT_paper_Du.csv`, `cd_WBT_paper_Du.csv`, tre serie concatenate: exp 10 punti, SST 8, SA 3).
+5. Sezione 2.9, STREAmS: setup, trasferimento della mesh, confronto con Fluent SA e con le misure.
+6. Sezione 2.10, sintesi e implicazioni per le WMLES.
+7. Sezione 2.5: $C_p$ per mesh, test da 47 M, numero esatto di celle delle mesh rade.
+8. Rimando al capitolo di teoria sui modelli di turbolenza (2.4).
+9. Titolo in `MAIN_TESI.tex`, titoli dei capitoli in inglese, abstract, coerenza "Modeled"/"Modelled".
+10. Decidere se togliere `rivers2010` dal .bib e Sclafani dalla 2.2.3.
+11. Da qui in poi: capitoli WMLES (Koike 2016, lavoro WMLES di riferimento, deformazione del modello JAXA).
