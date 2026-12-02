@@ -161,10 +161,11 @@
 - **Nota:** $C_p^*$ = −0.30 a M = 0.85 (non usato nel testo).
 
 ## 6. Dati di riferimento
-- **DPW-IV** (Morrison 2010, mediana con σ fra parentesi):
-  - α a $C_L$ = 0.5: 2.32° (0.08);
-  - $C_D$ 274 counts (6.1): pressione 151, attrito 125;
-  - $C_M$ −0.041 (0.006).
+- **DPW-IV** (Morrison 2010, Tabelle 2 e 3): mediana e σ delle soluzioni "core" (le 24 complete, tolti 3 outlier), calcolate separatamente per ogni livello di griglia, **senza** estrapolazione di Richardson.
+  - **In tabella e nel testo si usano le mesh fine** (da 25.7 a 58.1 M punti; la nostra baseline ha 27.6 M celle, e Fluent è cell-centered). Decisione del 2 dicembre: solo la fine, specificando che sono le soluzioni sottomesse al workshop.
+  - Fine: α 2.343° (0.24), $C_D$ 272 (6.1), pressione 148 (4.6), attrito 125 (3.9), $C_M$ −0.0398 (0.0068). Il σ di α è gonfiato da una sola soluzione fuori dai limiti (la n. 9, segnalata da Morrison).
+  - Medium (non più usati): α 2.324 (0.084), $C_D$ 274 (6.1), pressione 151 (4.8), attrito 125 (4.5), $C_M$ −0.0408 (0.0060).
+  - Stime estrapolate al continuo con Richardson (Vassberg 2010, Tabella IV, media e σ): α 2.340 (0.097), $C_D$ 270.1 (8.1), pressione 147.1 (8.3), attrito 123.3 (4.7), $C_M$ −0.0403 (0.0161). Non usate: confrontarle con un risultato su una sola mesh non sarebbe omogeneo.
 - **Du e Agarwal 2017** (Fluent SST, griglia strutturata da circa 11 M nodi):
   - α 2.377, $C_L$ 0.4987, $C_D$ 0.027189 (272 counts);
   - $C_p$ a η = 0.502 e 0.846 praticamente coincidenti con i nostri;
