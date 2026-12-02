@@ -1,0 +1,283 @@
+# Stato della tesi: documento di riferimento
+
+*Ultimo aggiornamento: 2 dicembre 2026. Da aggiornare a fine di ogni sessione di lavoro.*
+
+## 1. Dati generali
+- **Autore:** Francesco Pertusio, matricola 1985385, LM in Ingegneria Aeronautica, Sapienza Università di Roma, a.a. 2025/2026.
+- **Relatore:** Prof. Matteo Bernardini.
+- **Titolo scelto** (concordato con il relatore): *GPU-Accelerated Wall-Modeled Large-Eddy Simulations of the NASA Common Research Model*.
+  - Indicazioni del relatore: usare "WMLES" invece di "high fidelity"; non serve nominare STREAmS; no ad "Assessment".
+  - **Da fare:** in `MAIN_TESI.tex` c'è ancora il vecchio titolo in italiano ("Analisi CFD multi-fedeltà del NASA Common Research Model: …"), anche in `pdftitle`.
+  - **Decisione aperta:** il titolo usa "Modeled" (americano), mentre il testo è in inglese britannico.
+- **Obiettivo:** validare STREAmS, il solutore GPU in uso alla Sapienza.
+  1. **Capitolo 2:** RANS stazionarie del CRM in crociera, con Fluent e con STREAmS.
+  2. **Capitoli successivi:** WMLES del buffet a M = 0.85, α = 4.87°, confrontate con le misure instazionarie di Koike et al. (2016, chiave `koike2016`) e con un lavoro WMLES di letteratura (da definire nel .bib).
+     - Le WMLES sono ancora in corso e l'esito non è garantito.
+
+## 2. Struttura del documento e avanzamento
+- **Classe e preambolo:**
+  - classe `sapthesis`; file principale `MAIN_TESI.tex`, capitoli in `capitoli/`;
+  - pacchetti: siunitx, subcaption, tikz, graphicx (`\graphicspath{{figure/}}`), hyperref, microtype, array; `\raggedbottom`.
+- **Titoli dei capitoli:** mescolati fra italiano e inglese ("Introduzione", "Conclusioni"), da uniformare in inglese. L'abstract è da scrivere.
+
+| Capitolo / sezione | Stato |
+|---|---|
+| 01 Introduzione | solo segnaposto (in italiano) |
+| **02 Steady RANS Validation at Cruise Conditions** | in gran parte scritto |
+| 2.1 Introduction and objectives | fatto |
+| 2.2 Test case description (geometria, condizioni, dati di riferimento) | fatto; frase e riga di tabella su Sclafani et al. marcate PROVVISORIO (togliere se il paper non viene usato in 2.7) |
+| 2.3 Grid generation strategy | fatto, con figure |
+| 2.4 Numerical setup | fatto; TODO rimando al capitolo di teoria sui modelli di turbolenza |
+| 2.5 Mesh sensitivity analysis | fatto su $C_L$ e $C_D$; TODO confronto dei $C_p$ fra le mesh; test con la mesh da 47 M in sospeso |
+| 2.6 Validation at cruise conditions (2.6.1 coefficienti, 2.6.2 $C_p$, 2.6.3 campo di moto) | fatto; TODO facoltativo: contour della separazione side-of-body |
+| 2.7 Turbulence model sensitivity | da scrivere (serve il run Fluent SA sulla baseline) |
+| 2.8 Angle-of-attack sweep | da scrivere (α = 0–3°, mesh medium) |
+| 2.9 Validation of STREAmS | da scrivere |
+| 2.10 Summary and implications for the unsteady analysis | da scrivere |
+| 03 Discussion of Results | vuoto |
+| 04 Conclusioni | segnaposto |
+
+- **Label principali del capitolo 2:**
+  - sezioni: `sec:val_intro`, `sec:val_testcase`, `sec:val_geometry`, `sec:val_flow`, `sec:val_refdata`, `sec:val_grid`, `sec:val_domain`, `sec:val_surfmesh`, `sec:val_volmesh`, `sec:val_gridquality`, `sec:val_setup`, `sec:val_mesh`, `sec:val_cruise`, `sec:val_cruise_coeffs`, `sec:val_cruise_cp`, `sec:val_cruise_flow`;
+  - sezioni citate ma ancora da scrivere: `sec:val_turb`, `sec:val_alpha`;
+  - tabelle: `tab:val_refquantities`, `tab:val_flowconditions`, `tab:val_refdata`, `tab:val_meshparams`, `tab:val_setup`, `tab:val_gridfamily`, `tab:val_cruise`.
+- **Figure del capitolo 2, nell'ordine:**
+
+| Figura | Label | File |
+|---|---|---|
+| Vista isometrica del CRM | `fig:val_crm_iso` | `fig_crm_iso.png` |
+| Stazioni η | `fig:val_crm_eta` | `fig_crm_eta_stazioni.png`, con etichette tikz |
+| Dominio | `fig:val_domain` | `fig_dominio.png` |
+| Mesh di superficie | `fig:val_surfmesh` | `fig_mesh_radice_te`, `fig_mesh_base_te` |
+| Sezione di mesh a η = 0.502 | `fig:val_section` | `fig_sez_intera`, `fig_sez_strato`, `fig_sez_te` |
+| Bodies of influence | `fig:val_boi` | `fig_boi_dominio`, `fig_boi_ala` |
+| $y^+$ | `fig:val_yplus` | `fig_yplus_alto` |
+| Convergenza della mesh | `fig:val_meshconv` | `fig_mesh_conv.pdf` |
+| Contour del $C_p$ | `fig:val_cp_contour`, (a) `_up`, (b) `_low` | `fig_cp_contour_alto.png` + `fig_cbar_cp.pdf`, `fig_cp_contour_basso.png` |
+| $C_p$ alle sei stazioni | `fig:val_cp_cruise` | `fig_cp_cruise.pdf`, tre righe da due pannelli |
+| Mach sulle sezioni η = 0.502 e 0.846 | `fig:val_mach` | `fig_mach_eta0502.png`, `fig_mach_eta0846.png`, `fig_cbar_mach.pdf` |
+
+## 3. Caso di prova e setup
+- **Configurazione:** CRM WBT0 (ala, fusoliera, piano di coda a 0°), geometria rigida (CAD del DPW-VI, ala indeformata), scala reale, semimodello con piano di simmetria.
+- **Condizione:** caso principale del DPW-IV: M = 0.85, $C_L$ = 0.5, Re = 5×10⁶ su $c_\mathrm{ref}$, $T_\infty$ = 310.83 K (100 °F). Calcolo di crociera a **α = 2.38°**. Flusso completamente turbolento.
+- **Grandezze di riferimento** (Vassberg 2008):
+  - $S_\mathrm{ref}$ = 594720 in² = 383.69 m² (semimodello 191.845 m²);
+  - $c_\mathrm{ref}$ = 275.8 in = 7.005 m;
+  - b = 2313.5 in = 58.76 m; AR = 9.0;
+  - b/2 = 1156.75 in = 29.3815 m, quindi la stazione η è a y = η · 29.3815 m (es. η = 0.502 → y = 14.749 m; η = 0.846 → y = 24.856 m).
+- **Centro dei momenti** (Vassberg 2008, Table 1; al 25% della MAC): x = 1325.90 in = 33.678 m, y = 468.75 in = 11.906 m, z = 177.95 in = 4.520 m.
+- **Verifica della terna di riferimento:** a η = 0.502 il bordo d'attacco è a x = 34.0894 m, con corda locale 6.309 m (Vassberg 2008, Table 2).
+- **Corrente asintotica:**
+  - μ = 1.897e-5 kg/(m s) (Sutherland con μ₀ = 1.716e-5, T₀ = 273.11 K, S = 110.56 K);
+  - U = 300.3 m/s, ρ = 0.0451 kg/m³, p = 4022 Pa.
+- **Fluent 2024 R2:**
+  - pressure-based, coupled, pseudo-transient, doppia precisione;
+  - gas perfetto, $c_p$ = 1006.43 J/(kg K), conducibilità termica 0.0242 W/(m K);
+  - SST k-ω (SA nella 2.7), formulazione standard;
+  - discretizzazione del second'ordine; inizializzazione ibrida;
+  - circa 800 iterazioni, residui scesi di almeno 8 ordini; 12–30 core.
+- **Condizioni al contorno:**
+  - far field con direzione (cos α, 0, sin α), Tu 5%, rapporto di viscosità 10;
+  - outlet a p∞; simmetria su y = 0;
+  - pareti adiabatiche no-slip; operating pressure 0.
+- **Momento:** Reports → Forces → Moments, centro (33.678, 11.906, 4.520) m, asse (0, 1, 0); positivo = cabrante.
+- **Dominio:** semicilindro più calotta emisferica, R = 350 m, lunghezza 850 m (circa 47 $c_\mathrm{ref}$ a monte, 74 a valle, 50 in direzione radiale).
+
+## 4. Mesh
+- **Baseline:** 27,558,305 celle. Fluent Meshing 2024 R2, Watertight Geometry, prismi e poliedri.
+  - Superficie:
+    - globale 2 mm – 18 m;
+    - curvature sizing: fusoliera 6–60 mm, ala e coda 6–50 mm (normal angle 10°, growth rate 1.2);
+    - basi del bordo d'uscita 2–4 mm (8°), circa 4 facce sullo spessore (spessore medio circa 13 mm).
+  - Bodies of influence:
+    - ala: 28.5 × 27.7 × 11.2 m a 200 mm;
+    - scia: 250.3 × 40.0 × 28.3 m a 500 mm.
+  - Prismi:
+    - last-ratio, prima cella 0.074 mm, 30 strati, transition ratio 0.272;
+    - la stima di Schlichting per y⁺ = 1 dava 0.037 mm, raddoppiata dopo prove preliminari.
+  - Volume: poliedri, growth rate 1.2, dimensione massima 24 m.
+- **Qualità:**
+  - orthogonal quality minima 0.025, media 0.92; 534 celle sotto 0.075, il minimo a poppa della fusoliera;
+  - skewness di superficie media 0.008, massimo 0.96;
+  - aspect ratio massimo circa 2500.
+- **y⁺:**
+  - medie: ala 0.89, fusoliera 0.82, coda 0.95, basi del bordo d'uscita 0.45;
+  - più del 99.9% delle facce sotto 2, massimo 2.4;
+  - una sola faccia a circa 20, a poppa.
+- **Famiglia di griglie:** dimensioni moltiplicate per 1.25 a ogni livello. Controllo del bordo d'uscita e prismi invariati. Una mesh più fine non si generava (vincoli di curvatura).
+
+| Mesh | Celle (10⁶) | Fattore | Ala e coda (mm) | BOI ala (mm) | BOI scia (mm) | $C_L$ | $C_D$ (counts) |
+|---|---|---|---|---|---|---|---|
+| Very coarse | 13.0 | 1.95 | 11.7–97.5 | 400 | 1000 | 0.50046788 | 279.72 |
+| Coarse | 16.0 | 1.56 | 9.36–78 | 320 | 800 | 0.50088068 | 279.09 |
+| Medium | 20.0 | 1.25 | 7.5–62.5 | 250 | 640 | 0.50063914 | 278.51 |
+| Baseline | 27.56 | 1 | 6–50 | 200 | 500 | 0.49931053 | 277.57 |
+
+- Il $C_L$ non è monotono ma resta entro lo 0.3% (circa 0.01° di α).
+- **Da fare:**
+  - verificare il numero esatto di celle delle mesh rade (13.0, 16.0 e 20.0 sono valori arrotondati);
+  - esiste una mesh da 47 M con soli BOI raffinati, da girare come test separato;
+  - mancano le esportazioni dei $C_p$ per mesh (η = 0.283, 0.502, 0.846) e la scomposizione del $C_D$ per mesh.
+
+## 5. Risultati Fluent SST, baseline, α = 2.38°
+- **Coefficienti globali:**
+  - $C_L$ = 0.49931053;
+  - $C_D$ = 0.027756646, cioè 277.6 counts: pressione 151.1, attrito 126.5.
+  - Il force report dà 0.027758142: lo scarto di 0.015 counts viene dal vettore di direzione arrotondato (0.99914, 0, 0.04153). Usare i valori delle report definitions.
+- **$C_D$ per componente (counts):**
+  - fusoliera 103.9 (p 42.6, f 61.3);
+  - ala 166.7 (p 114.1, f 52.6);
+  - coda 9.4 (p −3.2, f 12.6);
+  - basi del bordo d'uscita −1.22 e −1.13.
+- **$C_M$** = −0.038988527:
+  - pressione −0.040857, viscoso +0.001868;
+  - per componente: fusoliera +0.0490, coda +0.0664, ala −0.1543.
+- **Pressioni (testo della 2.6.2):**
+  - η = 0.201: picco di aspirazione −0.96 contro −1.02 misurato; urto debole intorno al 60%;
+  - η = 0.502: urto al 53% (prese fra 50 e 60%);
+  - η = 0.603: urto appena a valle del 50% (misurato fra 40 e 50%);
+  - η = 0.846: urto al 45% (misurato fra 20 e 40%), con un plateau o secondo picco intorno a x/c ≈ 0.6, presente anche in Du;
+  - η = 0.950: aspirazione misurata molto più bassa;
+  - ventre: accordo molto buono ovunque.
+- **Contour del $C_p$ (letto dai colori dell'immagine, entro circa 0.02):**
+  - dorso:
+    - urto graduale all'interno del cambio di freccia del bordo d'uscita (η ≈ 0.37), intorno al 60%;
+    - più netto fra η 0.4 e 0.6 (52–57%), poi più debole e più avanzato verso l'estremità;
+    - seconda compressione sull'ala esterna;
+  - ventre:
+    - minimi circa −0.4 all'interno e −0.15 all'esterno;
+    - carico posteriore positivo fino a +0.3;
+    - coda con aspirazione massima, −0.6 o −0.7, vicino al bordo d'attacco del ventre (deportanza).
+- **Mach (letto dalle immagini, entro circa ±0.02):**
+  - η = 0.502:
+    - zona supersonica fino al 50–55% della corda, alta circa 0.74 c;
+    - M circa 1.3 vicino a parete, 1.35 prima dell'urto quasi normale al 53%;
+    - dopo l'urto flusso circa sonico;
+    - ventre subsonico, massimo circa 0.95;
+  - η = 0.846:
+    - zona alta circa 0.55 c, M circa 1.25;
+    - primo urto al 45%, dopo il quale M resta circa 1.1;
+    - ritorno al subsonico verso l'80% con una seconda compressione: è questo il plateau del $C_p$ fra 50 e 70%.
+- **Nota:** $C_p^*$ = −0.30 a M = 0.85 (non usato nel testo).
+
+## 6. Dati di riferimento
+- **DPW-IV** (Morrison 2010, mediana con σ fra parentesi):
+  - α a $C_L$ = 0.5: 2.32° (0.08);
+  - $C_D$ 274 counts (6.1): pressione 151, attrito 125;
+  - $C_M$ −0.041 (0.006).
+- **Du e Agarwal 2017** (Fluent SST, griglia strutturata da circa 11 M nodi):
+  - α 2.377, $C_L$ 0.4987, $C_D$ 0.027189 (272 counts);
+  - $C_p$ a η = 0.502 e 0.846 praticamente coincidenti con i nostri;
+  - Table 2: dimensioni della separazione side-of-body (ΔBL/$c_\mathrm{ref}$ 1.78%, da ricontrollare nel PDF).
+- **Rivers et al. 2015** (stesso modello in NTF, Ames 11-ft ed ETW):
+  - $C_p$: ETW run 153 punto 345, α = 2.88°, $C_L$ = 0.498, sei stazioni, incertezza ±0.0026;
+  - coefficienti a $C_L$ = 0.5 dalla Fig. 12, digitalizzata:
+    - NTF: interpolazione fra (2.975, 0.4937) e (3.209, 0.5266), α 3.02, $C_D$ 267.2, $C_M$ +0.040;
+    - Ames: fra (2.908, 0.4869) e (3.143, 0.5241), α 2.99, $C_D$ 259.6, $C_M$ +0.045;
+    - ETW: punto della Fig. 20, $C_D$ 269.3, $C_M$ +0.036 (in Fig. 12 non c'è la curva CL–α dell'ETW);
+  - NTF fino a 16 counts sotto l'ETW a pari α (17 a 3°); a pari $C_L$ le gallerie differiscono di circa 10 counts;
+  - dati corretti per le pareti ma **non** per il supporto;
+  - twist aeroelastico (Fig. 27, NTF $C_L$ 0.494 / ETW 0.514): circa −0.38° a η 0.5, −0.93 / −1.0° a 0.8, −1.1° all'estremità.
+    - I valori di Rivers 2010 (Fig. 5) sono stati scartati perché le etichette delle serie sembravano incoerenti.
+
+## 7. Letteratura su supporto e twist (verificata sui PDF)
+- **`rivers2012support`** (Rivers & Hunter, AIAA 2012-0707): WBT0, USM3D SA, α 0 / 2.5 / 5°.
+  - Effetti del supporto: ΔCm da +0.041 a +0.047 (+0.0467 a 2.5°); ΔCL −0.027; resistenza del velivolo ridotta di 26–60 counts (42 a 2.5°).
+  - La Tabella 1 ha un refuso nel $C_D$ con supporto: usare i valori del testo.
+  - In Fig. 12 il supporto non chiude lo scarto sul $C_M$.
+- **`keye2013`** (DLR, AIAA 2013-2509): WB senza coda, TAU SA, confronti a **pari α** con l'NTF.
+  - Con l'accoppiamento fluido-struttura lo scarto di $C_L$ a 3° passa da 0.0574 a 0.0118.
+  - Scarto sul $C_M$ ridotto, ma "considerable differences remain".
+  - Pressioni e urto migliori a η 0.502 e 0.727; a 0.95 l'urto si sposta a valle.
+  - "From η ≈ 0.40 outward the c/4-line lies behind the model reference center".
+  - Differenze sull'ala esterna quasi indipendenti dalla griglia (L2–L6).
+- **`eberhardt2014`** (AIAA 2014-0251): WBT, CFD++, griglie da circa 10 M (modello di turbolenza non dichiarato).
+  - A α 2.90°: $C_L$ NTF 0.494, con twist 0.535, rigido 0.596; il supporto vale circa −0.025 di $C_L$.
+  - Con il twist torna l'aspirazione sull'ala esterna; a η 0.95 resta un eccesso.
+  - Anche con il twist e a pari $C_L$ (α 2.67°) l'urto esterno resta troppo a valle: "reason not known, similar to most DPW-5 solutions".
+- **`cartieri2017`** (ONERA S1MA, AIAA 2017-0964), configurazione WBH = WBT0:
+  - stesso supporto in NTF, Ames ed ETW;
+  - correzione far-field del supporto in ETW 25–30 counts;
+  - dati completamente corretti 20–25 counts sopra la media DPW-IV; l'accordo con i dati non corretti è "purely coincidental";
+  - kω-SST QCR il più vicino ai dati corretti;
+  - ΔCM del supporto 0.036 a $C_L$ ≈ 0.4 (citato dal riassunto del DPW-IV);
+  - sulle geometrie deformate del DPW-6, a $C_L$ 0.5, buon accordo tranne il carico posteriore sull'ala esterna; a $C_L$ 0.6 urto troppo a valle da η 0.502 in fuori (utile per il buffet);
+  - separazione side-of-body con olio (scala reale): larga 21–26 cm, lunga 120–205 cm; SST circa 24 × 90–100 cm, SA 26 × 120–140 cm.
+- **Nel testo è stato scritto:**
+  - il supporto spiega parte del $C_M$ e rende inutilizzabile il confronto quantitativo sulla resistenza;
+  - il twist spiega lo scarto di incidenza, la portanza, il livello di aspirazione e l'eccesso a 0.95;
+  - **non** spiega la posizione dell'urto sull'ala esterna.
+- **Non necessari per il capitolo 2:** Rivers, Hunter & Campbell 2012 (AIAA 2012-3209); König & Fares 2016 (Lattice-Boltzmann, numeri non verificati).
+  - Per il buffet serviranno il riassunto del DPW-6 (Tinoco et al.) e i dati JAXA.
+- **Errori dell'analisi NotebookLM:** anno di Eberhardt (2014, non 2012) e di Rivers-Hunter-Campbell (2012, non 2013).
+- **Chiavi del .bib:** `vassberg2008`, `rivers2015`, `rivers2010` (non citata), `koike2016`, `du2017`, `vassberg2010`, `morrison2010`, `sclafani2010` (provvisoria), `schlichting1979`, `fluent2024`, `rivers2012support`, `keye2013`, `eberhardt2014`, `cartieri2017`.
+
+## 8. STREAmS e run Spalart–Allmaras
+- STREAmS (SA) è stato girato sulla **mesh baseline** da 27,558,305 celle, confermato dal log del codice. Risultati: `cp_eta_diversi/CRM_slices_processed.csv` (colonne eta, x_c, Cp, surface).
+- Run Fluent SA sulla stessa baseline: lanciato, risultati da ricevere. Servono per la 2.7 e per la 2.9 (STREAmS contro Fluent SA sulla stessa griglia).
+
+## 9. File e cartelle
+- **Tesi:** `~/Desktop/progetto_tesi_latex`.
+  - Repository git su `main`, remote `git@github.com:francescopertusio12-coder/progetto_tesi_latex.git`.
+  - Commit e push li fa Francesco.
+  - `*.pdf` è in `.git/info/exclude`: per le figure PDF serve `git add -f`.
+  - Non tracciati (lasciarli così): `sapthesis/`, `prova.txt`, file di compilazione.
+- **Altre cartelle:**
+  - `~/Desktop/tesi_latex`: versione vecchia, non usarla.
+  - `~/Documents/MATLAB/tesi/RANS/cp_eta_diversi`, che contiene:
+    - `andamento_cp_eta_XXX`: esportazioni Fluent, baseline SST a 2.38°;
+    - `andamento_cp_eta_XXX_exp.csv`: ETW;
+    - `dati_digitalizzati/`: $C_p$ di Du, cl/cd/cm di NTF, Ames ed ETW, twist;
+    - `plot_cp_cruise.py`: genera `fig_cp_cruise.pdf`; si lancia con `python3 plot_cp_cruise.py . fig_cp_cruise.pdf`.
+- **Estremi x delle sezioni Fluent** (m, per normalizzare x/c):
+
+| η | x min | x max |
+|---|---|---|
+| 0.201 | 27.3544 | 37.5179 |
+| 0.283 | 29.1898 | 37.9440 |
+| 0.502 | 34.0894 | 40.3987 |
+| 0.603 | 36.3492 | 41.9321 |
+| 0.846 | 41.7857 | 45.6211 |
+| 0.950 | 44.1125 | 47.2001 |
+
+- **Script delle figure:** in `progetto_tesi_latex/claude/script_figure/`:
+  - `conv_N.py`: genera `fig_mesh_conv.pdf`;
+  - `cmap.py`: conversione colore → valore usando la barra di Fluent;
+  - `make_cp.py`, `make_cp_basso.py`: contour del $C_p$;
+  - `make_mach.py`: sezioni di Mach;
+  - `make_cbar.py`: barre dei colori.
+  - Lavorano sulle PNG originali di Fluent (2400×1800).
+
+## 10. Procedure ricorrenti
+- **Salvataggio immagini da Fluent (TUI):**
+  ```
+  /display/set/picture/driver/png
+  /display/set/picture/use-window-resolution? no
+  /display/set/picture/x-resolution 2400
+  /display/set/picture/y-resolution 1800
+  /display/save-picture nome.png
+  ```
+  - Preferenze: sfondo bianco, vista ortografica, niente terna.
+  - Il logo Ansys non si può togliere con la licenza non commerciale: si taglia dopo.
+  - Mesh su un taglio: usare un piano sul volume, non un'iso-superficie sull'ala. Le `piano_eta_*` sono sull'ala e servono per le esportazioni xy dei $C_p$.
+- **Scala dei colori (Colormap Options):** Colormap Size e Skip determinano dove cadono le etichette.
+  - $C_p$ da −1.0 a 0.6: Size 80, Skip 9 (etichette ogni 0.2).
+  - Mach da 0.7 a 1.4: Size 70, Skip 9 (ogni 0.1).
+  - Sempre Automatic Skip disattivato, Precision 1.
+- **Lavorazione dei contour:**
+  - si isola la sagoma (componente connessa più grande) e si taglia;
+  - la luminosità del piano di Mach si corregge con un fattore uniforme (circa 0.69, l'illuminazione di Fluent);
+  - le stazioni si posizionano con la scala ricavata dai bordi d'attacco e d'uscita: dorso 33.0494 px/m, col = 108.066 + 33.0494·x, riga = 1319.5 − 33.048·y;
+  - il ventre è specchiato e riportato alla stessa scala.
+
+## 11. Cose in sospeso
+1. Contour della separazione side-of-body (wall shear in x alla radice del bordo d'uscita), da confrontare con la Table 2 di Du e con l'olio di Cartieri. Facoltativo, nella 2.6.3.
+2. Sezione 2.7, SST contro SA: serve il run Fluent SA sulla baseline; eventualmente Sclafani et al.
+3. Sezione 2.8, sweep in α da 0 a 3° sulla mesh medium: confronto con NTF, Ames, ETW, DPW-IV e Du (cl e cd di Du digitalizzati: `cl_WBT_paper_Du.csv`, `cd_WBT_paper_Du.csv`, tre serie concatenate: exp 10 punti, SST 8, SA 3).
+4. Sezione 2.9, STREAmS: setup, trasferimento della mesh, confronto con Fluent SA e con le misure.
+5. Sezione 2.10, sintesi e implicazioni per le WMLES.
+6. Sezione 2.5: $C_p$ per mesh, test da 47 M, numero esatto di celle delle mesh rade.
+7. Rimando al capitolo di teoria sui modelli di turbolenza (2.4).
+8. Titolo in `MAIN_TESI.tex`, titoli dei capitoli in inglese, abstract, coerenza "Modeled"/"Modelled".
+9. Decidere se togliere `rivers2010` dal .bib e Sclafani dalla 2.2.3.
+10. Da qui in poi: capitoli WMLES (Koike 2016, lavoro WMLES di riferimento, deformazione del modello JAXA).
