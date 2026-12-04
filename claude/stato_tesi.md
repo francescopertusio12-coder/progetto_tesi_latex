@@ -1,6 +1,6 @@
 # Stato della tesi: documento di riferimento
 
-*Ultimo aggiornamento: 3 dicembre 2026. Da aggiornare a fine di ogni sessione di lavoro.*
+*Ultimo aggiornamento: 4 dicembre 2026. Da aggiornare a fine di ogni sessione di lavoro.*
 
 ## 1. Dati generali
 - **Autore:** Francesco Pertusio, matricola 1985385, LM in Ingegneria Aeronautica, Sapienza Università di Roma, a.a. 2025/2026.
@@ -25,12 +25,12 @@
 | 01 Introduzione | solo segnaposto (in italiano) |
 | **02 Steady RANS Validation at Cruise Conditions** | in gran parte scritto |
 | 2.1 Introduction and objectives | fatto |
-| 2.2 Test case description (geometria, condizioni, dati di riferimento) | fatto; frase e riga di tabella su Sclafani et al. marcate PROVVISORIO (togliere se il paper non viene usato in 2.7) |
+| 2.2 Test case description (geometria, condizioni, dati di riferimento) | fatto; il 4 dicembre tolti frase e riga di tabella su Sclafani et al. ("three" → "two" references) e il rimando a `sec:val_turb` nella riga di Du di `tab:val_refdata` (la chiave `sclafani2010` resta nel .bib, non citata) |
 | 2.3 Grid generation strategy | fatto, con figure |
 | 2.4 Numerical setup | fatto; TODO rimando al capitolo di teoria sui modelli di turbolenza |
 | 2.5 Mesh sensitivity analysis | fatto su $C_L$ e $C_D$; TODO confronto dei $C_p$ fra le mesh; test con la mesh da 47 M in sospeso |
 | 2.6 Validation at cruise conditions (2.6.1 coefficienti, 2.6.2 $C_p$, 2.6.3 campo di moto, 2.6.4 fonti di discrepanza con gli esperimenti) | riorganizzata e inserita il 2 dicembre. Scelta: in 2.6.1 e 2.6.2 solo presentazione dei risultati e confronto, tutte le spiegazioni degli scarti nella 2.6.4. 2.6.1, 2.6.2, 2.6.3 e 2.6.4 riviste con Francesco e inserite il 3 dicembre (2.6.4: introduzione, supporto, transizione, deformazione, sintesi; il blocco sulle pareti è stato tolto e assorbito nell'introduzione); TODO rilettura finale della 2.6; TODO facoltativo: contour della separazione side-of-body |
-| 2.7 Turbulence model sensitivity | da scrivere (serve il run Fluent SA sulla baseline) |
+| 2.7 Turbulence model sensitivity | inserita il 4 dicembre (approvata da Francesco): cinque paragrafi, `tab:val_turb` (Table 2.8), `fig:val_turb_cp` = `fig_cp_turb.pdf` (Figure 2.12). Scelta: solo confronto SST–SA dei propri run a pari α, niente paper, niente regioni separate; l'unico rimando all'ETW è la frase finale sull'urto esterno. Compilata in una copia: nessun errore, riferimento indefinito o overfull |
 | 2.8 Angle-of-attack sweep | da scrivere (α = 0–3°, mesh medium) |
 | 2.9 Validation of STREAmS | da scrivere |
 | 2.10 Summary and implications for the unsteady analysis | da scrivere |
@@ -73,7 +73,8 @@
 - **Fluent 2024 R2:**
   - pressure-based, coupled, pseudo-transient, doppia precisione;
   - gas perfetto, $c_p$ = 1006.43 J/(kg K), conducibilità termica 0.0242 W/(m K);
-  - SST k-ω (SA nella 2.7), formulazione standard;
+  - SST k-ω (SA nella 2.7), formulazione standard; SA con produzione vorticity-based, senza curvature correction né corner flow correction;
+  - viscous heating **disattivato** in entrambi i run (SST e SA); nella 2.4 non è scritto: decisione aperta se dichiararlo;
   - discretizzazione del second'ordine; inizializzazione ibrida;
   - circa 800 iterazioni, residui scesi di almeno 8 ordini; 12–30 core.
 - **Condizioni al contorno:**
@@ -245,7 +246,14 @@
 
 ## 8. STREAmS e run Spalart–Allmaras
 - STREAmS (SA) è stato girato sulla **mesh baseline** da 27,558,305 celle, confermato dal log del codice. Risultati: `cp_eta_diversi/CRM_slices_processed.csv` (colonne eta, x_c, Cp, surface).
-- Run Fluent SA sulla stessa baseline: lanciato, risultati da ricevere. Servono per la 2.7 e per la 2.9 (STREAmS contro Fluent SA sulla stessa griglia).
+- Run Fluent SA sulla stessa baseline, α = 2.38°, inizializzazione ibrida, circa 3200 iterazioni; $C_L$ e $C_D$ costanti entro circa 200 iterazioni (monitor `cl-rfile`, `cd-rfile`).
+  - $C_L$ = 0.50523427 (SST 0.49931053, Δ +0.0059, circa 0.04° di α con 0.15/°); $C_D$ = 0.02769584 = 276.96 counts (Δ −0.6).
+  - Ripartizione (force report, vettore (0.99914, 0, 0.04153)): pressione 153.03, attrito 123.95 counts (SST ricalcolati dallo stesso output: 151.13 e 126.46; Δ +1.90 e −2.51).
+  - Per componente, SA (p / f): fusoliera 43.69 / 57.35, ala 114.34 / 53.49, coda −2.72 / 13.10, basi −1.23 e −1.05. Δ rispetto a SST: fusoliera +1.06 / −3.90, ala +0.24 / +0.93, coda +0.51 / +0.46.
+  - $C_L$ per componente: SST fusoliera 0.06118, ala 0.45538, coda −0.01726; SA 0.06092, 0.46000, −0.01569.
+  - $C_M$ = −0.051173 (p −0.052896, v +0.001723); fusoliera +0.04899, coda +0.06035, ala −0.16047. Δ rispetto a SST −0.0122 (ala −0.0062, coda −0.0061, fusoliera 0). Nel report del momento la y del centro era 33.678 invece di 11.906: irrilevante per il momento attorno a y.
+  - $C_p$ SA: `RANS/cp_eta_diversi/dati_digitalizzati/M085_Re6mln_experimental_comparison/cp/spalart_almaras/cp_eta_XXX_sa`. Urto sul dorso (gradiente massimo, script `plot_cp_turb.py --urti`): SST 0.539, 0.508, 0.450, 0.498 a η 0.502, 0.603, 0.846, 0.950; SA 0.545, 0.524, 0.472, 0.485. A 0.950 la SA ha urto più netto e aspirazione −0.70 contro −0.65. Ventre e stazioni interne identici.
+  - Servono anche per la 2.9 (STREAmS contro Fluent SA sulla stessa griglia). STREAmS: $C_L$ 0.522 in `wall_mean_coefficients_27mln.csv` (α da confermare).
 
 ## 9. File e cartelle
 - **Tesi:** `~/Desktop/progetto_tesi_latex`.
@@ -277,7 +285,8 @@
   - `cmap.py`: conversione colore → valore usando la barra di Fluent;
   - `make_cp.py`, `make_cp_basso.py`: contour del $C_p$;
   - `make_mach.py`: sezioni di Mach;
-  - `make_cbar.py`: barre dei colori.
+  - `make_cbar.py`: barre dei colori;
+  - `plot_cp_turb.py`: genera `fig_cp_turb.pdf` (SST, SA, ETW in grigio); si lancia con `python3 plot_cp_turb.py <cartella SST> <cartella SA> <pdf>`, oppure con `--urti` al posto del pdf per stampare le posizioni d'urto. Separa dorso e ventre e disegna linee.
   - Lavorano sulle PNG originali di Fluent (2400×1800).
 
 ## 10. Procedure ricorrenti
@@ -305,12 +314,12 @@
 ## 11. Cose in sospeso
 1. **Rilettura finale della 2.6** nel PDF. Metodo di lavoro concordato il 3 dicembre: Francesco incolla i testi nella bozza `capitoli/bozza_2_6_cruise.tex` e chiede di inserirli; il riferimento è il capitolo, la bozza contiene ancora il vecchio blocco sulla deformazione e non va reinserita così com'è. Facoltativi: "two shock systems" → "two shock structures" (2.6.3); frase sul twist calcolato da Keye maggiore di quello misurato (proposta, non inserita). Decidere `\paragraph` o `\subsubsection` nella 2.6.4.
 2. Contour della separazione side-of-body (wall shear in x alla radice del bordo d'uscita), da confrontare con la Table 2 di Du e con l'olio di Cartieri. Facoltativo, nella 2.6.3.
-3. Sezione 2.7, SST contro SA: serve il run Fluent SA sulla baseline; eventualmente Sclafani et al.
+3. Sezione 2.7: inserita il 4 dicembre. Resta aperto solo se dichiarare nella 2.4 che il viscous heating è disattivato.
 4. Sezione 2.8, sweep in α da 0 a 3° sulla mesh medium: confronto con NTF, Ames, ETW, DPW-IV e Du (cl e cd di Du digitalizzati: `cl_WBT_paper_Du.csv`, `cd_WBT_paper_Du.csv`, tre serie concatenate: exp 10 punti, SST 8, SA 3).
 5. Sezione 2.9, STREAmS: setup, trasferimento della mesh, confronto con Fluent SA e con le misure.
 6. Sezione 2.10, sintesi e implicazioni per le WMLES.
 7. Sezione 2.5: $C_p$ per mesh, test da 47 M, numero esatto di celle delle mesh rade.
 8. Rimando al capitolo di teoria sui modelli di turbolenza (2.4).
 9. Titolo in `MAIN_TESI.tex`, titoli dei capitoli in inglese, abstract, coerenza "Modeled"/"Modelled".
-10. Decidere se togliere `rivers2010` dal .bib e Sclafani dalla 2.2.3.
+10. Decidere se togliere `rivers2010` e `sclafani2010` dal .bib (Sclafani è già stato tolto dalla 2.2.3; nessuna delle due chiavi è citata).
 11. Da qui in poi: capitoli WMLES (Koike 2016, lavoro WMLES di riferimento, deformazione del modello JAXA).

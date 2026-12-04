@@ -126,9 +126,7 @@ The same work reports the lift, drag and pitching moment coefficients measured i
 
 The experimental lift coefficient is reached at an angle of attack about half a degree higher than in the computations. For this reason the pressure distributions are compared at matched lift coefficient rather than at matched incidence, which is also the criterion followed in~\cite{rivers2015} to compare data from different facilities. The difference in incidence reflects effects that are present in the experiment but not in the simulations, such as the deformation of the wing under load, which was measured during the tests, and the interference of the model support, for which the published data were not corrected~\cite{rivers2015}; this point is discussed further in Section~\ref{sec:val_cruise_exp}.
 
-Among the many numerical studies of the CRM, three are used as references. The first is DPW-IV itself, whose test cases correspond to the configuration and flow condition considered here. The statistical analysis of the solutions submitted to the workshop~\cite{morrison2010} provides, for each level of the grid-convergence study, the median and the scatter, over about twenty RANS solutions obtained with different codes, of the angle of attack at $C_L = 0.5$, of the drag coefficient, split into its pressure and friction contributions, and of the pitching moment. The values obtained on the fine grids, whose size, between about 26 and 58 million points, is comparable with that of the baseline grid of this work, are used here. The lift curves and drag polars computed for the angle-of-attack sweep of the workshop~\cite{vassberg2010} complete this set. The second reference is the work of Du and Agarwal~\cite{du2017}, who computed the same configuration with Ansys Fluent using both the Spalart--Allmaras and the SST $k$--$\omega$ models on a structured grid of about 11 million nodes; since it relies on the same solver, it allows a direct comparison of grids and solver settings.
-% PROVVISORIO: frase su Sclafani et al. (da togliere, insieme alla riga in tabella, se il paper non viene usato)
-Finally, Sclafani et al.~\cite{sclafani2010} compared the two turbulence models on the same configuration with the CFL3D and OVERFLOW solvers, and their results are used to interpret the differences between the SST $k$--$\omega$ and Spalart--Allmaras solutions.
+Among the many numerical studies of the CRM, two are used as references. The first is DPW-IV itself, whose test cases correspond to the configuration and flow condition considered here. The statistical analysis of the solutions submitted to the workshop~\cite{morrison2010} provides, for each level of the grid-convergence study, the median and the scatter, over about twenty RANS solutions obtained with different codes, of the angle of attack at $C_L = 0.5$, of the drag coefficient, split into its pressure and friction contributions, and of the pitching moment. The values obtained on the fine grids, whose size, between about 26 and 58 million points, is comparable with that of the baseline grid of this work, are used here. The lift curves and drag polars computed for the angle-of-attack sweep of the workshop~\cite{vassberg2010} complete this set. The second reference is the work of Du and Agarwal~\cite{du2017}, who computed the same configuration with Ansys Fluent using both the Spalart--Allmaras and the SST $k$--$\omega$ models on a structured grid of about 11 million nodes; since it relies on the same solver, it allows a direct comparison of grids and solver settings.
 
 \begin{table}[htbp]
   \centering
@@ -142,9 +140,7 @@ Finally, Sclafani et al.~\cite{sclafani2010} compared the two turbulence models 
     Rivers et al.~\cite{rivers2015}, ETW run 153, point 345 & Experimental & $C_p$ at six spanwise stations ($\alpha = \SI{2.88}{\degree}$, $C_L = 0.498$) & \ref{sec:val_cruise} \\[2pt]
     Rivers et al.~\cite{rivers2015}, NTF, Ames and ETW & Experimental & $C_L$, $C_D$ and $C_M$ versus $\alpha$; wing twist & \ref{sec:val_cruise}, \ref{sec:val_alpha} \\[2pt]
     DPW-IV~\cite{vassberg2010,morrison2010} & Numerical, workshop ensemble & $\alpha$ at $C_L = 0.5$, $C_D$ (pressure and friction), $C_M$; lift curves and polars & \ref{sec:val_mesh}, \ref{sec:val_cruise}, \ref{sec:val_alpha} \\[2pt]
-    Du and Agarwal~\cite{du2017} & Numerical, Fluent (SA, SST) & $\alpha$ at $C_L = 0.5$; $C_p$ at $\eta = 0.502$ and $0.846$; $C_L$ and $C_D$ versus $\alpha$ & \ref{sec:val_cruise}, \ref{sec:val_turb}, \ref{sec:val_alpha} \\[2pt]
-    % PROVVISORIO: riga Sclafani et al.
-    Sclafani et al.~\cite{sclafani2010} & Numerical, CFL3D and OVERFLOW (SA, SST) & Effect of the turbulence model on shock position, $C_D$, $\alpha$ and $C_p$ & \ref{sec:val_turb} \\
+    Du and Agarwal~\cite{du2017} & Numerical, Fluent (SA, SST) & $\alpha$ at $C_L = 0.5$; $C_p$ at $\eta = 0.502$ and $0.846$; $C_L$ and $C_D$ versus $\alpha$ & \ref{sec:val_cruise}, \ref{sec:val_alpha} \\
     \hline
   \end{tabular}
 \end{table}
@@ -544,7 +540,41 @@ Taken together, the effects that are absent from the computations explain most o
 
 \section{Turbulence model sensitivity}
 \label{sec:val_turb}
-% TODO: k-omega vs SA alla condizione di crociera.
+The cruise condition was also computed with the Spalart--Allmaras model, to assess how much the solution depends on the turbulence closure and to obtain the reference for the comparison with STREAmS in Section~\ref{sec:val_streams}, which uses the same model. The computation was performed on the baseline grid at the same incidence, $\alpha = \SI{2.38}{\degree}$, with all the other settings of Section~\ref{sec:val_setup} unchanged. The model was used with the vorticity-based production term and without the curvature and corner-flow corrections available in Fluent. Starting from the hybrid initialisation, the lift and drag coefficients settled to constant values within about 200 iterations.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Integral coefficients at the cruise condition ($\alpha = \SI{2.38}{\degree}$, baseline grid) computed with the SST $k$--$\omega$ and Spalart--Allmaras models. Drag coefficients are given in counts, $C_{D,p}$ and $C_{D,f}$ being the pressure and friction contributions. The differences (Spalart--Allmaras minus SST) are computed before rounding and are also given for the single components; those of the trailing-edge bases, below 0.1 counts, are included in the totals but not listed.}
+  \label{tab:val_turb}
+  \small
+  \begin{tabular}{lccccc}
+    \hline
+     & $C_L$ & $C_D$ & $C_{D,p}$ & $C_{D,f}$ & $C_M$ \\
+    \hline
+    SST $k$--$\omega$          & 0.4993    & 277.6  & 151.1  & 126.5  & $-0.039$ \\
+    Spalart--Allmaras          & 0.5052    & 277.0  & 153.0  & 123.9  & $-0.051$ \\
+    Difference                 & $+0.0059$ & $-0.6$ & $+1.9$ & $-2.5$ & $-0.012$ \\
+    \quad fuselage             & $-0.0003$ & $-2.8$ & $+1.1$ & $-3.9$ & $0.000$ \\
+    \quad wing                 & $+0.0046$ & $+1.2$ & $+0.2$ & $+0.9$ & $-0.006$ \\
+    \quad horizontal tail      & $+0.0016$ & $+1.0$ & $+0.5$ & $+0.5$ & $-0.006$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The integral coefficients of the two solutions are compared in Table~\ref{tab:val_turb}. The Spalart--Allmaras model gives a lift coefficient higher by 0.0059, about 1\%, which corresponds to about \SI{0.04}{\degree} of incidence with the lift-curve slope of about 0.15 per degree used in Section~\ref{sec:val_cruise_exp}. The two solutions are therefore practically at the same lift, and they are compared at the same incidence. The total drag is also practically unchanged, the difference of 0.6 counts being smaller than the variation found over the grid family in Section~\ref{sec:val_mesh}. This agreement, however, results from two opposite changes: the friction drag decreases by 2.5 counts and the pressure drag increases by 1.9 counts. The reduction of friction is concentrated on the fuselage, $-3.9$ counts, while the friction on the wing and on the horizontal tail increases slightly; the increase of pressure drag is shared among the three components. The pitching moment becomes more nose-down by 0.012, a change divided almost equally between the wing and the horizontal tail, while the contribution of the fuselage does not change.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_cp_turb}
+  \caption{Pressure distributions at the six spanwise stations computed with the SST $k$--$\omega$ and Spalart--Allmaras models at the cruise condition ($\alpha = \SI{2.38}{\degree}$, baseline grid). The ETW measurements~\cite{rivers2015} ($\alpha = \SI{2.88}{\degree}$, $C_L = 0.498$) are shown for reference.}
+  \label{fig:val_turb_cp}
+\end{figure}
+
+The pressure distributions at the six stations are compared in Figure~\ref{fig:val_turb_cp}, where the ETW measurements are also reported for reference. On the lower surface the two models give practically the same distributions at all the stations, and the same holds for the upper surface at the two inboard stations, where the shock is weak. From $\eta = 0.502$ outwards the differences are confined to the region of the shock. With the Spalart--Allmaras model the shock lies further downstream, by less than 1\% of the local chord at $\eta = 0.502$, about 1.5\% at $\eta = 0.603$ and 2\% at $\eta = 0.846$, and the suction just upstream of it is slightly higher. At $\eta = 0.950$ the shock is found at about the same position, but it is sharper and is preceded by a higher suction, about $-0.70$ against $-0.65$, whereas in the SST solution the recompression is more gradual. A short distance downstream of the shock the distributions of the two models coincide again.
+
+These differences are consistent with the integral coefficients. The downstream displacement of the shock and the higher suction ahead of it increase the loading of the upper surface of the outer wing, consistently with the higher lift of the wing, $+0.0046$. Since the outer wing lies behind the moment reference centre (Section~\ref{sec:val_cruise_exp}), the same change makes the contribution of the wing to the pitching moment more nose-down. The horizontal tail, for its part, carries a download reduced by 0.0016, which accounts for the other half of the change in pitching moment.
+
+Overall, the turbulence model has a small effect on the cruise solution. The lift changes by about 1\% and the total drag by less than one count, and the pressure distributions differ only in the position and strength of the shock on the outer wing, by at most about 2\% of the chord. Larger differences are found in the split of the drag between pressure and friction and in the pitching moment, whose change is larger than the standard deviation of the DPW-IV solutions in Table~\ref{tab:val_cruise} but much smaller than the difference from the measurements discussed in Section~\ref{sec:val_cruise_exp}. On the outer wing the Spalart--Allmaras model places the shock even further downstream of the measured position, so that the change of model does not reduce the discrepancy observed in Section~\ref{sec:val_cruise_cp}. The Spalart--Allmaras solution computed with Fluent on the baseline grid is used in Section~\ref{sec:val_streams} as the reference for the validation of STREAmS.
 
 \section{Angle-of-attack sweep}
 \label{sec:val_alpha}
