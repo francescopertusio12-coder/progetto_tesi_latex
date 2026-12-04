@@ -1,6 +1,6 @@
 # Stato della tesi: documento di riferimento
 
-*Ultimo aggiornamento: 2 dicembre 2026. Da aggiornare a fine di ogni sessione di lavoro.*
+*Ultimo aggiornamento: 3 dicembre 2026. Da aggiornare a fine di ogni sessione di lavoro.*
 
 ## 1. Dati generali
 - **Autore:** Francesco Pertusio, matricola 1985385, LM in Ingegneria Aeronautica, Sapienza Università di Roma, a.a. 2025/2026.
@@ -29,7 +29,7 @@
 | 2.3 Grid generation strategy | fatto, con figure |
 | 2.4 Numerical setup | fatto; TODO rimando al capitolo di teoria sui modelli di turbolenza |
 | 2.5 Mesh sensitivity analysis | fatto su $C_L$ e $C_D$; TODO confronto dei $C_p$ fra le mesh; test con la mesh da 47 M in sospeso |
-| 2.6 Validation at cruise conditions (2.6.1 coefficienti, 2.6.2 $C_p$, 2.6.3 campo di moto, 2.6.4 fonti di discrepanza con gli esperimenti) | riorganizzata e inserita il 2 dicembre. Scelta: in 2.6.1 e 2.6.2 solo presentazione dei risultati e confronto, tutte le spiegazioni degli scarti nella 2.6.4. 2.6.1 e 2.6.2 riviste con Francesco; TODO rivedere la 2.6.4 paragrafo per paragrafo; TODO facoltativo: contour della separazione side-of-body |
+| 2.6 Validation at cruise conditions (2.6.1 coefficienti, 2.6.2 $C_p$, 2.6.3 campo di moto, 2.6.4 fonti di discrepanza con gli esperimenti) | riorganizzata e inserita il 2 dicembre. Scelta: in 2.6.1 e 2.6.2 solo presentazione dei risultati e confronto, tutte le spiegazioni degli scarti nella 2.6.4. 2.6.1, 2.6.2, 2.6.3 e 2.6.4 riviste con Francesco e inserite il 3 dicembre (2.6.4: introduzione, supporto, transizione, deformazione, sintesi; il blocco sulle pareti è stato tolto e assorbito nell'introduzione); TODO rilettura finale della 2.6; TODO facoltativo: contour della separazione side-of-body |
 | 2.7 Turbulence model sensitivity | da scrivere (serve il run Fluent SA sulla baseline) |
 | 2.8 Angle-of-attack sweep | da scrivere (α = 0–3°, mesh medium) |
 | 2.9 Validation of STREAmS | da scrivere |
@@ -178,7 +178,7 @@
     - ETW: punto della Fig. 20, $C_D$ 269.3, $C_M$ +0.036 (in Fig. 12 non c'è la curva CL–α dell'ETW);
   - NTF fino a 16 counts sotto l'ETW a pari α (17 a 3°); a pari $C_L$ le gallerie differiscono di circa 10 counts;
   - dati corretti per le pareti ma **non** per il supporto;
-  - twist aeroelastico (Fig. 27, NTF $C_L$ 0.494 / ETW 0.514): circa −0.38° a η 0.5, −0.93 / −1.0° a 0.8, −1.1° all'estremità.
+  - twist aeroelastico: Fig. 27 di Rivers 2015 (M 0.85, Re 5×10⁶; NTF Test 197 run 92, $C_L$ 0.494, rombi pieni; ETW run 182, $C_L$ 0.514, rombi vuoti). **Non è mai stata digitalizzata**: i valori sono letti a occhio sull'immagine del PDF (±0.03°), riverificati il 3 dicembre. η 0.5: ETW −0.38, NTF circa −0.45 (interpolato fra −0.31 a 0.43 e −0.56 a 0.55); η 0.6: −0.56; η 0.8: NTF −0.99, ETW −0.92; η 0.9: −1.01 / −1.05; estremità (solo ETW) −1.10 / −1.11. Nel testo: "about −0.4°, −1.0°, −1.1°".
     - I valori di Rivers 2010 (Fig. 5) sono stati scartati perché le etichette delle serie sembravano incoerenti.
 
 ## 7. Letteratura su supporto e twist (verificata sui PDF)
@@ -191,11 +191,19 @@
   - Scarto sul $C_M$ ridotto, ma "considerable differences remain".
   - Pressioni e urto migliori a η 0.502 e 0.727; a 0.95 l'urto si sposta a valle.
   - "From η ≈ 0.40 outward the c/4-line lies behind the model reference center".
+  - Dettagli riletti il 3 dicembre: autori Keye, Togiti, Eisfeld, Brodersen, Rivers. FSC con TAU + NASTRAN sul modello agli elementi finiti NASA del modello di galleria; griglia common L3 (5.1 M), SA-noft; DPW-5 case 2, α 0–4.5°, confronto con NTF Test 197 run 44.
+  - Meccanismo: la flessione verso l'alto dell'ala a freccia produce un twist a picchiare ("bending-torsion coupling of the backward-swept wing"), quindi meno portanza a pari α; la differenza FSC–rigido cresce con α.
+  - Scarto di $C_L$ (Table 4): 0°: 0.0456 → 0.0260; 3°: 0.0574 → 0.0118. Il residuo è "very similar" all'effetto del supporto di Rivers et al.
+  - **Resistenza:** differenze fra rigido e FSC "very small" fino a 2.5° (fonte diretta, migliore dell'affermazione indiretta di Cartieri); oltre, l'FSC ritarda la separazione d'urto sull'ala esterna.
+  - Pressioni a α = 3°: η 0.502 aspirazione più bassa e urto più vicino ai dati; η 0.727 (twist calcolato −1.09°) solo l'FSC concorda con plateau **e posizione dell'urto**; η 0.950 (twist −1.41°) urto spostato a valle con doppio urto, ma le prese di pressione non bastano a localizzare l'urto misurato. Nota: a pari α Keye trova l'urto migliorato a 0.502 e 0.727, mentre Eberhardt a pari $C_L$ lo trova ancora troppo a valle.
+  - All'epoca non c'erano misure di deformazione da confrontare con quelle calcolate.
   - Introduzione (p. 2, Fig. 2 e 3, η 0.501 e 0.95): i risultati DLR di DPW-4 e DPW-5 differiscono dalle pressioni NTF soprattutto alle sezioni più esterne, "nearly independent" dalla griglia (L2 coarse – L6 ultra fine). Citato così nella 2.6.2.
 - **`eberhardt2014`** (AIAA 2014-0251): WBT, CFD++, griglie da circa 10 M (modello di turbolenza non dichiarato).
   - A α 2.90°: $C_L$ NTF 0.494, con twist 0.535, rigido 0.596; il supporto vale circa −0.025 di $C_L$.
   - Con il twist torna l'aspirazione sull'ala esterna; a η 0.95 resta un eccesso.
-  - Anche con il twist e a pari $C_L$ (α 2.67°) l'urto esterno resta troppo a valle: "reason not known, similar to most DPW-5 solutions".
+  - Urto esterno troppo a valle anche con il twist, con più carico posteriore: "one of the primary reasons" dell'eccesso di portanza, "reason not known", "similar to most solutions submitted to the 5th DPW". **Detto per i confronti a pari α (Fig. 19–21), non a pari $C_L$**; la soluzione a pari $C_L$ (α 2.67°) della Fig. 14 a η 0.727 mostra a occhio lo stesso comportamento, ma non è scritto nel testo.
+  - Riletto per intero il 3 dicembre. Autori Eberhardt, Benedict, Hedges, Robinson, Tinoco. Twist misurato in NTF run 92, distribuzione diversa per ogni α ("Aero Twist") contro "Rigid As-Built"; usano anche VSAERO (pannelli, non usato da noi). Gli incrementi del supporto vengono dal loro rif. 17 = **Rivers, Hunter & Campbell 2012** (AIAA 2012-3209), non da `rivers2012support`.
+  - Il twist riduce la pendenza della retta di portanza e la stabilità ($dC_M/dC_L$); la frase sulla stabilità è stata tolta dal testo.
 - **`cartieri2017`** (ONERA S1MA, AIAA 2017-0964), configurazione WBH = WBT0:
   - stesso supporto in NTF, Ames ed ETW;
   - correzione far-field del supporto in ETW 25–30 counts;
@@ -204,6 +212,12 @@
   - ΔCM del supporto 0.036 a $C_L$ ≈ 0.4 (citato dal riassunto del DPW-IV);
   - sulle geometrie deformate del DPW-6, a $C_L$ 0.5, buon accordo tranne il carico posteriore sull'ala esterna; a $C_L$ 0.6 urto troppo a valle da η 0.502 in fuori (utile per il buffet);
   - separazione side-of-body con olio (scala reale): larga 21–26 cm, lunga 120–205 cm; SST circa 24 × 90–100 cm, SA 26 × 120–140 cm.
+  - Riletto per intero il 3 dicembre. Modello: ONERA Large Reference Model, stessa geometria del CRM in scala 220% (1/16.835), progettato per avere in crociera la stessa deformazione del modello NTF; in S1MA montato su **sting a Z** (diverso dal blade sting di NTF, Ames ed ETW).
+  - Calcoli elsA in aria libera (senza supporto) sulle geometrie DPW-6; nella Fig. 35 SA e k-ω SST **entrambi con QCR**. La media DPW-4 della Fig. 35 è quella estrapolata con Richardson (Table IV di Vassberg 2010), non la mediana fine.
+  - Dati ETW presi da ESWIRP (rif. [10]); la correzione far-field del supporto ETW è riportata al passivo ("from ETW"): **non** l'hanno calcolata loro. Le correzioni di supporto calcolate da ONERA (RANS con e senza sting, rif. [14] Cartieri & Mouton 2012) sono solo quelle di S1MA, fatte su WBVH e geometria DPW-5 e dichiarate da rifare sulle geometrie DPW-6.
+  - La correzione far-field ETW non include il $C_M$. A $C_L$ = 0.1 dati corretti solo per pareti e CFD differiscono di almeno 20 counts (prova che l'accordo al punto di progetto è casuale).
+  - Il ΔCM 0.036 del supporto è attribuito a [25] = riassunto DPW-IV, che però dice che lo studio del supporto non faceva parte del workshop: probabile errore di citazione, non usarlo.
+  - L'effetto piccolo del twist sulla polare lo riportano da [7] (Hue, Chanzy, Landier, DPW-6).
 - **Altri fatti verificati il 2 dicembre (per la 2.6.4):**
   - `vassberg2010`: l'α sperimentale è "a derived quantity", influenzato da supporto, pareti e aeroelasticità (fino a 0.3–0.4° per un modello come il CRM; numero non usato nel testo). NTF α 3.02°, cioè 0.68° sopra il continuo CFD. $C_M$ NTF +0.03785, "a good part" dovuta al supporto. $C_{L\alpha}$ ≈ 0.149/° (WBH), 0.139/° (WB).
   - `rivers2012support`: a 2.5° il supporto dà uno "stronger shock loading" sul dorso dell'ala; le variazioni più forti sono su fusoliera posteriore e coda. TWICS (NTF e Ames): wall signature, potenziale linearizzato con Prandtl–Glauert, ipotesi violata vicino a M = 1; parete omogenea in NTF, discreta in Ames; con la formulazione discreta la correzione d'incidenza dell'NTF potrebbe ridursi.
@@ -212,13 +226,19 @@
   - `cartieri2017`: dati NASA ed ETW simili prima della correzione del supporto, quindi "wall corrections are well taken into account"; correzioni di parete a potenziale linearizzato meno valide vicino a M = 1; zona laminare fino al 10% (meno resistenza) e trip non modellati (più resistenza); la differenza di twist ha "very little effect on the drag polar"; a $C_L$ 0.5 l'urto a η 0.727 e 0.846 è più a valle in ETW e S1MA che in NTF e Ames.
   - `eberhardt2014`: il supporto riduce la portanza a pari α e rende il $C_M$ più positivo; il twist riduce la pendenza della retta di portanza e la stabilità.
   - Stime nostre nel testo (non dalle fonti): supporto 0.027 / 0.149 ≈ 0.2° di α; twist più supporto (0.596 − 0.535 + 0.025) / 0.149 ≈ 0.6°.
-- **Nel testo della 2.6.4** (blocchi `\paragraph` nell'ordine supporto, pareti, transizione, deformazione):
+- **Nel testo della 2.6.4** (versione del 3 dicembre). Introduzione: i dati sono corretti solo per le pareti (`rivers2015`), quindi si trattano gli effetti non corretti. Poi blocchi `\paragraph` nell'ordine supporto, transizione, deformazione, e una sintesi finale.
+  - Supporto, quattro paragrafi: problema (con il DPW-IV), cosa dice Rivers & Hunter, cosa dice Cartieri, implicazioni per il nostro confronto (stima 0.2° e conclusioni su $C_M$, $C_D$, $C_p$).
+  - Deformazione, cinque paragrafi: introduzione (twist misurato, geometria rigida nei nostri calcoli, geometrie DPW-6), Keye, Eberhardt, Cartieri, conclusione per il nostro confronto (stima 0.6°, aspirazione esterna, $C_M$, $C_D$ piccolo da Keye, **disaccordo fra le fonti sulla posizione dell'urto**).
   - scarto di α: supporto (circa 0.2°) più twist, insieme circa 0.6°;
   - $C_M$: soprattutto supporto, più twist, senza chiudere lo scarto;
   - resistenza misurata dominata dal supporto, con un'ulteriore incertezza dalla transizione;
   - pareti coerenti fra le gallerie (α entro 0.15°, $C_D$ entro circa 10 counts): contribuiscono alla dispersione, non agli scarti sistematici;
   - il twist spiega il livello di aspirazione e l'eccesso a 0.95; **non** spiega posizione dell'urto e carico posteriore sull'ala esterna (causa non identificata).
-- **Non necessari per il capitolo 2:** Rivers, Hunter & Campbell 2012 (AIAA 2012-3209); König & Fares 2016 (Lattice-Boltzmann, numeri non verificati).
+- **Altri lavori sul supporto trovati il 3 dicembre (PDF non nel progetto, numeri da verificare prima di usarli):**
+  - Rivers, Hunter & Campbell 2012 (AIAA 2012-3209): seguito di `rivers2012support`, griglie con twist corretto; secondo un riassunto automatico, a 2° ΔCm +0.0435, ΔCL −0.0243, ΔCD −33.6 counts. Per ora non citato.
+  - Cartieri & Hue, NATO STO-MP-AVT-284: calcolo RANS dell'interferenza dei supporti sul CRM (PDF non aperto).
+  - Kohzai et al. 2013 (AIAA 2013-963): correzioni di parete e supporto per il CRM in scala 80% nella galleria JAXA. **Utile per i capitoli WMLES** (le misure di Koike sono JAXA).
+- **Non necessari per il capitolo 2:** König & Fares 2016 (Lattice-Boltzmann, numeri non verificati).
   - Per il buffet serviranno il riassunto del DPW-6 (Tinoco et al.) e i dati JAXA.
 - **Errori dell'analisi NotebookLM:** anno di Eberhardt (2014, non 2012) e di Rivers-Hunter-Campbell (2012, non 2013).
 - **Chiavi del .bib:** `vassberg2008`, `rivers2015`, `rivers2010` (non citata), `koike2016`, `du2017`, `vassberg2010`, `morrison2010`, `sclafani2010` (provvisoria), `schlichting1979`, `fluent2024`, `rivers2012support`, `keye2013`, `eberhardt2014`, `cartieri2017`.
@@ -239,7 +259,7 @@
   - `~/Documents/MATLAB/tesi/RANS/cp_eta_diversi`, che contiene:
     - `andamento_cp_eta_XXX`: esportazioni Fluent, baseline SST a 2.38°;
     - `andamento_cp_eta_XXX_exp.csv`: ETW;
-    - `dati_digitalizzati/`: $C_p$ di Du, cl/cd/cm di NTF, Ames ed ETW, twist;
+    - `dati_digitalizzati/`: $C_p$ di Du, cl/cd/cm di NTF, Ames ed ETW, twist. **Il file del twist viene da Rivers 2010 e non va usato** (etichette incoerenti); per il twist vale la lettura della Fig. 27 di Rivers 2015 (sezione 6). Da confermare con Francesco da quale paper vengono i file cl/cd/cm;
     - `plot_cp_cruise.py`: genera `fig_cp_cruise.pdf`; si lancia con `python3 plot_cp_cruise.py . fig_cp_cruise.pdf`.
 - **Estremi x delle sezioni Fluent** (m, per normalizzare x/c):
 
@@ -283,7 +303,7 @@
   - il ventre è specchiato e riportato alla stessa scala.
 
 ## 11. Cose in sospeso
-1. **Revisione della 2.6.4**, paragrafo per paragrafo come per 2.6.1 e 2.6.2: asciugare l'introduzione (non ripetere che gli scarti in α e $C_M$ sono comuni alle altre soluzioni numeriche, già detto nella 2.6.1); decidere `\paragraph` o `\subsubsection`. La bozza `capitoli/bozza_2_6_cruise.tex` è superata (inserita nel capitolo il 2 dicembre) e si può togliere.
+1. **Rilettura finale della 2.6** nel PDF. Metodo di lavoro concordato il 3 dicembre: Francesco incolla i testi nella bozza `capitoli/bozza_2_6_cruise.tex` e chiede di inserirli; il riferimento è il capitolo, la bozza contiene ancora il vecchio blocco sulla deformazione e non va reinserita così com'è. Facoltativi: "two shock systems" → "two shock structures" (2.6.3); frase sul twist calcolato da Keye maggiore di quello misurato (proposta, non inserita). Decidere `\paragraph` o `\subsubsection` nella 2.6.4.
 2. Contour della separazione side-of-body (wall shear in x alla radice del bordo d'uscita), da confrontare con la Table 2 di Du e con l'olio di Cartieri. Facoltativo, nella 2.6.3.
 3. Sezione 2.7, SST contro SA: serve il run Fluent SA sulla baseline; eventualmente Sclafani et al.
 4. Sezione 2.8, sweep in α da 0 a 3° sulla mesh medium: confronto con NTF, Ames, ETW, DPW-IV e Du (cl e cd di Du digitalizzati: `cl_WBT_paper_Du.csv`, `cd_WBT_paper_Du.csv`, tre serie concatenate: exp 10 punti, SST 8, SA 3).
