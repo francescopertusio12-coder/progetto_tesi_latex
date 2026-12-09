@@ -1,6 +1,6 @@
 # Stato della tesi: documento di riferimento
 
-*Ultimo aggiornamento: 4 dicembre 2026. Da aggiornare a fine di ogni sessione di lavoro.*
+*Ultimo aggiornamento: 9 dicembre 2026. Da aggiornare a fine di ogni sessione di lavoro.*
 
 ## 1. Dati generali
 - **Autore:** Francesco Pertusio, matricola 1985385, LM in Ingegneria Aeronautica, Sapienza Università di Roma, a.a. 2025/2026.
@@ -31,16 +31,16 @@
 | 2.5 Mesh sensitivity analysis | fatto su $C_L$ e $C_D$; TODO confronto dei $C_p$ fra le mesh; test con la mesh da 47 M in sospeso |
 | 2.6 Validation at cruise conditions (2.6.1 coefficienti, 2.6.2 $C_p$, 2.6.3 campo di moto, 2.6.4 fonti di discrepanza con gli esperimenti) | riorganizzata e inserita il 2 dicembre. Scelta: in 2.6.1 e 2.6.2 solo presentazione dei risultati e confronto, tutte le spiegazioni degli scarti nella 2.6.4. 2.6.1, 2.6.2, 2.6.3 e 2.6.4 riviste con Francesco e inserite il 3 dicembre (2.6.4: introduzione, supporto, transizione, deformazione, sintesi; il blocco sulle pareti è stato tolto e assorbito nell'introduzione); TODO rilettura finale della 2.6; TODO facoltativo: contour della separazione side-of-body |
 | 2.7 Turbulence model sensitivity | inserita il 4 dicembre (approvata da Francesco): cinque paragrafi, `tab:val_turb` (Table 2.8), `fig:val_turb_cp` = `fig_cp_turb.pdf` (Figure 2.12). Scelta: solo confronto SST–SA dei propri run a pari α, niente paper, niente regioni separate; l'unico rimando all'ETW è la frase finale sull'urto esterno. Compilata in una copia: nessun errore, riferimento indefinito o overfull |
-| 2.8 Angle-of-attack sweep | da scrivere (α = 0–3°, mesh medium) |
+| 2.8 Angle-of-attack sweep | **inserita il 5 dicembre** (approvata da Francesco così com'era nella bozza `capitoli/bozza_2_8_alpha.tex`); compilata senza errori, riferimenti indefiniti o overfull. Nella stessa modifica, nella 2.5, "about 0.15 per degree" → "about 0.14 per degree" (pendenza dello sweep 0.144). Il 9 dicembre paragrafo d'apertura riscritto con Francesco (un punto solo può tornare per compensazione di errori; si controllano pendenza della portanza e crescita della resistenza; la pendenza è confrontabile con le gallerie nonostante lo spostamento in α; sviluppo dell'urto con α). Tolto per scelta di Francesco il rimando al buffet nell'apertura (resta nel paragrafo finale della 2.8.3). Tre sottosezioni: Lift, Drag, Pressure distributions (label `sec:val_alpha_lift`, `_drag`, `_cp`); `tab:val_alpha`, `fig:val_alpha_coeffs` = `fig_alpha_coeffs.pdf` (a CL–α, b CD–α, c polare, legenda nel quarto riquadro), `fig:val_cp_alpha` = `fig_cp_alpha.pdf` (η 0.283, 0.502, 0.846). Dettagli nella sezione 9 |
 | 2.9 Validation of STREAmS | da scrivere |
 | 2.10 Summary and implications for the unsteady analysis | da scrivere |
 | 03 Discussion of Results | vuoto |
 | 04 Conclusioni | segnaposto |
 
 - **Label principali del capitolo 2:**
-  - sezioni: `sec:val_intro`, `sec:val_testcase`, `sec:val_geometry`, `sec:val_flow`, `sec:val_refdata`, `sec:val_grid`, `sec:val_domain`, `sec:val_surfmesh`, `sec:val_volmesh`, `sec:val_gridquality`, `sec:val_setup`, `sec:val_mesh`, `sec:val_cruise`, `sec:val_cruise_coeffs`, `sec:val_cruise_cp`, `sec:val_cruise_flow`, `sec:val_cruise_exp`;
-  - sezioni citate ma ancora da scrivere: `sec:val_turb`, `sec:val_alpha`;
-  - tabelle: `tab:val_refquantities`, `tab:val_flowconditions`, `tab:val_refdata`, `tab:val_meshparams`, `tab:val_setup`, `tab:val_gridfamily`, `tab:val_cruise`.
+  - sezioni: `sec:val_alpha`, `sec:val_alpha_lift`, `sec:val_alpha_drag`, `sec:val_alpha_cp`, `sec:val_turb`, `sec:val_intro`, `sec:val_testcase`, `sec:val_geometry`, `sec:val_flow`, `sec:val_refdata`, `sec:val_grid`, `sec:val_domain`, `sec:val_surfmesh`, `sec:val_volmesh`, `sec:val_gridquality`, `sec:val_setup`, `sec:val_mesh`, `sec:val_cruise`, `sec:val_cruise_coeffs`, `sec:val_cruise_cp`, `sec:val_cruise_flow`, `sec:val_cruise_exp`;
+  - sezioni citate ma ancora da scrivere: `sec:val_streams`;
+  - tabelle: `tab:val_refquantities`, `tab:val_flowconditions`, `tab:val_refdata`, `tab:val_meshparams`, `tab:val_setup`, `tab:val_gridfamily`, `tab:val_cruise`, `tab:val_turb`, `tab:val_alpha`.
 - **Figure del capitolo 2, nell'ordine:**
 
 | Figura | Label | File |
@@ -56,6 +56,9 @@
 | Contour del $C_p$ | `fig:val_cp_contour`, (a) `_up`, (b) `_low` | `fig_cp_contour_alto.png` + `fig_cbar_cp.pdf`, `fig_cp_contour_basso.png` |
 | $C_p$ alle sei stazioni | `fig:val_cp_cruise` | `fig_cp_cruise.pdf`, tre righe da due pannelli |
 | Mach sulle sezioni η = 0.502 e 0.846 | `fig:val_mach` | `fig_mach_eta0502.png`, `fig_mach_eta0846.png`, `fig_cbar_mach.pdf` |
+| $C_p$ SST contro SA (2.7) | `fig:val_turb_cp` | `fig_cp_turb.pdf` |
+| Sweep: CL–α, CD–α, polare (2.8) | `fig:val_alpha_coeffs` | `fig_alpha_coeffs.pdf` |
+| Sweep: $C_p$ a η 0.283, 0.502, 0.846 (2.8) | `fig:val_cp_alpha` | `fig_cp_alpha.pdf` |
 
 ## 3. Caso di prova e setup
 - **Configurazione:** CRM WBT0 (ala, fusoliera, piano di coda a 0°), geometria rigida (CAD del DPW-VI, ala indeformata), scala reale, semimodello con piano di simmetria.
@@ -255,7 +258,30 @@
   - $C_p$ SA: `RANS/cp_eta_diversi/dati_digitalizzati/M085_Re6mln_experimental_comparison/cp/spalart_almaras/cp_eta_XXX_sa`. Urto sul dorso (gradiente massimo, script `plot_cp_turb.py --urti`): SST 0.539, 0.508, 0.450, 0.498 a η 0.502, 0.603, 0.846, 0.950; SA 0.545, 0.524, 0.472, 0.485. A 0.950 la SA ha urto più netto e aspirazione −0.70 contro −0.65. Ventre e stazioni interne identici.
   - Servono anche per la 2.9 (STREAmS contro Fluent SA sulla stessa griglia). STREAmS: $C_L$ 0.522 in `wall_mean_coefficients_27mln.csv` (α da confermare).
 
-## 9. File e cartelle
+## 9. Sweep in α (sezione 2.8)
+- **Run:** Fluent SST, mesh medium (20 M), α = 0, 1, 2, 3° (confermato SST da Francesco il 5 dicembre). Il punto a 2.38° nel testo è quello della **baseline** (decisione del 5 dicembre); Francesco sta rifacendo il 2.38° sulla medium: se arriva, valutare se sostituirlo.
+- **Coefficienti** (dai vettori del blocco "Forces" dei force report, direzioni esatte; CD in counts):
+
+| α | CL | CD | CDp | CDf | CD − CL²/(πAR) | CM |
+|---|---|---|---|---|---|---|
+| 0 | 0.15505 | 183.5 | 55.1 | 128.4 | 175.0 | +0.0740 |
+| 1 | 0.29597 | 206.3 | 78.2 | 128.1 | 175.3 | +0.0236 |
+| 2 | 0.44200 | 250.3 | 123.2 | 127.0 | 181.2 | −0.0216 |
+| 2.38 (baseline) | 0.49931 | 277.6 | 151.1 | 126.5 | 189.4 | −0.0390 |
+| 3 | 0.58484 | 348.5 | 224.2 | 124.3 | 227.5 | −0.0607 |
+
+- **Numeri del testo:** pendenza ai minimi quadrati 0.144/° (scarti < 0.002), α a portanza nulla −1.1°. Du SST (digitalizzato): ΔCL −0.003, +0.005, +0.005, +0.010 a 0–3°; ΔCD +9.4, +5.8, +6.5, +6.9 counts (+5.8 alla crociera). Gallerie a pari CL (digitalizzate, Rivers 2015 Fig. 12 pannelli ingranditi, α 2–4°): offset di α NTF 0.61/0.64/0.77°, Ames 0.60/0.61/0.73° a CL 0.44/0.50/0.585; pendenza misurata 0.14–0.16/° fino a circa 3.2°, poi la curva piega (NTF 0.129 a 3.33°, 0.089 a 3.58°); ΔCD (CFD − galleria) a CL 0.44: NTF +16.5, Ames +24.6; ΔCM (galleria − CFD): NTF 0.079, 0.079, 0.089; Ames 0.084, 0.084, 0.094.
+- **Cp** (urto = gradiente massimo, controllato a vista): 0° e 1° nessun urto netto; 2°: η 0.502 urto al 49% (−0.81 → −0.46) più seconda compressione, η 0.283 debole al 58%, η 0.846 compressione graduale in due tratti (circa 40% e oltre 60%); 3°: urto singolo al 64%, 57%, 51% (Cp a monte −0.72, −1.01, −0.93). Minimo del ventre: 0.283 da −0.60 a −0.34, 0.502 da −0.39 a −0.19, 0.846 da −0.34 a −0.11; carico posteriore invariato da circa il 70%.
+- **Separazione dorso/ventre dei Cp a 0° e 1°:** il criterio sui valori di Cp fallisce (a 0° le curve si incrociano a 0.283 e 0.846); si usano le etichette dei nodi dei casi a 2° e 3° (stessa mesh, stessi nodi). È dentro `plot_alpha_sweep.py`.
+- **Scelte concordate:** niente grafico CM–CL né studio di stabilità (CM solo in tabella e in una frase); CD–α incluso; polare CD–CL nella figura; CD − CL²/(πAR) solo in tabella e testo; non usati la serie "exp" di Du (dati NTF ripresi dal riassunto DPW-IV, a 3° circa 14 counts sopra l'NTF di Rivers 2015), la SA di Du (solo 0–2°), il polare corretto di Cartieri.
+- **Fatti verificati sui PDF (5 dicembre):**
+  - `vassberg2010`: caso 1b del DPW-IV = polari su griglie **medium**, α = 0, 1, 1.5, 2, 2.5, 3, 4°; CLα ≈ 0.149/° (WBH), 0.139/° (WB); "Unanimously, the data concur that the lift-curve break occurs between 3°-4°"; anche le curve di CM rompono fra 3° e 4°, "likely" per stallo dell'ala esterna (rottura instabile) o crescita della separazione side-of-body (stabile); NTF rompe instabile a CL ≈ 0.56; −dCM/dCL ≈ 0.271 (WBH) a CL 0.5 (non usato); polare di resistenza idealizzata CD − CL²/(πAR), eq. (2), banda di 35 counts a basso CL e 45 a CL 0.5.
+  - `morrison2010`, Table 4: griglie DPW-IV medium da 9.9 a 21.3 M punti (linea guida 10 M); niente statistiche per il caso 1b.
+  - `du2017`: "exp" = galleria dal riassunto DPW-IV [7]; "sst0" = Oswald (ANSYS, non digitalizzato); pendenza "about 0.146 deg⁻¹" a piccoli α; la pendenza cala oltre 2.5° "due to flow separation"; α WBT 0, 1, 2, 2.38, 2.5, 3, 4°; griglia circa 11 M nodi. I valori di Du nella Table 2.6 (α 2.38, CL 0.4987, CD 272) vengono dalla digitalizzazione: nel testo di Du c'è solo "CL = 0.5 at α = 2.38°".
+  - `rivers2012support`: riduzione di resistenza del supporto 26 counts a 0°, 42 a 2.5°, 60 a 5° (testo); ΔCm 0.0414, 0.0467, 0.0450.
+  - `rivers2015` Fig. 12: pannelli completi (α −3…12°, scala grossolana, solo NTF e Ames) e ingranditi (α 2–4°, quelli digitalizzati); l'ETW non ha la curva CL–α.
+
+## 10. File e cartelle
 - **Tesi:** `~/Desktop/progetto_tesi_latex`.
   - Repository git su `main`, remote `git@github.com:francescopertusio12-coder/progetto_tesi_latex.git`.
   - Commit e push li fa Francesco.
@@ -264,10 +290,12 @@
   - Backup fatti prima delle modifiche: `claude/backup/` (file con data e ora nel nome).
 - **Altre cartelle:**
   - `~/Desktop/tesi_latex`: versione vecchia, non usarla.
+  - `~/Documents/MATLAB/tesi/RANS/alpha_sweep/`: sweep SST sulla medium, una cartella per α (`alpha_0` … `alpha_3`) con `andamento_cp_eta_283/502/846` e i report di forze e momento, più `coefficienti_alpha_sweep.csv`.
+  - `~/Desktop/file_tesi_utili/grafici_digitalizzati/`: copia di Francesco degli stessi dati (gallerie, Cp di Du, Cp SA di crociera, sweep in `fluent_SA_M085_Re6mln/alfa*`, che però è SST). Mancano lì le curve CL/CD di Du e i Cp ETW, che stanno in `RANS/`.
   - `~/Documents/MATLAB/tesi/RANS/cp_eta_diversi`, che contiene:
     - `andamento_cp_eta_XXX`: esportazioni Fluent, baseline SST a 2.38°;
     - `andamento_cp_eta_XXX_exp.csv`: ETW;
-    - `dati_digitalizzati/`: $C_p$ di Du, cl/cd/cm di NTF, Ames ed ETW, twist. **Il file del twist viene da Rivers 2010 e non va usato** (etichette incoerenti); per il twist vale la lettura della Fig. 27 di Rivers 2015 (sezione 6). Da confermare con Francesco da quale paper vengono i file cl/cd/cm;
+    - `dati_digitalizzati/`: $C_p$ di Du, cl/cd/cm di NTF, Ames ed ETW, twist. **Il file del twist viene da Rivers 2010 e non va usato** (etichette incoerenti); per il twist vale la lettura della Fig. 27 di Rivers 2015 (sezione 6). I file cl/cd/cm di NTF, Ames ed ETW vengono dai pannelli ingranditi della Fig. 12 di Rivers 2015 (α circa 2–4°);
     - `plot_cp_cruise.py`: genera `fig_cp_cruise.pdf`; si lancia con `python3 plot_cp_cruise.py . fig_cp_cruise.pdf`.
 - **Estremi x delle sezioni Fluent** (m, per normalizzare x/c):
 
@@ -286,10 +314,11 @@
   - `make_cp.py`, `make_cp_basso.py`: contour del $C_p$;
   - `make_mach.py`: sezioni di Mach;
   - `make_cbar.py`: barre dei colori;
+  - `plot_alpha_sweep.py`: genera `fig_alpha_coeffs.pdf` e `fig_cp_alpha.pdf` (più le anteprime png); si lancia con `python3 plot_alpha_sweep.py <cartella RANS> <cartella di uscita>`.
   - `plot_cp_turb.py`: genera `fig_cp_turb.pdf` (SST, SA, ETW in grigio); si lancia con `python3 plot_cp_turb.py <cartella SST> <cartella SA> <pdf>`, oppure con `--urti` al posto del pdf per stampare le posizioni d'urto. Separa dorso e ventre e disegna linee.
   - Lavorano sulle PNG originali di Fluent (2400×1800).
 
-## 10. Procedure ricorrenti
+## 11. Procedure ricorrenti
 - **Salvataggio immagini da Fluent (TUI):**
   ```
   /display/set/picture/driver/png
@@ -311,15 +340,17 @@
   - le stazioni si posizionano con la scala ricavata dai bordi d'attacco e d'uscita: dorso 33.0494 px/m, col = 108.066 + 33.0494·x, riga = 1319.5 − 33.048·y;
   - il ventre è specchiato e riportato alla stessa scala.
 
-## 11. Cose in sospeso
+## 12. Cose in sospeso
 1. **Rilettura finale della 2.6** nel PDF. Metodo di lavoro concordato il 3 dicembre: Francesco incolla i testi nella bozza `capitoli/bozza_2_6_cruise.tex` e chiede di inserirli; il riferimento è il capitolo, la bozza contiene ancora il vecchio blocco sulla deformazione e non va reinserita così com'è. Facoltativi: "two shock systems" → "two shock structures" (2.6.3); frase sul twist calcolato da Keye maggiore di quello misurato (proposta, non inserita). Decidere `\paragraph` o `\subsubsection` nella 2.6.4.
 2. Contour della separazione side-of-body (wall shear in x alla radice del bordo d'uscita), da confrontare con la Table 2 di Du e con l'olio di Cartieri. Facoltativo, nella 2.6.3.
 3. Sezione 2.7: inserita il 4 dicembre. Resta aperto solo se dichiarare nella 2.4 che il viscous heating è disattivato.
-4. Sezione 2.8, sweep in α da 0 a 3° sulla mesh medium: confronto con NTF, Ames, ETW, DPW-IV e Du (cl e cd di Du digitalizzati: `cl_WBT_paper_Du.csv`, `cd_WBT_paper_Du.csv`, tre serie concatenate: exp 10 punti, SST 8, SA 3).
+4. Sezione 2.8: inserita il 5 dicembre. Resta solo l'eventuale sostituzione del punto a 2.38° (oggi baseline) con quello della medium, quando arriva il nuovo run di Francesco: cambierebbero una riga di `tab:val_alpha`, il punto vuoto di `fig_alpha_coeffs.pdf` (rigenerare con `plot_alpha_sweep.py`) e la frase sul punto di crociera nell'apertura della 2.8.
 5. Sezione 2.9, STREAmS: setup, trasferimento della mesh, confronto con Fluent SA e con le misure.
 6. Sezione 2.10, sintesi e implicazioni per le WMLES.
 7. Sezione 2.5: $C_p$ per mesh, test da 47 M, numero esatto di celle delle mesh rade.
 8. Rimando al capitolo di teoria sui modelli di turbolenza (2.4).
 9. Titolo in `MAIN_TESI.tex`, titoli dei capitoli in inglese, abstract, coerenza "Modeled"/"Modelled".
 10. Decidere se togliere `rivers2010` e `sclafani2010` dal .bib (Sclafani è già stato tolto dalla 2.2.3; nessuna delle due chiavi è citata).
-11. Da qui in poi: capitoli WMLES (Koike 2016, lavoro WMLES di riferimento, deformazione del modello JAXA).
+11. Rinominare (Francesco) la cartella `Desktop/file_tesi_utili/grafici_digitalizzati/fluent_SA_M085_Re6mln/alfa*`: contiene lo sweep **SST**, non SA.
+12. Facoltativo: dire nella didascalia della Table 2.6 che i valori di Du sono letti dalle figure.
+13. Da qui in poi: capitoli WMLES (Koike 2016, lavoro WMLES di riferimento, deformazione del modello JAXA).
