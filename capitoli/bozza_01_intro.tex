@@ -1,0 +1,197 @@
+% BOZZA dell'introduzione (capitolo 1), 14 dicembre 2026.
+% Paragrafo 1 della sezione 1.1 (Context and motivation), secondo il piano approvato il 14 dicembre.
+% Si inserisce in capitoli/01_introduzione.tex solo dopo l'ok di Francesco; le voci .bib in fondo
+% si aggiungono a references.bib nello stesso momento.
+
+\section{Context and motivation}
+\label{sec:intro_context}
+
+The aerodynamic design of a transport aircraft requires reliable predictions of its behaviour over the whole range of conditions in which it will operate. For a long time these predictions came mainly from wind-tunnel and flight tests; over the last decades numerical simulation has joined them, complementing the experiments rather than replacing them~\cite{drikakis2016}. Computational fluid dynamics (CFD) has moved from a research tool to a routine part of the design process, and it has changed the way aircraft are designed~\cite{drikakis2016,spalart2016}. One of the areas where it is most established is the design of the wing for cruise~\cite{spalart2016}, and its extensive use has considerably reduced the wind-tunnel time needed in aircraft development programmes~\cite{slotnick2014}. This success is linked to the nature of the flow at cruise, where the boundary layers remain largely attached: in this regime the Reynolds-averaged Navier--Stokes (RANS) equations, which have become the standard approach in industry, give reasonably accurate predictions~\cite{goc2021,slotnick2014}. An aircraft, however, must also be designed for conditions far from cruise, at the edges of the flight envelope, where the flow becomes more complex and harder to predict~\cite{slotnick2014,spalart2016}.
+% PARAGRAFO 1 inserito nel capitolo il 14 dicembre alle 17:55 (con le quattro voci .bib).
+% VERSIONE 2 (14 dicembre, 17:50): discorso piu' generale, tolta la certificazione e l'esempio della retta di portanza
+% (la v1 e' in claude/backup/bozza_01_intro_20261214_1750.tex). Chiavi dentro ogni \cite in ordine alfabetico, cosi'
+% con lo stile sapthesis (bibliografia alfabetica) i numeri escono crescenti.
+% FONTI (verificate nei PDF il 14 dicembre):
+% frase 1: considerazione generale, senza citazione.
+% frase 2: drikakis2016 p. 14 (l'analisi computazionale complementa l'approccio sperimentale).
+% frase 3: drikakis2016 pp. 13-14 (sviluppo dagli anni '60-'70; la CFD e' diventata un elemento chiave e ha cambiato il
+%          modo di progettare aerei e veicoli spaziali); spalart2016 p. 210 (CFD "instrumental" nel progetto).
+% frase 4: spalart2016 p. 210 e p. 214, sez. 2.1 (successo nel progetto dell'ala ad alta velocita', usata pesantemente);
+%          slotnick2014 p. 4 (uso estensivo della CFD accreditato di forti riduzioni del tempo di galleria nei programmi).
+% frase 5: goc2021 p. E14-2 (successo in crociera legato a strati limite in gran parte attaccati, dove i RANS sono
+%          relativamente accurati); slotnick2014 p. 4 (RANS metodo di riferimento nell'industria) e p. 12, sez. 5.2.
+% frase 6: spalart2016 p. 226 (condizioni critiche ai margini dell'inviluppo, "probabilmente" piu' difficili da prevedere);
+%          slotnick2014 p. 4 (i limiti dei RANS nei flussi separati confinano l'uso affidabile della CFD a una piccola
+%          parte dell'inviluppo). Aggancio al paragrafo 2, che sviluppa il perche'.
+
+% === PARAGRAFO 2 (14 dicembre, 18:05; inserito nel capitolo alle 18:08): limiti delle RANS fuori dalla crociera ===
+In these conditions the boundary layer is more likely to separate from the surface. At low speed this happens at high angles of attack, close to maximum lift, while on a transonic wing the shock wave on the upper surface can become strong enough to separate the boundary layer behind it. Separated flows are the main weakness of RANS methods. Predicting them requires both the point where the boundary layer separates and the effect of the separated region back on the boundary layer~\cite{slotnick2014}, and in a RANS computation both depend on the turbulence model, which represents the effect of all the turbulent eddies on the mean flow. With current models all types of separated flow are still difficult to predict~\cite{slotnick2014}, and a breakthrough in turbulence modelling that would change this is considered unlikely~\cite{spalart2016}. A case of direct interest for this work is transonic buffet, discussed later in this chapter, which has a large practical impact and remains a difficult problem for CFD~\cite{spalart2016}.
+% FONTI (verificate nei PDF il 14 dicembre):
+% frasi 1-2: considerazioni generali di aerodinamica, senza citazione.
+% frase 3: slotnick2014 p. 1 (uso affidabile della CFD confinato dall'incapacita' di prevedere i flussi turbolenti separati)
+%          e p. 12, sez. 5.2 (la previsione dei flussi con separazione e' "perhaps the single, most critical area").
+% frase 4: slotnick2014 p. 12, sez. 5.2 (due elementi da modellare: posizione esatta della separazione, controllata dallo
+%          strato limite, e retroazione della regione separata sullo strato limite). La seconda meta' (il modello di
+%          turbolenza rappresenta l'effetto di tutti i vortici sul moto medio) e' la definizione delle RANS (capitolo 2).
+% frase 5: slotnick2014 p. 12, sez. 5.2 ("all types of separated flows are still difficult to predict"; tra gli esempi
+%          "high-speed (buffet-limited) stall"); spalart2016 abstract p. 209 (aspettative basse di una svolta nella
+%          modellazione della turbolenza; la fisica fuori progetto con separazione restera' una sfida).
+% (18:06) frase 6 riscritta su richiesta di Francesco: il buffet transonico come unico esempio, diretto (e' il caso
+%          delle WMLES); tolto il richiamo all'elenco del Vision 2030 ("high-speed (buffet-limited) stall", p. 12).
+% frase 6: spalart2016 p. 226 (il buffet resta un campo difficile per la CFD instazionaria, ma di grande impatto).
+%          TODO: "discussed later in this chapter" diventa un \ref alla sezione 1.2 quando avra' la sua label.
+% (15 dicembre, 11:58) frase 7 TOLTA su decisione di Francesco: "LES di un velivolo completo" poteva confondere con il
+%          paragrafo 3 ed era un obiettivo datato; il paragrafo 2 ora finisce sul buffet.
+% frase 7: slotnick2014 p. 20, Grand Challenge 1 (LES di un velivolo completo con propulsione in tutto l'inviluppo, buffet
+%          transonico compreso; prestazioni legate alla previsione della separazione).
+% Non usato, eventualmente da aggiungere: spalart2016 p. 226, esempio della pendenza della retta di portanza delle sezioni
+% di un'ala transonica ad alti alfa e Mach (difficile da prevedere).
+
+% === PARAGRAFO 3 (14 dicembre, 18:15; inserito nel capitolo alle 18:16): simulazioni scale-resolving e costo vicino alla parete ===
+% VERSIONE 2 (15 dicembre, 11:50; inserita nel capitolo alle 11:52 al posto della v1): piu' breve, su richiesta di Francesco.
+% Tolti gli esponenti di Choi e Moin e il numero di punti per il profilo alare (uno-tre ordini di grandezza); rimessi, su
+% richiesta, l'inciso sui vortici grandi che portano l'energia e la sigla DNS. I dettagli sul numero di punti vanno nel capitolo 2.
+% Fonti v2: frase 1 slotnick2014 p. 12; frase 3 spalart2016 p. 224; frase 4 goc2021 p. E14-2 (descrizione della WMLES) e
+% choi2012 abstract (N_wm ~ Re_Lx contro Re_Lx^(13/7)); frase 5 slotnick2014 p. 1. La v1 e' in claude/backup/01_introduzione_20261215_1152.tex.
+A better description of separated flows is expected from scale-resolving simulations, in which at least part of the turbulent eddies that drive separation is computed rather than modelled~\cite{slotnick2014}. In a large-eddy simulation (LES) the larger eddies, which carry most of the energy and depend on the geometry of the flow, are resolved in space and time and only the effect of the smaller ones is modelled, so that unsteady phenomena such as buffet can be computed directly. The main obstacle is the cost near the wall, where the energetic eddies are very small and become smaller as the Reynolds number increases: resolving them, as in wall-resolved LES, is not expected to become possible on aircraft long before direct numerical simulation (DNS)~\cite{spalart2016}. Wall-modelled LES (WMLES) avoids this cost by resolving only the outer part of the boundary layer and representing the near-wall region with a wall model, so that the number of grid points grows only linearly with the Reynolds number~\cite{choi2012,goc2021}. For this reason, WMLES, together with hybrid RANS--LES methods, is considered the most promising route to the prediction of separated flows on aircraft~\cite{slotnick2014}. These methods are described in the next chapter.
+% FONTI (verificate nei PDF il 14 dicembre):
+% frase 1: slotnick2014 p. 12, sez. 5.2 (simulazioni instazionarie con modelli avanzati, DES o LES, per risolvere le scale
+%          turbolente che guidano la nascita e la propagazione della separazione).
+% frasi 2-3: definizione della LES e sua conseguenza (soluzione instazionaria), senza citazione: materiale da manuale,
+%          da citare nel capitolo 2 (Pope).
+% frase 4: fisica di base dello strato limite (scala viscosa che si riduce con Re), senza citazione.
+% frase 5: choi2012 abstract e p. 011702-4 (N_wr ~ Re_Lx^(13/7), N_DNS ~ Re_Lx^(37/14); Lx = lunghezza della lastra
+%          nella direzione della corrente); spalart2016 p. 224 (LES risolta a parete, "quasi-DNS", non possibile molto prima
+%          della DNS).
+% frase 6: goc2021 p. E14-2 (effetto d'insieme delle strutture vicino a parete modellato, vortici che scalano con lo
+%          spessore dello strato limite risolti); spalart2016 p. 224 (parte bassa modellata, parte alta in LES).
+% frase 7: choi2012 abstract (N_wm ~ Re_Lx) e p. 011702-4 con Table I (profilo con allungamento 4, senza separazione,
+%          Re_c da 10^7 in su: da uno a tre ordini di grandezza in meno). NB: a Re_c = 10^6 la Table I da' numeri vicini
+%          (3.6e7 contro 5.2e7): il vantaggio vale ai Reynolds di volo.
+% frase 8: slotnick2014 p. 1 (miglioramenti delle sole RANS improbabili, LES impraticabile per molte applicazioni,
+%          ibridi RANS-LES e WMLES "best prospects", con problemi di modellazione ancora aperti).
+% frase 9: TODO \ref al capitolo 2 (Turbulence modelling) quando avra' la sua label.
+
+% === PARAGRAFO 4, VERSIONE 2 (14 dicembre, 18:35; ultima frase precisata e inserito nel capitolo il 15 dicembre alle 11:15): dalle CPU alle GPU ===
+% VERSIONE 3 (15 dicembre, 12:05; inserita nel capitolo alle 12:07): Goc riassunto in una frase (tolti 157 M celle, 7 ore contro 7.5 giorni, costo
+% monetario, stima per il volo). Fonti: goc2021 p. E14-1 (meno di un giorno, GPU), p. E14-4 (costo fino a un ordine di
+% grandezza minore delle piattaforme CPU), p. E14-17 Table 1 (stessa simulazione su CPU e GPU). La v2 e' in claude/backup/01_introduzione_20261215_1207.tex.
+% Tamaki e Kawai 2024 NON va qui: hanno usato Fugaku (CPU: 36,864 e 145,152 core, 2.2 e 9.4 miliardi di celle, 27 e 65 h),
+% non GPU; restano per il paragrafo 9.
+% (v1 in claude/backup/bozza_01_intro_20261214_1835.tex; tolti Chapman, la previsione dell'exaflop, il "wait-and-see" e TOP500)
+For a long time, the progress of CFD has been driven by the growth of computing power, which has reduced computing times more than the improvements in the algorithms~\cite{drikakis2016}. The first gains came from faster processors; codes were then parallelised by dividing the computational domain among many processors, and the performance of the largest supercomputers grew mainly through the number of processors, at the price of higher cost and power consumption~\cite{spalart2016}. Since about 2012, however, the performance of single processors has no longer grown at the rate described by Moore's law~\cite{spalart2016}, and high-performance computing has moved towards systems in which conventional processors (CPUs) are combined with graphics processing units (GPUs), which perform a very large number of simple operations in parallel and offer high performance with good energy efficiency~\cite{bernardini2021}. For CFD this change is not automatic: codes written for CPUs have to be adapted, or rewritten, to exploit the new hardware, and the CFD Vision 2030 study described it as a shift that may require rethinking current algorithms and software~\cite{slotnick2014}. Solvers designed for GPUs have since shown the benefit of this effort: Goc et al.~\cite{goc2021}, for example, completed the WMLES of a complete aircraft model at wind-tunnel conditions in less than a day, at a much lower cost than with the same computation on CPUs.
+% FONTI (verificate nei PDF il 14 dicembre):
+% frase 1: drikakis2016 p. 15 (riduzione dei tempi di soluzione venuta piu' dall'hardware che dagli algoritmi).
+% frase 2: spalart2016 p. 222, sez. 3.5 (parallelismo con decomposizione del dominio, MPI e OpenMP; Moore = x2 ogni due anni
+%          per il singolo chip; supercalcolatori x3.8 ogni due anni grazie al numero di chip, quindi costo e potenza elettrica).
+% frase 3: spalart2016 p. 222 (Moore al tetto intorno al 2012); bernardini2021 p. 2, VERSIONE PUBBLICATA CPC (controllata il
+%          15 dicembre: CPU+MPI standard per vent'anni; nella corsa all'exascale tendenza verso le GPU; GPU soluzione preferita
+%          per prestazioni elevate con alta efficienza energetica). "Molte operazioni semplici in parallelo": descrizione
+%          generale, senza citazione.
+% frase 4: slotnick2014 p. 1 (HPC "on the cusp of a paradigm shift" che puo' richiedere di ripensare algoritmi e software CFD);
+%          vedi anche spalart2016 p. 222 (la sfida e' adattarsi a coprocessori e GPU).
+% frase 5: sintesi, sostenuta dall'esempio che segue.
+% frase 6: goc2021 p. E14-1 (JSM in atterraggio, meno di un giorno, in parte grazie alle GPU), p. E14-4 (Re_c = 1.96e6,
+%          M = 0.172, condizioni della galleria), p. E14-17 Table 1 (157 M celle, stesso numero di passaggi: 7.5 giorni su 2000
+%          core CPU, 7 ore su 96 V100), p. E14-4 (costo monetario fino a un ordine di grandezza inferiore alle piattaforme CPU).
+% frase 7 (precisata il 15 dicembre): goc2021 p. E14-17 (in volo Reynolds di un ordine di grandezza piu' alto; assumendo per
+%          la WMLES N ~ Re_c, i calcoli si potrebbero scalare in weak scaling, aumentando insieme griglia e risorse, entro i tempi
+%          del Vision 2030, cioe' meno di un giorno (stessa pagina), su sistemi GPU esistenti: stima condizionata degli autori).
+
+% === PARAGRAFO 5, VERSIONE 2 (15 dicembre, 11:32; inserito nel capitolo alle 11:33): STREAmS, versione asciutta ===
+% (tolti su richiesta di Francesco: vent'anni di esperienza del gruppo, elenco dei flussi canonici, CUDA Fortran e MPI,
+%  efficienza di weak scaling, struttura orientata agli oggetti; v1 in claude/backup/bozza_01_intro_20261215_1132.tex)
+The solver used in this work, STREAmS, belongs to this generation of GPU codes. It was developed at Sapienza University of Rome for the direct numerical simulation of canonical compressible wall-bounded flows on Cartesian grids, and it runs on multiple GPUs~\cite{bernardini2021}. A second version, rewritten with a new code structure, can run both on GPUs and on CPUs~\cite{bernardini2023}. To simulate complex geometries such as a complete aircraft, a version of STREAmS for unstructured grids has been developed within the same group, and it is the version used in this thesis.
+% FONTI (verificate nei PDF il 15 dicembre; bernardini2021 = versione pubblicata CPC):
+% frase 1: sintesi, aggancio al paragrafo 4.
+% frase 2: bernardini2021 abstract p. 1 (solutore in-house per DNS di flussi di parete compressibili canonici: canale piano,
+%          strato limite a gradiente di pressione nullo, interazione urto obliquo-strato limite), program summary (dominio
+%          cartesiano), p. 13 conclusioni ("two decades experience of our research group"). Affiliazione Sapienza dal PDF.
+% frase 3: bernardini2021 abstract (MPI e multi-GPU, CUDA; efficienza di weak scaling oltre il 97% su 1024 GPU) e
+%          program summary (Fortran 90, CUDA Fortran, MPI); Fig. 13(a), Marconi100 con V100.
+%          NB: il "330 core KNL per una P100" era solo nel PREPRINT: nella versione pubblicata non c'e', non usarlo.
+% frase 4: bernardini2023 abstract (progetto orientato agli oggetti che separa le equazioni dal back-end; back-end per GPU
+%          NVIDIA e CPU).
+% v2: frase 2 = bernardini2021 abstract (DNS di flussi di parete compressibili canonici; MPI e multi-GPU) e program summary
+%     (dominio cartesiano); frase 3 = bernardini2023 abstract (codice riscritto, back-end GPU NVIDIA e CPU).
+%     "Within the same group" confermato da Francesco il 15 dicembre.
+% frase 5: SENZA CITAZIONE per scelta (15 dicembre): l'articolo sulla versione non strutturata non e' ancora sottomesso.
+%          Da decidere con il relatore se aggiungere "in preparation" o altro.
+
+% VOCI .bib PROPOSTE (da aggiungere a references.bib dopo l'ok):
+% [paragrafo 5, aggiunta a references.bib il 15 dicembre alle 11:33]
+% @article{bernardini2023,
+%   author    = {Bernardini, Matteo and Modesti, Davide and Salvadore, Francesco and Sathyanarayana, Srikanth and Della Posta, Giacomo and Pirozzoli, Sergio},
+%   title     = {{STREAmS-2.0}: Supersonic turbulent accelerated {Navier--Stokes} solver version 2.0},
+%   journal   = {Computer Physics Communications},
+%   volume    = {285},
+%   pages     = {108644},
+%   year      = {2023},
+%   doi       = {10.1016/j.cpc.2022.108644}
+% }
+%
+% [paragrafo 4 (v2), aggiunta a references.bib il 15 dicembre alle 11:15; TOP500 tolto il 14 dicembre alle 18:35]
+% @article{bernardini2021,
+%   author    = {Bernardini, Matteo and Modesti, Davide and Salvadore, Francesco and Pirozzoli, Sergio},
+%   title     = {{STREAmS}: a high-fidelity accelerated solver for direct numerical simulation of compressible turbulent flows},
+%   journal   = {Computer Physics Communications},
+%   volume    = {263},
+%   pages     = {107906},
+%   year      = {2021},
+%   doi       = {10.1016/j.cpc.2021.107906}
+% }
+%
+% [paragrafo 3, aggiunta a references.bib il 14 dicembre alle 18:16]
+% @article{choi2012,
+%   author    = {Choi, Haecheon and Moin, Parviz},
+%   title     = {Grid-point requirements for large eddy simulation: {Chapman}'s estimates revisited},
+%   journal   = {Physics of Fluids},
+%   volume    = {24},
+%   number    = {1},
+%   pages     = {011702},
+%   year      = {2012},
+%   doi       = {10.1063/1.3676783}
+% }
+%
+% [paragrafo 1, gia' in references.bib dal 14 dicembre]
+% @article{spalart2016,
+%   author    = {Spalart, Philippe R. and Venkatakrishnan, V.},
+%   title     = {On the role and challenges of {CFD} in the aerospace industry},
+%   journal   = {The Aeronautical Journal},
+%   volume    = {120},
+%   number    = {1223},
+%   pages     = {209--232},
+%   year      = {2016},
+%   doi       = {10.1017/aer.2015.10}
+% }
+%
+% @article{drikakis2016,
+%   author    = {Drikakis, Dimitris and Kwak, Dochan and Kiris, Cetin C.},
+%   title     = {Computational aerodynamics: advances and challenges},
+%   journal   = {The Aeronautical Journal},
+%   volume    = {120},
+%   number    = {1223},
+%   pages     = {13--36},
+%   year      = {2016},
+%   doi       = {10.1017/aer.2015.2}
+% }
+%
+% @techreport{slotnick2014,
+%   author      = {Slotnick, Jeffrey and Khodadoust, Abdollah and Alonso, Juan and Darmofal, David and Gropp, William and Lurie, Elizabeth and Mavriplis, Dimitri},
+%   title       = {{CFD} {Vision 2030} Study: A Path to Revolutionary Computational Aerosciences},
+%   institution = {NASA Langley Research Center},
+%   address     = {Hampton, VA},
+%   type        = {NASA Contractor Report},
+%   number      = {NASA/CR-2014-218178},
+%   year        = {2014}
+% }
+%
+% @article{goc2021,
+%   author    = {Goc, Konrad A. and Lehmkuhl, Oriol and Park, George Ilhwan and Bose, Sanjeeb T. and Moin, Parviz},
+%   title     = {Large eddy simulation of aircraft at affordable cost: a milestone in computational fluid dynamics},
+%   journal   = {Flow},
+%   volume    = {1},
+%   pages     = {E14},
+%   year      = {2021},
+%   doi       = {10.1017/flo.2021.17}
+% }

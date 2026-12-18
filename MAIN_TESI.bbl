@@ -7,6 +7,23 @@ ANSYS, Inc., Canonsburg, PA.
 \newblock Available from:
   \url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/flu_ug/flu_ug_GridQuality.html}.
 
+\bibitem{bernardini2021}
+\textsc{Bernardini, M., Modesti, D., Salvadore, F., and Pirozzoli, S.}
+\newblock {STREAmS}: a high-fidelity accelerated solver for direct numerical
+  simulation of compressible turbulent flows.
+\newblock \emph{Computer Physics Communications}, \textbf{263} (2021), 107906.
+\newblock \href {http://dx.doi.org/10.1016/j.cpc.2021.107906}
+  {\path{doi:10.1016/j.cpc.2021.107906}}.
+
+\bibitem{bernardini2023}
+\textsc{Bernardini, M., Modesti, D., Salvadore, F., Sathyanarayana, S.,
+  Della~Posta, G., and Pirozzoli, S.}
+\newblock {STREAmS-2.0}: Supersonic turbulent accelerated {Navier--Stokes}
+  solver version 2.0.
+\newblock \emph{Computer Physics Communications}, \textbf{285} (2023), 108644.
+\newblock \href {http://dx.doi.org/10.1016/j.cpc.2022.108644}
+  {\path{doi:10.1016/j.cpc.2022.108644}}.
+
 \bibitem{cartieri2017}
 \textsc{Cartieri, A., Hue, D., Chanzy, Q., and Atinault, O.}
 \newblock Experimental investigations on the common research model at
@@ -15,6 +32,21 @@ ANSYS, Inc., Canonsburg, PA.
 \newblock AIAA Paper 2017-0964.
 \newblock \href {http://dx.doi.org/10.2514/6.2017-0964}
   {\path{doi:10.2514/6.2017-0964}}.
+
+\bibitem{choi2012}
+\textsc{Choi, H. and Moin, P.}
+\newblock Grid-point requirements for large eddy simulation: {Chapman}'s
+  estimates revisited.
+\newblock \emph{Physics of Fluids}, \textbf{24} (2012), 011702.
+\newblock \href {http://dx.doi.org/10.1063/1.3676783}
+  {\path{doi:10.1063/1.3676783}}.
+
+\bibitem{drikakis2016}
+\textsc{Drikakis, D., Kwak, D., and Kiris, C.~C.}
+\newblock Computational aerodynamics: advances and challenges.
+\newblock \emph{The Aeronautical Journal}, \textbf{120} (2016), 13.
+\newblock \href {http://dx.doi.org/10.1017/aer.2015.2}
+  {\path{doi:10.1017/aer.2015.2}}.
 
 \bibitem{du2017}
 \textsc{Du, P. and Agarwal, R.~K.}
@@ -36,6 +68,14 @@ ANSYS, Inc., Canonsburg, PA.
 \newblock AIAA Paper 2014-0251.
 \newblock \href {http://dx.doi.org/10.2514/6.2014-0251}
   {\path{doi:10.2514/6.2014-0251}}.
+
+\bibitem{goc2021}
+\textsc{Goc, K.~A., Lehmkuhl, O., Park, G.~I., Bose, S.~T., and Moin, P.}
+\newblock Large eddy simulation of aircraft at affordable cost: a milestone in
+  computational fluid dynamics.
+\newblock \emph{Flow}, \textbf{1} (2021), E14.
+\newblock \href {http://dx.doi.org/10.1017/flo.2021.17}
+  {\path{doi:10.1017/flo.2021.17}}.
 
 \bibitem{keye2013}
 \textsc{Keye, S., Togiti, V., Eisfeld, B., Brodersen, O., and Rivers, M.~B.}
@@ -80,16 +120,20 @@ ANSYS, Inc., Canonsburg, PA.
 \newblock McGraw-Hill, New York, 7th edn. (1979).
 \newblock ISBN 0-07-055334-3.
 
-\bibitem{sclafani2010}
-\textsc{Sclafani, A.~J., DeHaan, M.~A., Vassberg, J.~C., Rumsey, C.~L., and
-  Pulliam, T.~H.}
-\newblock Drag prediction for the {NASA} {CRM} wing-body-tail using {CFL3D} and
-  {OVERFLOW} on an overset mesh.
-\newblock In \emph{28th AIAA Applied Aerodynamics Conference}. Chicago, IL
-  (2010).
-\newblock AIAA Paper 2010-4219.
-\newblock \href {http://dx.doi.org/10.2514/6.2010-4219}
-  {\path{doi:10.2514/6.2010-4219}}.
+\bibitem{slotnick2014}
+\textsc{Slotnick, J., Khodadoust, A., Alonso, J., Darmofal, D., Gropp, W.,
+  Lurie, E., and Mavriplis, D.}
+\newblock {CFD} {Vision 2030} study: A path to revolutionary computational
+  aerosciences.
+\newblock NASA Contractor Report NASA/CR-2014-218178, NASA Langley Research
+  Center, Hampton, VA (2014).
+
+\bibitem{spalart2016}
+\textsc{Spalart, P.~R. and Venkatakrishnan, V.}
+\newblock On the role and challenges of {CFD} in the aerospace industry.
+\newblock \emph{The Aeronautical Journal}, \textbf{120} (2016), 209.
+\newblock \href {http://dx.doi.org/10.1017/aer.2015.10}
+  {\path{doi:10.1017/aer.2015.10}}.
 
 \bibitem{vassberg2008}
 \textsc{Vassberg, J.~C., DeHaan, M.~A., Rivers, S.~M., and Wahls, R.~A.}

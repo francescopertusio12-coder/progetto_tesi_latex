@@ -1,6 +1,6 @@
 # Stato della tesi: documento di riferimento
 
-*Ultimo aggiornamento: 9 dicembre 2026. Da aggiornare a fine di ogni sessione di lavoro.*
+*Ultimo aggiornamento: 15 dicembre 2026 mattina (sezione 1.1 dell'introduzione scritta e inserita nel capitolo). Da aggiornare a fine di ogni sessione di lavoro.*
 
 ## 1. Dati generali
 - **Autore:** Francesco Pertusio, matricola 1985385, LM in Ingegneria Aeronautica, Sapienza Università di Roma, a.a. 2025/2026.
@@ -10,8 +10,8 @@
   - **Da fare:** in `MAIN_TESI.tex` c'è ancora il vecchio titolo in italiano ("Analisi CFD multi-fedeltà del NASA Common Research Model: …"), anche in `pdftitle`.
   - **Decisione aperta:** il titolo usa "Modeled" (americano), mentre il testo è in inglese britannico.
 - **Obiettivo:** validare STREAmS, il solutore GPU in uso alla Sapienza.
-  1. **Capitolo 2:** RANS stazionarie del CRM in crociera, con Fluent e con STREAmS.
-  2. **Capitoli successivi:** WMLES del buffet a M = 0.85, α = 4.87°, confrontate con le misure instazionarie di Koike et al. (2016, chiave `koike2016`) e con un lavoro WMLES di letteratura (da definire nel .bib).
+  1. **Capitolo RANS** (oggi capitolo 2, diventerà il 4; struttura nella sezione 2): RANS stazionarie del CRM in crociera, con Fluent e con STREAmS.
+  2. **Capitolo WMLES** (capitolo 5): WMLES del buffet a M = 0.85, α = 4.87°, confrontate con le misure instazionarie di Koike et al. (2016, chiave `koike2016`) e con un lavoro WMLES di letteratura (da definire nel .bib).
      - Le WMLES sono ancora in corso e l'esito non è garantito.
 
 ## 2. Struttura del documento e avanzamento
@@ -19,11 +19,25 @@
   - classe `sapthesis`; file principale `MAIN_TESI.tex`, capitoli in `capitoli/`;
   - pacchetti: siunitx, subcaption, tikz, graphicx (`\graphicspath{{figure/}}`), hyperref, microtype, array; `\raggedbottom`.
 - **Titoli dei capitoli:** mescolati fra italiano e inglese ("Introduzione", "Conclusioni"), da uniformare in inglese. L'abstract è da scrivere.
+- **Struttura della tesi in sei capitoli** (decisa da Francesco con il relatore; discussa con Claude il 12 e il 14 dicembre, schema approvato da Francesco il 14):
+  1. **Introduction** (`01_introduzione.tex`, oggi segnaposto in italiano). Percorso: utilità crescente della CFD nel settore aerospaziale e crescita della potenza di calcolo → simulazioni scale-resolving su configurazioni complete (il costo vicino alla parete in una frase, con fonte e rimando al capitolo 2) → codici su GPU, solo citati, STREAmS compreso → il CRM e la sua utilità (solo il ruolo: geometria e condizioni restano nella 2.2) → il buffet come fenomeno (cos'è, perché limita l'inviluppo di volo, perché chiede un calcolo instazionario) e le misure di Koike → obiettivi e struttura della tesi, da scrivere per ultimi.
+     - Volontà di Francesco: introduzione breve, su cui abbia il controllo, senza approfondire cose che non conosce. Lunghezza non fissata (stima di Claude: circa 4–5 pagine). Le affermazioni impegnative (costo della LES, crescita del calcolo) si appoggiano a fonti.
+     - Termini: "WMLES" e "scale-resolving" invece di "high fidelity" (indicazione del relatore per il titolo, estesa al testo).
+     - Istruzioni per la chat dedicata: `claude/avvio_introduzione.md`.
+     - 14 dicembre pomeriggio: struttura (sezioni 1.1–1.3, circa 11 paragrafi) e piano del paragrafo 1 approvati da Francesco. PDF delle fonti in `~/Desktop/file_tesi_utili/paper_introduzione/`; fatti verificati, chiavi .bib proposte e fonti consigliate non ancora scaricate in `claude/avvio_introduzione.md`. Si scrive in una chat nuova, cominciando dal paragrafo 1.
+     - 14–15 dicembre: sezione 1.1 (Context and motivation, cinque paragrafi) scritta con Francesco e inserita in `01_introduzione.tex`, che ora ha titolo "Introduction" e label `ch:intro`, `sec:intro_context`; sette voci nuove nel .bib. Stato, regole di stile emerse e piano della 1.2 in `claude/avvio_introduzione.md`; la 1.2 si scrive in una chat nuova.
+  2. **Turbulence modelling** (file da creare). Criterio: ogni sezione serve a un capitolo successivo e si approfondisce solo ciò che si usa. Contenuti: equazioni di Navier–Stokes compressibili (medie e filtri di Favre); il problema della turbolenza e il costo della DNS con il Reynolds; RANS con Spalart–Allmaras e k-ω SST (è il bersaglio del rimando della 2.4); LES con il modello di sottogriglia usato; il problema della parete (scale dello strato limite interno, numero di punti per WRLES e WMLES); WMLES (panoramica breve, poi il modello di STREAmS); facoltativo un paragrafo sui metodi ibridi RANS-LES (DES/DDES), molto usati nella letteratura sul buffet del CRM.
+  3. **STREAmS** (da valutare in corso d'opera; file da creare): volumi finiti su griglie non strutturate, flussi convettivi (AEC più HLLC con sensore), Runge–Kutta di Wray (local time stepping per le RANS, passo globale per le WMLES), GPU e MPI, catena della mesh da Fluent. È coerente con la v2 della 2.9, che tiene i dettagli del solutore fuori dalla 2.9.1. Dipende dalle informazioni sul codice da chiedere al relatore o a chi sviluppa STREAmS (sezione 8.3, "Per chiudere la 2.9"), più modello di sottogriglia e modello di parete.
+  4. **Steady RANS Validation at Cruise Conditions**: l'attuale capitolo 2 (`02_metodologia_setup.tex`, `ch:rans_validation`), quasi completo. Le label restano. La 2.10 fa da passaggio verso il capitolo WMLES.
+  5. **Capitolo WMLES del buffet** (titolo da definire): un capitolo solo, da dividere in setup e risultati solo se diventa lungo. Scaletta proposta: caso di prova (esperimento di Koike: galleria JAXA, modello, M = 0.85, α = 4.87°, prese di pressione instazionarie; correzioni di parete e supporto e deformazione del modello JAXA, con Kohzai et al. 2013 da verificare); griglia e setup (modello di parete, modello di sottogriglia, passo temporale, transitorio scartato, intervallo delle statistiche); risultati (campo medio e $C_p$ medi contro Koike; rms della pressione, spettri e frequenza del buffet contro Koike e il lavoro WMLES di riferimento); costi di calcolo su GPU, se disponibili. Caso di prova e setup si possono scrivere prima dei risultati. Prende il posto di "Discussion of Results" (`03_risultati_discussione.tex`, vuoto).
+  6. **Conclusions** (`04_conclusioni.tex`): sintesi delle due validazioni, limiti, sviluppi futuri. Da scrivere per ultime, con l'abstract e il paragrafo finale dell'introduzione.
+- **Numerazione:** nel resto di questo documento "capitolo 2", "2.6.4", "2.9" e simili restano la vecchia numerazione del capitolo RANS, che diventerà il capitolo 4. `capitoli/` e `MAIN_TESI.tex` non sono ancora riorganizzati (sezione 12).
+- **Fonti candidate per i capitoli 1–3** (proposte da Claude a memoria il 12 dicembre; il 14 dicembre verificate in rete e in parte nei PDF: elenco aggiornato, con file e chiavi .bib, in `claude/avvio_introduzione.md`): NASA CFD Vision 2030 Study (Slotnick et al., 2014); Pope, *Turbulent Flows* (2000); Choi e Moin (2012), numero di punti per la LES vicino a parete; Larsson et al. (2016) e Bose e Park (2018), WMLES; Bernardini et al. (2021), STREAmS (per la versione non strutturata chiedere al relatore cosa citare); una rassegna sul buffet (per esempio Giannelis et al., 2017). Koike et al. (2016) è nel .bib, ma il PDF non è nella knowledge del progetto.
 
 | Capitolo / sezione | Stato |
 |---|---|
-| 01 Introduzione | solo segnaposto (in italiano) |
-| **02 Steady RANS Validation at Cruise Conditions** | in gran parte scritto |
+| 01 Introduction | 1.1 scritta e inserita (14–15 dicembre, cinque paragrafi; fonti frase per frase nei commenti di `capitoli/bozza_01_intro.tex`); 1.2 e 1.3 da scrivere; istruzioni in `claude/avvio_introduzione.md` |
+| **02 Steady RANS Validation at Cruise Conditions** (diventerà il capitolo 4) | in gran parte scritto |
 | 2.1 Introduction and objectives | fatto |
 | 2.2 Test case description (geometria, condizioni, dati di riferimento) | fatto; il 4 dicembre tolti frase e riga di tabella su Sclafani et al. ("three" → "two" references) e il rimando a `sec:val_turb` nella riga di Du di `tab:val_refdata` (la chiave `sclafani2010` resta nel .bib, non citata) |
 | 2.3 Grid generation strategy | fatto, con figure |
@@ -32,15 +46,14 @@
 | 2.6 Validation at cruise conditions (2.6.1 coefficienti, 2.6.2 $C_p$, 2.6.3 campo di moto, 2.6.4 fonti di discrepanza con gli esperimenti) | riorganizzata e inserita il 2 dicembre. Scelta: in 2.6.1 e 2.6.2 solo presentazione dei risultati e confronto, tutte le spiegazioni degli scarti nella 2.6.4. 2.6.1, 2.6.2, 2.6.3 e 2.6.4 riviste con Francesco e inserite il 3 dicembre (2.6.4: introduzione, supporto, transizione, deformazione, sintesi; il blocco sulle pareti è stato tolto e assorbito nell'introduzione); TODO rilettura finale della 2.6; TODO facoltativo: contour della separazione side-of-body |
 | 2.7 Turbulence model sensitivity | inserita il 4 dicembre (approvata da Francesco): cinque paragrafi, `tab:val_turb` (Table 2.8), `fig:val_turb_cp` = `fig_cp_turb.pdf` (Figure 2.12). Scelta: solo confronto SST–SA dei propri run a pari α, niente paper, niente regioni separate; l'unico rimando all'ETW è la frase finale sull'urto esterno. Compilata in una copia: nessun errore, riferimento indefinito o overfull |
 | 2.8 Angle-of-attack sweep | **inserita il 5 dicembre** (approvata da Francesco così com'era nella bozza `capitoli/bozza_2_8_alpha.tex`); compilata senza errori, riferimenti indefiniti o overfull. Nella stessa modifica, nella 2.5, "about 0.15 per degree" → "about 0.14 per degree" (pendenza dello sweep 0.144). Il 9 dicembre paragrafo d'apertura riscritto con Francesco (un punto solo può tornare per compensazione di errori; si controllano pendenza della portanza e crescita della resistenza; la pendenza è confrontabile con le gallerie nonostante lo spostamento in α; sviluppo dell'urto con α). Tolto per scelta di Francesco il rimando al buffet nell'apertura (resta nel paragrafo finale della 2.8.3). Tre sottosezioni: Lift, Drag, Pressure distributions (label `sec:val_alpha_lift`, `_drag`, `_cp`); `tab:val_alpha`, `fig:val_alpha_coeffs` = `fig_alpha_coeffs.pdf` (a CL–α, b CD–α, c polare, legenda nel quarto riquadro), `fig:val_cp_alpha` = `fig_cp_alpha.pdf` (η 0.283, 0.502, 0.846). Dettagli nella sezione 9 |
-| 2.9 Validation of STREAmS | da scrivere |
-| 2.10 Summary and implications for the unsteady analysis | da scrivere |
-| 03 Discussion of Results | vuoto |
-| 04 Conclusioni | segnaposto |
+| 2.9 Validation of STREAmS | **inserita nel capitolo il 10 dicembre alle 17:15 (bozza v2, approvata da Francesco per l'inserimento, da ricontrollare nel PDF), con i numeri del run di settembre come provvisori** (commenti `% PROVVISORI` nel .tex). Storia: 9 dicembre: ricognizione del run STREAmS (sezione 8.1; viscosità sbagliata e distanza dalla parete troncata a 2.7 m, entrambe confermate). 10 dicembre: script, tabella e figure pronti e provati sul run di settembre (sezione 8.2); run con la viscosità corretta in preparazione su Space. **Decisione del 10 dicembre:** si scrive subito una bozza con i numeri di settembre come segnaposto ben marcati, da sostituire con quelli del run nuovo (e da rileggere per intero, perché anche le frasi qualitative possono cambiare). Chat dedicata, istruzioni in `claude/avvio_scrittura_2_9.md`. Nel .tex esiste già lo scheletro: `\section{Validation of STREAmS}` con `\label{sec:val_streams}`, sottosezioni "Solver and setup" e "Comparison with Fluent and experimental data" vuote. **10 dicembre sera: bozza scritta in `capitoli/bozza_2_9_streams.tex`, non inserita, da rivedere con Francesco** (sezione 8.3) |
+| 2.10 Summary and implications for the unsteady analysis | da scrivere (`sec:val_summary`, vuota) |
+| 03 Discussion of Results | vuoto; nella nuova struttura il suo posto lo prende il capitolo WMLES (5) |
+| 04 Conclusioni | segnaposto; diventerà il capitolo 6 (Conclusions) |
 
 - **Label principali del capitolo 2:**
-  - sezioni: `sec:val_alpha`, `sec:val_alpha_lift`, `sec:val_alpha_drag`, `sec:val_alpha_cp`, `sec:val_turb`, `sec:val_intro`, `sec:val_testcase`, `sec:val_geometry`, `sec:val_flow`, `sec:val_refdata`, `sec:val_grid`, `sec:val_domain`, `sec:val_surfmesh`, `sec:val_volmesh`, `sec:val_gridquality`, `sec:val_setup`, `sec:val_mesh`, `sec:val_cruise`, `sec:val_cruise_coeffs`, `sec:val_cruise_cp`, `sec:val_cruise_flow`, `sec:val_cruise_exp`;
-  - sezioni citate ma ancora da scrivere: `sec:val_streams`;
-  - tabelle: `tab:val_refquantities`, `tab:val_flowconditions`, `tab:val_refdata`, `tab:val_meshparams`, `tab:val_setup`, `tab:val_gridfamily`, `tab:val_cruise`, `tab:val_turb`, `tab:val_alpha`.
+  - sezioni: `sec:val_alpha`, `sec:val_alpha_lift`, `sec:val_alpha_drag`, `sec:val_alpha_cp`, `sec:val_turb`, `sec:val_intro`, `sec:val_testcase`, `sec:val_geometry`, `sec:val_flow`, `sec:val_refdata`, `sec:val_grid`, `sec:val_domain`, `sec:val_surfmesh`, `sec:val_volmesh`, `sec:val_gridquality`, `sec:val_setup`, `sec:val_mesh`, `sec:val_cruise`, `sec:val_cruise_coeffs`, `sec:val_cruise_cp`, `sec:val_cruise_flow`, `sec:val_cruise_exp`, `sec:val_streams`, `sec:val_summary`;
+  - tabelle: `tab:val_refquantities`, `tab:val_flowconditions`, `tab:val_refdata`, `tab:val_meshparams`, `tab:val_setup`, `tab:val_gridfamily`, `tab:val_cruise`, `tab:val_turb`, `tab:val_alpha`; `tab:val_streams` (2.9, Table 2.10). Sezioni della 2.9: `sec:val_streams_setup`, `sec:val_streams_comp`.
 - **Figure del capitolo 2, nell'ordine:**
 
 | Figura | Label | File |
@@ -59,6 +72,7 @@
 | $C_p$ SST contro SA (2.7) | `fig:val_turb_cp` | `fig_cp_turb.pdf` |
 | Sweep: CL–α, CD–α, polare (2.8) | `fig:val_alpha_coeffs` | `fig_alpha_coeffs.pdf` |
 | Sweep: $C_p$ a η 0.283, 0.502, 0.846 (2.8) | `fig:val_cp_alpha` | `fig_cp_alpha.pdf` |
+| 2.9: convergenza (Figure 2.15) e $C_p$ STREAmS / Fluent SA / ETW (Figure 2.16) | `fig:val_streams_conv`, `fig:val_streams_cp` | `fig_streams_conv.pdf` (convergenza), `fig_cp_streams.pdf` ($C_p$ STREAmS / Fluent SA / ETW); versioni di settembre copiate in `figure/` il 10 dicembre (da Francesco in chat): **non farne commit** finché non sono quelle del run nuovo |
 
 ## 3. Caso di prova e setup
 - **Configurazione:** CRM WBT0 (ala, fusoliera, piano di coda a 0°), geometria rigida (CAD del DPW-VI, ala indeformata), scala reale, semimodello con piano di simmetria.
@@ -170,6 +184,7 @@
   - Fine: α 2.343° (0.24), $C_D$ 272 (6.1), pressione 148 (4.6), attrito 125 (3.9), $C_M$ −0.0398 (0.0068). Il σ di α è gonfiato da una sola soluzione fuori dai limiti (la n. 9, segnalata da Morrison).
   - Medium (non più usati): α 2.324 (0.084), $C_D$ 274 (6.1), pressione 151 (4.8), attrito 125 (4.5), $C_M$ −0.0408 (0.0060).
   - Stime estrapolate al continuo con Richardson (Vassberg 2010, Tabella IV, media e σ): α 2.340 (0.097), $C_D$ 270.1 (8.1), pressione 147.1 (8.3), attrito 123.3 (4.7), $C_M$ −0.0403 (0.0161). Non usate: confrontarle con un risultato su una sola mesh non sarebbe omogeneo.
+  - Fluent SA rispetto alla mediana fine (calcolo del 10 dicembre): $C_D$ +5 counts, pressione +5, attrito −1, tutti entro circa una σ; $C_M$ −0.011, circa 1.7 σ.
 - **Du e Agarwal 2017** (Fluent SST, griglia strutturata da circa 11 M nodi):
   - α 2.377, $C_L$ 0.4987, $C_D$ 0.027189 (272 counts);
   - $C_p$ a η = 0.502 e 0.846 praticamente coincidenti con i nostri;
@@ -245,18 +260,154 @@
 - **Non necessari per il capitolo 2:** König & Fares 2016 (Lattice-Boltzmann, numeri non verificati).
   - Per il buffet serviranno il riassunto del DPW-6 (Tinoco et al.) e i dati JAXA.
 - **Errori dell'analisi NotebookLM:** anno di Eberhardt (2014, non 2012) e di Rivers-Hunter-Campbell (2012, non 2013).
-- **Chiavi del .bib:** `vassberg2008`, `rivers2015`, `rivers2010` (non citata), `koike2016`, `du2017`, `vassberg2010`, `morrison2010`, `sclafani2010` (provvisoria), `schlichting1979`, `fluent2024`, `rivers2012support`, `keye2013`, `eberhardt2014`, `cartieri2017`.
+- **Chiavi del .bib:** `vassberg2008`, `rivers2015`, `rivers2010` (non citata), `koike2016`, `du2017`, `vassberg2010`, `morrison2010`, `sclafani2010` (provvisoria), `schlichting1979`, `fluent2024`, `rivers2012support`, `keye2013`, `eberhardt2014`, `cartieri2017`, più quelle dell'introduzione (14–15 dicembre): `spalart2016`, `drikakis2016`, `slotnick2014`, `goc2021`, `choi2012`, `bernardini2021` (versione CPC), `bernardini2023`.
 
 ## 8. STREAmS e run Spalart–Allmaras
-- STREAmS (SA) è stato girato sulla **mesh baseline** da 27,558,305 celle, confermato dal log del codice. Risultati: `cp_eta_diversi/CRM_slices_processed.csv` (colonne eta, x_c, Cp, surface).
 - Run Fluent SA sulla stessa baseline, α = 2.38°, inizializzazione ibrida, circa 3200 iterazioni; $C_L$ e $C_D$ costanti entro circa 200 iterazioni (monitor `cl-rfile`, `cd-rfile`).
   - $C_L$ = 0.50523427 (SST 0.49931053, Δ +0.0059, circa 0.04° di α con 0.15/°); $C_D$ = 0.02769584 = 276.96 counts (Δ −0.6).
-  - Ripartizione (force report, vettore (0.99914, 0, 0.04153)): pressione 153.03, attrito 123.95 counts (SST ricalcolati dallo stesso output: 151.13 e 126.46; Δ +1.90 e −2.51).
+  - Ripartizione (force report, vettore (0.99914, 0, 0.04153)): pressione 153.03, attrito 123.95 counts (SST ricalcolati dallo stesso output: 151.13 e 126.46; Δ +1.90 e −2.51). In `tab:val_turb` l'attrito SA è scritto 123.9.
   - Per componente, SA (p / f): fusoliera 43.69 / 57.35, ala 114.34 / 53.49, coda −2.72 / 13.10, basi −1.23 e −1.05. Δ rispetto a SST: fusoliera +1.06 / −3.90, ala +0.24 / +0.93, coda +0.51 / +0.46.
   - $C_L$ per componente: SST fusoliera 0.06118, ala 0.45538, coda −0.01726; SA 0.06092, 0.46000, −0.01569.
   - $C_M$ = −0.051173 (p −0.052896, v +0.001723); fusoliera +0.04899, coda +0.06035, ala −0.16047. Δ rispetto a SST −0.0122 (ala −0.0062, coda −0.0061, fusoliera 0). Nel report del momento la y del centro era 33.678 invece di 11.906: irrilevante per il momento attorno a y.
   - $C_p$ SA: `RANS/cp_eta_diversi/dati_digitalizzati/M085_Re6mln_experimental_comparison/cp/spalart_almaras/cp_eta_XXX_sa`. Urto sul dorso (gradiente massimo, script `plot_cp_turb.py --urti`): SST 0.539, 0.508, 0.450, 0.498 a η 0.502, 0.603, 0.846, 0.950; SA 0.545, 0.524, 0.472, 0.485. A 0.950 la SA ha urto più netto e aspirazione −0.70 contro −0.65. Ventre e stazioni interne identici.
-  - Servono anche per la 2.9 (STREAmS contro Fluent SA sulla stessa griglia). STREAmS: $C_L$ 0.522 in `wall_mean_coefficients_27mln.csv` (α da confermare).
+  - Servono per la 2.9 (STREAmS contro Fluent SA sulla stessa griglia).
+
+### 8.1 Run STREAmS: ricognizione del 9 dicembre
+Fonte: output dei comandi lanciati da Francesco su Space e due riepiloghi di altre chat (uno di Claude del 17–18 novembre, uno di Gemini). Dove non è indicato altro, i dati sono letti sugli output.
+- **Dove:**
+  - Space: `/lustre/scratch/1042/PERTUSIO/WBT_MEDIA_2BOI`. Il nome dice "MEDIA", ma è la baseline (27,558,305 celle).
+  - Backup su ninja03: `/home/cfd/PERTUSIO/backup_WBT_MEDIA_2BOI/` (dal riepilogo di Claude).
+  - Post-processati di settembre su daitarn, `~/PERTUSIO/`: `WBT_MEDIA_27mln/` (oggi con i file del run copiati da Space il 10 dicembre e i vecchi `wall_mean_*` in `post_settembre/`); `WBT_47mln/` con `CRM_slices_processed.csv`, `comando_post_process.txt`, `postprocess_wall.py`, `estrazione_cp_eta_diversi_CRM.py`.
+- **Eseguibile:** `streams_2.exe` (93,612,072 B), copiato da `~/BERNARDESCHI/code_unstructured_with_chemistry/` (riga 59 di `~/.bash_history`).
+  - Lì oggi non c'è un eseguibile identico (cercato per dimensione): il sorgente può essere cambiato dopo. Commit di inizio settembre da identificare.
+  - Codice in Fortran per GPU (NVHPC 25.1), versione non strutturata `code_unstructured_with_chemistry`, modulo `singleideal`.
+  - L'account `u10420003` sembra di gruppo: nella home ci sono molte versioni del codice di persone diverse. Le cartelle `UPSTREAMS_PAPER` fanno pensare a un articolo in preparazione sulla versione non strutturata: chiedere al relatore.
+  - **Decisione di Francesco (9 dicembre): il nuovo run si fa con lo stesso `streams_2.exe`.**
+- **Mesh:** Fluent → CGNS → `cgns2streams.py` → formato del codice, in 8 partizioni da circa 3.44 M celle. I file `boundaries_*.dat` e i nomi `procBoundary0to1` seguono le convenzioni delle mesh decomposte di OpenFOAM (formato esatto nella sezione 8.2). Su Space ci sono sei copie di `cgns2streams.py`: quale sia stata usata e come è stata fatta la partizione è da capire.
+- **Hardware:**
+  - PBS, coda `gpu8_std`, 1 nodo con 8 H100 da 80 GB, 8 processi MPI (uno per GPU);
+  - "averaged timing" 0.0738: se sono secondi per iterazione, circa 2 h per 100,000 iterazioni. Da verificare con `gpu_usage.log`, che registra `nvidia-smi` ogni 50 s.
+- **Setup** (`singleideal.ini` e `out.log`):
+  - aria come gas ideale a una specie: R 287, γ 1.4 ($c_p$ 1004.5), Pr 0.72, Sutherland con μ_ref a T_ref = 273 K e S = 111 K;
+  - T 310.83 K, p 4022 Pa, U 300.3059 m/s, quindi ρ 0.04509 kg/m³ e M 0.850; α 2.38°, arearef 191.845 m²;
+  - Runge–Kutta di Wray a tre stadi (low-storage), esplicito, local time stepping, CFL 1.2, residual smoothing disattivato;
+  - flusso convettivo: parte centrale "AEC(1)" più flusso dissipativo HLLC, sensore "shock-gated" (`sens_bg` 1, `sens_min` 0.2, `sens_max` 0.8: significato da verificare, con `sens_bg` 1 potrebbe essere HLLC ovunque); limitatore di Venkatakrishnan K = 5; gradienti ai minimi quadrati;
+  - contorni: pareti tipo 8 (fusoliera, ala, coda, basi del bordo d'uscita; confermato da `bc_type` in `wall_mean_faces.csv`), tipo 9 per ingresso, uscita e superficie laterale, tipo 5 per la simmetria. Da verificare che il tipo 8 sia adiabatico e cosa sia il 9 (in Fluent l'uscita era un pressure outlet);
+  - `rans_model = 0` = SA (confermato da Francesco; il commento "; IDDES" nell'ini è sbagliato). Variante della SA da verificare.
+  - ν̃ di riferimento: nel sorgente di oggi `nutref = 5 μref/ρref` se `rans_model >= 0`, cioè ν̃/ν = 5 (da verificare che valga anche per l'eseguibile di settembre). In Fluent c'era rapporto di viscosità 10 al far field (da verificare per il run SA).
+  - Le differenze con Fluent su $c_p$ e Pr sono trascurabili per le forze.
+- **Errore di viscosità (in tutti i 12 lanci):**
+  - nell'ini `sutherland = 0.00001897007, 273., 111.`: il μ voluto a 310.83 K è stato messo come μ_ref a 273 K;
+  - risultato: μ∞ = 2.098e-5 invece di 1.897e-5, quindi Re ≈ 4.52×10⁶ invece di 5×10⁶ (−10%);
+  - correzione: `sutherland = 0.00001716, 273.11, 110.56`, cioè la legge di Fluent, che dà 1.897e-5 a 310.83 K;
+  - confermato dal sorgente di oggi (`~/BERNARDESCHI/code_unstructured_with_chemistry/src/singleideal/singleideal.F90`, righe 1266–1310 e 3365–3368): i tre valori sono μ_ref, T_ref, S; `muref = mu_suth(tref, ...)`. Senza la riga `sutherland` il codice di oggi usa 1.716e-5 a 273.15 K con S = 110.4 K (default cambiato il 10 luglio 2026; il vecchio default era 1.765e-5, 273, 111, che è la riga commentata nell'ini).
+  - Francesco pensava di aver copiato i valori da Fluent: 1.897007e-5 è il μ di Fluent a 310.83 K, non il μ₀ a 273.11 K.
+- **Distanza dalla parete troncata a 2.729 m (confermato il 9 dicembre leggendo `walldist_*.bin`):**
+  - `walld_output.log` del 3 settembre: fermata a 500,000 passi (= `maxiter`, tolleranza 5e-11 non raggiunta); il codice stesso chiama "residual" il valore finale 0.4366; la quarta colonna cresce esattamente di 5.458e-6 per passo fino a 2.729;
+  - file `walldist_*.bin`: record Fortran, un valore per cella (interne + halo + contorno). Massimo 2.729 m in sei partizioni su otto; nella partizione 0 (quasi tutta campo lontano) la mediana è 2.729 e 2,793,227 celle su 3,550,205 stanno a 2.729; partizione 4 mediana 2.515 e 1,672,129 celle a 2.729; partizione 3 688,832 celle;
+  - quindi la distanza è corretta solo entro circa 2.7 m dalle pareti (strati limite compresi) e sottostimata oltre (scia lontana, campo lontano), dove la SA distrugge più viscosità turbolenta del dovuto. Effetto sulle forze non noto, probabilmente piccolo;
+  - minimi negativi in tutte le partizioni (fino a −0.005 m nella 1): probabilmente celle fantasma, da controllare sul nuovo calcolo;
+  - nel log `lts2 = 0` e `cfl2 = 0.3` sono valori di default: da provare `lts2 = 1` (con il passo globale per arrivare a 100 m servirebbero circa 18 M passi);
+  - il calcolo ha riorientato 8 normali di faccia; i file scritti si chiamano `walldistance_*.bin`, in cartella ci sono `walldist_*.bin`;
+  - il backup su ninja03 **non** contiene `walldist_*.bin`: prima di rifare la distanza, copiare quelli vecchi in una sottocartella.
+- **Scala della mesh:** solo il primo lancio era in km (volume 0.141). Dal secondo in poi è in metri (ala 344.0 m², uscita 192,201 m², volume 1.409×10⁸ m³). In metri: 0 volumi negativi, 0 facce ad area nulla, non-ortogonalità massima 87.06°, skewness (definizione del codice) massima 3.986.
+- **Storia del run:**
+  - 12 lanci in `out.log`. Quello buono è l'11° (riga 221858): parte da zero e fa 100,000 iterazioni; segue un restart di 100 (`restart_type = 1`, `num_iter = 100`);
+  - `progress.out` contiene esattamente questi due tratti (1–100,100, senza salti);
+  - prima ci sono due partenze da zero da circa 100,000 iterazioni con un'altra versione del codice (righe a 14 colonne invece di 16), scartate per errori nel codice (Francesco, 10 dicembre);
+  - l'ultimo job non ha rinominato `rst1` in `rst0` (ci sono entrambi);
+  - dopo ogni job Francesco lancia a mano `rinomina.sh`: rinomina `rst1` → `rst0` e `field_info1` → `field_info0` e mette `restart_type = 2` in tutte le righe dell'ini, anche in `[walldist]`. Dopo l'ultimo job non è stato lanciato. `submit_8.sh` contiene solo `mpirun` (la lettura iniziale, che gli attribuiva anche la rinomina, era sbagliata: i due file erano stati stampati insieme).
+- **Colonne di `progress.out`:** 6–8 forza di pressione (x, y, z, assi corpo), 9–11 forza viscosa; $C_L$ = Fz cos α − Fx sin α, $C_D$ = Fx cos α + Fz sin α. Confermato dal post-processing di parete, che dà gli stessi numeri. Colonne 4–5: scendono di 3.26 e 3.13 decadi e sono piatte da circa 60,000 iterazioni; si era supposto che fossero residui, ma **non è verificato nel sorgente** e non sono mai state usate per giudicare la convergenza (Francesco la valutava su $C_L$ e $C_D$). Non vanno in tesi finché non si sa cosa sono. La forza laterale di pressione (−3.38) è la pressione assoluta integrata su un semimodello aperto (circa 330 m²).
+- **Medie di parete:** `itav = 14` con `dtstat` 1e-7 e dt 1.58e-8: sono la media delle ultime 100 iterazioni, non di tutto il run. Per il run nuovo si media su circa 5000 iterazioni (sezione 8.2, oscillazione del $C_D$).
+- **Risultati del run di settembre (viscosità sbagliata: non definitivi):** dettagli e ripartizione per componente nella sezione 8.2.
+  - $C_L$ 0.5220 (pressione 0.52229, viscoso −0.00032); $C_D$ 293.5 counts (pressione 168.0, attrito 125.5);
+  - contro Fluent SA: $C_L$ +0.0167 (circa 0.12° di α); $C_D$ +16.5 (pressione +15.0, attrito +1.5). La resistenza di pressione in più è in gran parte quella dovuta al $C_L$ più alto (circa 12–13 counts sulla polare SST, stima nostra);
+  - run da 47 M (stessa superficie, BOI raffinati, stessa viscosità sbagliata): $C_L$ 0.5223, $C_D$ 290.8–291.2. Lo scarto con Fluent non dipende dalla risoluzione del volume.
+  - Il $C_L$ viscoso negativo viene dalla rotazione dell'attrito in assi vento (−0.01255 × sin α = −0.00052); in assi corpo la forza viscosa verticale è +0.0002. La spiegazione del riepilogo Gemini (sforzi verso il basso sul dorso) è sbagliata. Non usare neanche le sue "tre ragioni" dello scarto all'estremità né la frase sulla "convergenza molto solida" fra 27 e 47 M.
+  - Stima nostra (10 dicembre): con la viscosità corretta l'attrito dovrebbe scendere del 2% circa (2–2.5 counts, con $C_f \propto Re^{-1/5}$); lo scarto di pressione non dovrebbe chiudersi. Probabilmente il risultato andrà presentato com'è.
+- **$C_p$:**
+  - `cp_eta_diversi/CRM_slices_processed.csv` (184,482 B, 8 settembre) **non** è quello del 47 M (198,182 B, 11 settembre): probabilmente viene dal 27 M (non verificato). Comunque sostituito da `cp_streams.py` (sezione 8.2);
+  - differenza da dichiarare in tesi: i $C_p$ di Fluent vengono da tagli con un piano, quelli di STREAmS dai centri delle facce di parete in una fascia di ±25 mm attorno alla stazione.
+- **Catena di post-processing** (ricostruita da Francesco il 9 dicembre; daitarn `~/PERTUSIO/WBT_47mln/`, file del 10–11 settembre):
+  - `postprocess_wall.py` (versione "2026.07.23-ini-ref-v6-cp-exp") legge `wall_var_mean<rank>.bin` (medie di parete: pressione in colonna 5, sforzo d'attrito in colonne 8–10, in Pa) e `wallinfo_<rank>.bin` (centri e vettori area delle facce). Scrive `wall_mean_faces.csv`, `wall_mean_coefficients.csv`, `wall_mean_summary.txt/.json`, `wall_mean_Cp.*`;
+  - comando usato a settembre: `python3 postprocess_wall.py . --drag-dir 0.9991,0.0,0.0415 --lift-dir 0.0,0.0,1.0 --area-ref 191.84` (la portanza viene resa ortogonale alla resistenza; arrotondamenti irrilevanti, circa 0.1 counts);
+  - comando per il run nuovo: `python3 postprocess_wall.py . --drag-dir 0.999137,0,0.041527 --lift-dir 0,0,1 --area-ref 191.845 --no-cp-plot` (pressione relativa, "gauge", per default; q_ref 2032.989 Pa);
+  - $C_M$, ripartizione per componente e $C_p$: script nuovi della sezione 8.2 (al posto di `estrazione_cp_eta_diversi_CRM.py`);
+  - `progress.out`: ruotando le colonne 6–11 di α si ottengono gli stessi $C_L$ e $C_D$ del post-processing (27 M: 0.52196 contro 0.52197), quindi è usabile per la storia di convergenza. La colonna 8 è la forza verticale in assi corpo, non il $C_L$;
+  - SLICE: nel 47 M (dal riepilogo di Claude) piani a y = 10, 5.9057, 14.7495, 17.717, 24.8567, 27.9124 m, cioè η 0.340, 0.201, 0.502, 0.603, 0.846, 0.950; nel 27 M solo y = 10 m. Nel nuovo run copiare il `slice.dat` del 47 M prima del job finale, per avere i piani di Mach a η 0.502 e 0.846. Formato delle uscite da capire.
+- **Impostazione della 2.9 (concordata con Francesco il 10 dicembre):**
+  - nucleo = confronto STREAmS SA – Fluent SA (stessa mesh, stesso modello, stessa α): è il confronto importante. ETW e DPW-IV sullo sfondo, con rimando alla 2.6.4 per le cause, come nella 2.7. Il DPW-IV è a $C_L$ 0.5: con uno scarto di $C_L$ il $C_D$ non si confronta direttamente;
+  - tabella `tab:val_streams` nel formato di `tab:val_turb` (STREAmS, Fluent, differenza, differenze per componente): approvata;
+  - figura dei $C_p$ alle sei stazioni (STREAmS blu continuo, Fluent SA rosso tratteggiato come in `fig_cp_turb.pdf`, ETW grigio): approvata;
+  - figura di convergenza: tutta la storia di $C_L$ e $C_D$ (settembre + run nuovo) con una linea a 100,100, **senza** le colonne 4–5. Nel testo serve una frase: le prime 100,000 iterazioni con viscosità più alta (Re ≈ 4.5×10⁶), poi il calcolo è proseguito con quella corretta;
+  - nel testo una frase sull'oscillazione del $C_D$ di pressione e sulla media usata, **senza indicarne la causa**;
+  - nessuna causa dello scarto STREAmS–Fluent: solo le differenze di setup note (schema numerico, variante della SA, ν̃ al far field 5 contro rapporto di viscosità 10 in Fluent, distanza dalla parete troncata);
+  - costi di calcolo: rimandati a dopo la stesura dei risultati (tempo per job da PBS o "averaged timing", per 8 GPU);
+  - eventuale run STREAmS a pari $C_L$ (α ≈ 2.27°, circa 40 minuti) per separare l'effetto della portanza sulla resistenza: da decidere dopo il run nuovo.
+- **Decisione del 10 dicembre:** Francesco rilancia con la sola viscosità corretta, in una cartella nuova (`/lustre/scratch/1042/PERTUSIO/WBT_MEDIA_2BOI_mu`), ripartendo dal campo a 100,100 iterazioni; la distanza dalla parete per ora resta quella di settembre. Procedura passo per passo in `claude/procedura_restart_streams.md`. La prova da 10 iterazioni (passo 4) era in coda il 10 dicembre: i controlli non sono ancora arrivati.
+- **Piano concordato:**
+  1. **fatto il 10 dicembre: la troncatura a 2.73 m è stata confermata adeguata da chi sviluppa il codice; la distanza non si rifà e non è una fonte di scarto STREAmS–Fluent.** Testo originale del punto: chiedere a chi ha sviluppato il calcolo se la troncatura a 2.73 m va bene per la SA (a settembre aveva detto a Francesco che bastava farlo andare un po'). Se no, rifarla con il `walldist.exe` della cartella (provare `lts2 = 1`; controllare che la distanza massima smetta di crescere). Il nuovo run serve comunque per la viscosità;
+  2. restart del flusso con la viscosità corretta: circa 30,000 iterazioni, poi il job finale per le medie su circa 5000 iterazioni. Primo job con `skipgrid = 0` se la distanza è stata rifatta; nel log "Mixture viscosity" deve valere 1.897e-5;
+  3. post-processing con `postprocess_wall.py` e gli script della sezione 8.2;
+  4. confronto con Fluent SA, poi con ETW e DPW-IV.
+- **Da recuperare:**
+  - commit del sorgente in `~/BERNARDESCHI/code_unstructured_with_chemistry/` (per esempio `git log --until="2026-09-04 12:00"`);
+  - dal relatore o da chi sviluppa il codice: descrizione breve dello schema (AEC, HLLC, sensore), significato di `restart_type` 1 e 2 (1 e 2 confermati da Francesco), variante della SA, tipo 8 adiabatico e tipo 9, eventuale articolo da citare. Servono per scrivere la 2.9.1;
+  - facoltativo: significato delle colonne 4–5 di `progress.out` (su Space: `grep -rn -i "progress" src/` nel sorgente).
+
+### 8.2 Post-processing del 10 dicembre (run di settembre da 27 M; numeri **non** per la tesi)
+- **Script:** `progetto_tesi_latex/claude/script_streams/` (con `README.md` e i comandi), copia su daitarn in `~/PERTUSIO/script_streams/`. Uscite del run di settembre su daitarn in `~/PERTUSIO/WBT_MEDIA_27mln/post_2_9/`.
+  - `streams_lib.py`: costanti (riferimenti, estremi delle sezioni Fluent, valori Fluent SA), lettura del csv e delle patch, stile delle figure;
+  - `coeff_streams.py <run>`: $C_L$, $C_D$ (p, f), $C_M$ (p, v) totali, per patch e per componente → `coeff_streams.json`;
+  - `tab_streams.py coeff_streams.json` → `tab_streams.tex` (riga di Fluent scritta come in `tab:val_turb`; didascalia in bozza);
+  - `cp_streams.py <run>` → `cp_streams.csv`; `plot_cp_streams.py cp_streams.csv <cp_eta_diversi> fig_cp_streams.pdf` (oppure `--urti`, `--punti`);
+  - `plot_conv_streams.py <progress.out ...> --out fig_streams_conv.pdf [--mark 100100]` (statistiche finali; `--res` solo per controllo).
+- **Formati verificati:**
+  - daitarn: Python 3.12.3, numpy 1.26.4, matplotlib 3.6.3, niente pandas;
+  - `wall_mean_faces.csv`: colonne rank, local_face_index, bc_type, x, y, z, area, nx, ny, nz, Sx, Sy, Sz, medie (rho, u, v, w, p, T, mu, tau_x/y/z, heat_flux, dn_or_yplus), rms delle fluttuazioni, Cp, Fp_x/y/z, Fv_x/y/z, Ft_x/y/z. Forze in N; Fp = (p − p∞) A n con n **entrante** nel corpo; pressione relativa;
+  - `boundaries_00000X.dat`: riga di commento, "Number of boundaries:", 12, poi per ogni patch tre righe (nome, numero di facce, prima faccia). Patch: `tail-Pg`, `wing-Pg`, `body-Pg`, `te_tail-Pg`, `te_ala-Pg`, `outlet-Pg`, `lat-1-Pg`, `inlet-Pg`, `symmetry-Pg`, `procBoundaryXtoY`; le patch vuote in una partizione hanno la stessa prima faccia della successiva. `local_face_index` usa la numerazione delle facce della partizione (da 1, offset 0);
+  - facce di parete: body 177,047, wing 308,202, tail 91,652, te_ala 35,977, te_tail 13,505 (626,383 in tutto).
+- **Controllo:** `postprocess_wall.py` ridà $C_L$ 0.52196, $C_D$ 0.029348 (p 0.016799, f 0.012548); `coeff_streams.py` dà gli stessi totali e la somma dei componenti li ridà.
+- **Coefficienti STREAmS (settembre, Re ≈ 4.52×10⁶):** $C_L$ 0.52196, $C_D$ 293.48 (p 167.99, f 125.48), $C_M$ −0.05345 (p −0.05536, v +0.00191).
+
+| Componente | $C_L$ | $C_{D,p}$ | $C_{D,f}$ | $C_M$ | Δ rispetto a Fluent SA ($C_L$, $C_{D,p}$, $C_{D,f}$, $C_M$) |
+|---|---|---|---|---|---|
+| fusoliera | 0.06322 | 44.25 | 61.19 | +0.04870 | +0.0023, +0.56, +3.84, −0.0003 |
+| ala | 0.47624 | 127.06 | 51.82 | −0.16957 | +0.0162, +12.72, −1.67, −0.0091 |
+| coda | −0.01751 | −2.27 | 12.46 | +0.06744 | −0.0018, +0.45, −0.64, +0.0071 |
+| basi | 0.00000 | −1.06 | 0.01 | −0.00002 | — |
+| totale | 0.52196 | 167.99 | 125.48 | −0.05345 | +0.0167, +14.96, +1.53, −0.0023 |
+
+  - Da riguardare sul run nuovo, senza interpretarlo ora: l'attrito della fusoliera (61.2) è al livello di Fluent SST (61.3) e non di Fluent SA (57.4); su ala e coda l'attrito è più basso di Fluent SA nonostante il Reynolds più basso.
+- **$C_p$:**
+  - x/c con gli estremi delle sezioni Fluent spostati lungo la freccia per la y di ogni faccia: pendenze ricavate dalla tabella della sezione 10 (bordo d'attacco 0.7615, circa 37.3°; bordo d'uscita 0.1769 all'interno e 0.5167 all'esterno, cambio a η ≈ 0.370). Solo facce della patch `wing-Pg` (niente basi del bordo d'uscita); dorso e ventre dal segno di $n_z$ (normali entranti);
+  - i punti della fascia stanno 15–19 mm davanti al bordo d'attacco Fluent e 3 mm (interno) / 11 mm (esterno) dietro al bordo d'uscita: è la freccia dentro la fascia, e spiega i "circa 2 cm" della versione di settembre; 245–332 facce per superficie e stazione;
+  - urto sul dorso (gradiente massimo) STREAmS / Fluent SA: η 0.201 0.657 / 0.632; 0.283 0.630 / 0.605; 0.502 0.566 / 0.545; 0.603 0.549 / 0.524; 0.846 0.516 / 0.472; 0.950 0.479 / 0.485 (a 0.201 e 0.283 l'urto è debole);
+  - $C_p$ minimo sul dorso STREAmS / SA: −0.962 / −0.962, −1.012 / −1.013, −0.930 / −0.939, −0.880 / −0.888, −0.823 / −0.813, −0.742 / −0.703;
+  - scarto quadratico medio STREAmS − SA fra x/c 0.05 e 0.95, lontano dagli urti (±0.05): dorso 0.007–0.018, ventre 0.005–0.006.
+- **Convergenza (`progress.out` 1–100,100):**
+  - $C_L$ fermo da circa 60,000 iterazioni (min-max 0.00012 nelle ultime 5000);
+  - la resistenza di pressione oscilla: periodo circa 2500 iterazioni (stima grossolana, due periodi nella finestra), scarto quadratico 0.44 counts, min-max 1.5; attrito fermo entro 0.02;
+  - medie del $C_D$: ultime 100 iterazioni 293.48, ultime 1000 294.11, ultime 5000 293.87. Con medie su 100 iterazioni il valore dipende dalla fase (circa mezzo count): **decisione del 10 dicembre, nel job finale del run nuovo medie su circa 5000 iterazioni** (procedura, passo 6). Il periodo va ricontrollato sul run lungo.
+- **Figure prodotte (versione di settembre, da rigenerare sul run nuovo):** `fig_cp_streams.pdf` (approvata), `fig_streams_conv.pdf` (solo $C_L$ e $C_D$, da rigenerare con i due `progress.out` e `--mark 100100`), `tab_streams.tex` (approvata nel formato).
+
+### 8.3 Bozza della 2.9 (10 dicembre sera)
+- **File:** `capitoli/bozza_2_9_streams.tex`, da mettere al posto delle due sottosezioni vuote dopo `\label{sec:val_streams}`. Compilata in una copia (con `\input` al posto dello scheletro): nessun errore, riferimento indefinito o overfull.
+- **Marcatori:** `\sett{}` rosso = numeri del run di settembre o del run nuovo non ancora noti (35,000 iterazioni, medie su 5000, salto al cambio di viscosità); `\verif{}` blu = informazioni sul codice da confermare (volumi finiti, schema convettivo e sensore, ricostruzione, variante della SA, ν̃/ν = 5 al far field, pareti adiabatiche, condizione sui contorni esterni, metodo della distanza dalla parete, condizione iniziale). `\figstreams{}` mette un riquadro se il PDF della figura non è in `figure/`. All'inserimento si tolgono tutte e tre le macro.
+- **Struttura:** apertura (STREAmS è il solutore delle WMLES; confronto con Fluent SA come nucleo, ETW e DPW-IV sullo sfondo). 2.9.1 Solver and setup (`sec:val_streams_setup`): solutore, mesh e partizioni, 8 H100, gas e Sutherland, Runge–Kutta di Wray con LTS e CFL 1.2, flussi convettivi, SA e contorni, distanza dalla parete troncata a circa 2.7 m (0.4 $c_\mathrm{ref}$), convergenza con la frase sulla viscosità (prime 100,100 iterazioni con μ circa 10% più alta, Re ≈ 4.5×10⁶) e `fig:val_streams_conv`. 2.9.2 Comparison (`sec:val_streams_comp`): `tab:val_streams`, coefficienti, resistenza e portanza, `fig:val_streams_cp`, $C_p$, coerenza con i coefficienti, collocazione rispetto a DPW-IV ed ETW, sintesi con l'elenco delle differenze di setup (nessuna causa attribuita).
+- **Tabella nella bozza:** ricostruita a mano dalla 8.2, con una riga in più per le **basi del bordo d'uscita**: in STREAmS danno −1.06 counts contro −2.28 di Fluent SA (Δ +1.2 counts di pressione, non trascurabile, a differenza della 2.7). Se la riga resta, va aggiunta in `tab_streams.py` (e le basi in `FLUENT_SA` di `streams_lib.py`: $C_L$ 0, $C_{D,p}$ −2.28, $C_{D,f}$ 0.01, $C_M$ −0.00004). Arrotondamenti scelti per far tornare le somme (ala $C_D$ +11.1, coda $C_{D,p}$ +0.5).
+- **Stime nostre usate nella bozza (da confermare con Francesco):** sulla polare SST della 2.8 (fit quadratico dei punti 2°, 2.38° baseline, 3°) un aumento di $C_L$ da 0.5052 a 0.5220 vale circa 11.5 counts di $C_D$ (11.8 di pressione), cioè buona parte dei +15 counts di pressione; con la pendenza 0.144/° STREAmS arriverebbe a $C_L$ = 0.5 a circa 2.23° (entro una σ della mediana DPW-IV, 2.34°). $C_M$: STREAmS − Fluent ≈ −0.002, molto meno della σ del DPW-IV (0.007).
+- **Da decidere:** riga delle basi; frase sulla polare; se cambiare la frase della 2.1 "the differences between the two solutions can be attributed to the solver itself" (troppo forte ora che si elencano differenze di setup: ν̃ al far field, condizione sull'uscita, distanza dalla parete); piani di Mach di STREAmS (servirebbero anche quelli di Fluent SA, oggi ci sono solo gli SST; le slice vanno attivate nel job finale, passo 6 della procedura).
+- **Revisione del 10 dicembre (dopo aver visto le figure di settembre):** la figura di convergenza mostra solo $C_L$ e $C_D$ totale, pannelli (a) e (b), con assi che tagliano il transitorio iniziale: testo e didascalia adeguati (l'oscillazione è descritta sul $C_D$ totale e attribuita alla sola resistenza di pressione; frase sul transitorio smorzato entro circa 60,000 iterazioni). Nei $C_p$ l'aspirazione sulla zona supersonica è uguale fino a η 0.846, dove STREAmS è appena più alta (la frase "meno di 0.01" veniva dal minimo al bordo d'attacco, non dalla zona prima dell'urto). Spostamento dell'urto rispetto alla 2.7: "larger" invece di "about twice" (rapporto da 1.6 a 3.5). Figure richieste a Francesco: nessuna in più; `fig_cp_streams_punti.pdf` solo per controllo.
+- **Distanza dalla parete (10 dicembre, dopo la conferma):** nella 2.9.1 resta una sola frase fattuale (procedura iterativa portata fino a circa 2.7 m, 0.4 $c_\mathrm{ref}$, che contiene gli strati limite), senza "underestimated"; tolta dall'elenco finale delle differenze di setup, che ora sono schema convettivo, formulazione della SA, valore di ν̃ al far field e condizione sull'uscita. Alternativa da proporre a Francesco: togliere anche il 2.7 m. Nella frase della 2.1 da riformulare non va più citata la distanza dalla parete.
+- **Inserimento (10 dicembre, 17:15):** la v2 è stata inserita nel capitolo al posto dello scheletro (backup `claude/backup/02_metodologia_setup_20261210_1715.tex`), senza l'intestazione della bozza e con i commenti `% PROVVISORI`, `% TODO`, `% DA VALUTARE`. L'11 dicembre Francesco ha tolto dall'apertura della 2.9 la frase "This comparison is the main part of the assessment, while the measurements and the DPW-IV solutions remain in the background, since the differences between computations and measurements have already been discussed in Section~\ref{sec:val_cruise_exp}." (modifica voluta, committata il 18 dicembre). Prima dell'inserimento, su richiesta di Francesco, tolta dalla 2.9.1 la differenza sul valore della variabile di turbolenza al far field ("which is lower in STREAmS"): ora l'unica differenza di setup dichiarata è la condizione sull'uscita. Tesi completa compilata in una copia: 50 pagine, nessun errore, riferimento indefinito, label doppia o overfull.
+- **Bozza v2 (10 dicembre, 17:15), `capitoli/bozza_2_9_streams_v2.tex`** (la v1 resta per confronto). Richiesta di Francesco: dettagli del solutore nell'introduzione, quindi 2.9.1 ridotta a due paragrafi (setup in breve con le sole differenze rispetto a Fluent: metodo numerico, ν̃ al far field più basso in STREAmS, uscita con la stessa condizione di ingresso e superficie laterale contro pressure outlet; convergenza); niente marcatori colorati: i numeri provvisori sono nei commenti `% PROVVISORI` dopo ogni paragrafo, le verifiche in `% DA VERIFICARE`, i rimandi mancanti in `% TODO`. Tolti dal testo: volumi finiti, schema convettivo, ricostruzione, variante della SA, pareti adiabatiche, distanza dalla parete, condizione iniziale, $c_p$ e conducibilità. Scelte fatte nella v2 in attesa di conferma: riga delle basi tenuta, le due stime nostre tenute, niente 2.7 m. Compilata nel capitolo in una copia: nessun errore, riferimento indefinito o overfull. Unica affermazione non verificata rimasta nel testo: "which is lower in STREAmS" (ν̃ al far field).
+- **Per chiudere la 2.9 (lista del 10 dicembre, 17:10).** Gli output `--urti` e `--solo-stat` incollati da Francesco coincidono con i numeri già nella bozza: nessuna correzione. Mancano:
+  - da Francesco: (1) nel caso Fluent SA, come è data la turbolenza al far field (rapporto di viscosità 10 o altro: la bozza dice 10 senza marcatura); (2) come entra α nell'ini di STREAmS (direzione della velocità asintotica: dedotto, non visto); (3) se mettere i costi di calcolo e, se sì, il tempo reale del job da PBS (`resources_used.walltime`) per capire "averaged timing";
+  - dal relatore o da chi sviluppa il codice: le parti in blu (volumi finiti, flusso centrale AEC e ruolo del sensore, ricostruzione, variante della SA, ν̃/ν = 5 anche nell'eseguibile di settembre, pareti adiabatiche, cosa impone il tipo 9, metodo della distanza dalla parete, condizione iniziale) e il PDF dell'articolo di riferimento di STREAmS da citare (se descrive lo schema, basta quello al posto di Wray, HLLC e Venkatakrishnan);
+  - decisioni: riga delle basi, due stime nostre, frase della 2.1, frase sui 2.7 m;
+  - dal run nuovo: iterazioni dopo il cambio di viscosità e salto dei coefficienti, figure e `tab_streams.tex` con medie su 5000 iterazioni (la tabella della bozza usa le medie sulle ultime 100: $C_D$ 293.5 invece di 293.9).
+- **Ipotesi su "AEC(1)" (non verificata):** potrebbe essere la famiglia di flussi "asymptotically entropy-conservative" di De Michele e Coppola (gerarchia di flussi KEP e PEP, preprint arXiv 2307.10918). Solo come spunto per la domanda al relatore: non citarla senza conferma.
 
 ## 9. Sweep in α (sezione 2.8)
 - **Run:** Fluent SST, mesh medium (20 M), α = 0, 1, 2, 3° (confermato SST da Francesco il 5 dicembre). Il punto a 2.38° nel testo è quello della **baseline** (decisione del 5 dicembre); Francesco sta rifacendo il 2.38° sulla medium: se arriva, valutare se sostituirlo.
@@ -282,6 +433,7 @@
   - `rivers2015` Fig. 12: pannelli completi (α −3…12°, scala grossolana, solo NTF e Ames) e ingranditi (α 2–4°, quelli digitalizzati); l'ETW non ha la curva CL–α.
 
 ## 10. File e cartelle
+- **Regola di lavoro (10 dicembre):** analisi dei risultati e lancio delle simulazioni su daitarn (utente `melissa`, `~/PERTUSIO/`) e su Space; sul Mac solo la scrittura della tesi. Claude prepara gli script, Francesco li lancia e incolla gli output.
 - **Tesi:** `~/Desktop/progetto_tesi_latex`.
   - Repository git su `main`, remote `git@github.com:francescopertusio12-coder/progetto_tesi_latex.git`.
   - Commit e push li fa Francesco.
@@ -292,11 +444,12 @@
   - `~/Desktop/tesi_latex`: versione vecchia, non usarla.
   - `~/Documents/MATLAB/tesi/RANS/alpha_sweep/`: sweep SST sulla medium, una cartella per α (`alpha_0` … `alpha_3`) con `andamento_cp_eta_283/502/846` e i report di forze e momento, più `coefficienti_alpha_sweep.csv`.
   - `~/Desktop/file_tesi_utili/grafici_digitalizzati/`: copia di Francesco degli stessi dati (gallerie, Cp di Du, Cp SA di crociera, sweep in `fluent_SA_M085_Re6mln/alfa*`, che però è SST). Mancano lì le curve CL/CD di Du e i Cp ETW, che stanno in `RANS/`.
-  - `~/Documents/MATLAB/tesi/RANS/cp_eta_diversi`, che contiene:
+  - `~/Documents/MATLAB/tesi/RANS/cp_eta_diversi` (copia su daitarn in `~/PERTUSIO/WBT_MEDIA_27mln/cp_eta_diversi/`), che contiene:
     - `andamento_cp_eta_XXX`: esportazioni Fluent, baseline SST a 2.38°;
     - `andamento_cp_eta_XXX_exp.csv`: ETW;
-    - `dati_digitalizzati/`: $C_p$ di Du, cl/cd/cm di NTF, Ames ed ETW, twist. **Il file del twist viene da Rivers 2010 e non va usato** (etichette incoerenti); per il twist vale la lettura della Fig. 27 di Rivers 2015 (sezione 6). I file cl/cd/cm di NTF, Ames ed ETW vengono dai pannelli ingranditi della Fig. 12 di Rivers 2015 (α circa 2–4°);
+    - `dati_digitalizzati/`: $C_p$ di Du, cl/cd/cm di NTF, Ames ed ETW, twist, $C_p$ Fluent SA. **Il file del twist viene da Rivers 2010 e non va usato** (etichette incoerenti); per il twist vale la lettura della Fig. 27 di Rivers 2015 (sezione 6). I file cl/cd/cm di NTF, Ames ed ETW vengono dai pannelli ingranditi della Fig. 12 di Rivers 2015 (α circa 2–4°);
     - `plot_cp_cruise.py`: genera `fig_cp_cruise.pdf`; si lancia con `python3 plot_cp_cruise.py . fig_cp_cruise.pdf`.
+  - Run STREAmS e post-processati: sezioni 8.1 e 8.2. Script della 2.9 in `progetto_tesi_latex/claude/script_streams/`.
 - **Estremi x delle sezioni Fluent** (m, per normalizzare x/c):
 
 | η | x min | x max |
@@ -317,6 +470,7 @@
   - `plot_alpha_sweep.py`: genera `fig_alpha_coeffs.pdf` e `fig_cp_alpha.pdf` (più le anteprime png); si lancia con `python3 plot_alpha_sweep.py <cartella RANS> <cartella di uscita>`.
   - `plot_cp_turb.py`: genera `fig_cp_turb.pdf` (SST, SA, ETW in grigio); si lancia con `python3 plot_cp_turb.py <cartella SST> <cartella SA> <pdf>`, oppure con `--urti` al posto del pdf per stampare le posizioni d'urto. Separa dorso e ventre e disegna linee.
   - Lavorano sulle PNG originali di Fluent (2400×1800).
+  - Script della 2.9 (STREAmS): `claude/script_streams/` (sezione 8.2); si lanciano su daitarn.
 
 ## 11. Procedure ricorrenti
 - **Salvataggio immagini da Fluent (TUI):**
@@ -345,12 +499,19 @@
 2. Contour della separazione side-of-body (wall shear in x alla radice del bordo d'uscita), da confrontare con la Table 2 di Du e con l'olio di Cartieri. Facoltativo, nella 2.6.3.
 3. Sezione 2.7: inserita il 4 dicembre. Resta aperto solo se dichiarare nella 2.4 che il viscous heating è disattivato.
 4. Sezione 2.8: inserita il 5 dicembre. Resta solo l'eventuale sostituzione del punto a 2.38° (oggi baseline) con quello della medium, quando arriva il nuovo run di Francesco: cambierebbero una riga di `tab:val_alpha`, il punto vuoto di `fig_alpha_coeffs.pdf` (rigenerare con `plot_alpha_sweep.py`) e la frase sul punto di crociera nell'apertura della 2.8.
-5. Sezione 2.9, STREAmS: setup, trasferimento della mesh, confronto con Fluent SA e con le misure.
-6. Sezione 2.10, sintesi e implicazioni per le WMLES.
-7. Sezione 2.5: $C_p$ per mesh, test da 47 M, numero esatto di celle delle mesh rade.
-8. Rimando al capitolo di teoria sui modelli di turbolenza (2.4).
-9. Titolo in `MAIN_TESI.tex`, titoli dei capitoli in inglese, abstract, coerenza "Modeled"/"Modelled".
-10. Decidere se togliere `rivers2010` e `sclafani2010` dal .bib (Sclafani è già stato tolto dalla 2.2.3; nessuna delle due chiavi è citata).
-11. Rinominare (Francesco) la cartella `Desktop/file_tesi_utili/grafici_digitalizzati/fluent_SA_M085_Re6mln/alfa*`: contiene lo sweep **SST**, non SA.
-12. Facoltativo: dire nella didascalia della Table 2.6 che i valori di Du sono letti dalle figure.
-13. Da qui in poi: capitoli WMLES (Koike 2016, lavoro WMLES di riferimento, deformazione del modello JAXA).
+5. **Sezione 2.9, STREAmS:** inserita nel capitolo il 10 dicembre (8.3) con i numeri di settembre come provvisori; da ricontrollare nel PDF. Restano: verifiche e informazioni sul codice, decisioni (riga delle basi, due stime nostre, frase della 2.1, eventuale differenza su ν̃ al far field), numeri, figure e tabella del run nuovo. Script, tabella e figure pronti (8.2); per compilarla con le figure servono gli `scp` di `claude/avvio_scrittura_2_9.md`. In corso: prova da 10 iterazioni su Space (controlli da incollare, passo 4 della procedura), poi run lungo e job finale con medie su circa 5000 iterazioni; poi rilanciare gli script sul run nuovo. In parallelo: bozza del testo con i numeri di settembre come segnaposto (chat dedicata, `claude/avvio_scrittura_2_9.md`); quando arrivano i numeri nuovi, sostituirli e rileggere tutta la sezione.
+6. Informazioni sul codice da chiedere al relatore o a chi sviluppa STREAmS (schema, variante della SA, contorni): servono per la 2.9.1. La distanza dalla parete troncata a 2.7 m è stata confermata adeguata il 10 dicembre.
+7. Costi di calcolo della 2.9: rimandati a dopo la stesura dei risultati.
+8. Eventuale run STREAmS a pari $C_L$ (α ≈ 2.27°): da decidere dopo il run nuovo.
+9. Sezione 2.10, sintesi e implicazioni per le WMLES.
+10. Sezione 2.5: $C_p$ per mesh, test da 47 M, numero esatto di celle delle mesh rade.
+11. Rimando al capitolo di teoria sui modelli di turbolenza (2.4): nella nuova struttura è il capitolo 2 (Turbulence modelling); il rimando si mette quando quel capitolo ha la sua label.
+12. Titolo in `MAIN_TESI.tex`, titoli dei capitoli in inglese (il capitolo 1 è già "Introduction" dal 14 dicembre; resta "Conclusioni"), abstract, coerenza "Modeled"/"Modelled".
+13. Decidere se togliere `rivers2010` e `sclafani2010` dal .bib (Sclafani è già stato tolto dalla 2.2.3; nessuna delle due chiavi è citata).
+14. Rinominare (Francesco) la cartella `Desktop/file_tesi_utili/grafici_digitalizzati/fluent_SA_M085_Re6mln/alfa*`: contiene lo sweep **SST**, non SA.
+15. Facoltativo: dire nella didascalia della Table 2.6 che i valori di Du sono letti dalle figure.
+16. Capitoli nuovi (sezione 2): Introduction, Turbulence modelling, STREAmS (da valutare), WMLES (Koike 2016, lavoro WMLES di riferimento, deformazione del modello JAXA), Conclusions.
+17. Copia locale `progetto_tesi_latex/claude/stato_tesi.md` aggiornata il 14 dicembre (la precedente in `claude/backup/stato_tesi_20261214_1209.md`) e ricopiata per intero nella knowledge del progetto, che era ferma al 10 dicembre pomeriggio (senza la sezione 8.3). Creato `claude/avvio_introduzione.md`, anche nel progetto. Copiati in `claude/` anche `procedura_restart_streams.md`, `avvio_postprocessing_streams.md` e `avvio_scrittura_2_9.md`.
+18. **Introduzione:** sezione 1.1 completa e inserita il 14–15 dicembre. Prossimo passo, in una chat nuova con `claude/avvio_introduzione.md`: sezione 1.2 (CRM e buffet), un paragrafo alla volta, prima la struttura e poi il testo; obiettivi e struttura della tesi per ultimi. La 2.1 presenta già il CRM: evitare ripetizioni e decidere poi se snellirla. Il lavoro WMLES di riferimento più probabile è Tamaki e Kawai 2024 (AIAA J. 62(7), WMLES del CRM in buffet alle condizioni di Koike): da confermare con il relatore, controllando l'incidenza. Da chiedere al relatore: se e come citare la versione non strutturata di STREAmS (articolo non ancora sottomesso). Il 15 dicembre il paragrafo 3 è stato accorciato: l'introduzione dice solo che la LES risolta a parete costa troppo e che la WMLES è praticabile (punti lineari con il Reynolds); esponenti e numeri di Choi e Moin vanno nel capitolo 2, senza riscrivere le frasi dell'introduzione (dettagli in `claude/avvio_introduzione.md`).
+19. Modello di sottogriglia e modello di parete usati nelle WMLES: chiesti a Francesco il 12 e il 14 dicembre, ancora senza risposta. Decidono quanto spazio dare a LES e WMLES nei capitoli 2 e 5.
+20. Riorganizzare `capitoli/` e `MAIN_TESI.tex` per i sei capitoli (file nuovi per Turbulence modelling e STREAmS, rinumerazione dei file): non ancora fatto, da decidere con Francesco quando si comincia il capitolo 2.
