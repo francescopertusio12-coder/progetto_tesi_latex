@@ -1,0 +1,65 @@
+% BOZZA della sezione 2.8 (Angle-of-attack sweep), 5 dicembre 2026.
+% Va inserita nel capitolo 02 dopo \label{sec:val_alpha}, al posto del TODO.
+% Figure: figure/fig_alpha_coeffs.pdf, figure/fig_cp_alpha.pdf (script: claude/script_figure/plot_alpha_sweep.py).
+
+The comparisons of Section~\ref{sec:val_cruise} refer to a single lifting condition. The angle-of-attack sweep extends them to the variation of the integral coefficients with incidence, which can be compared with the measurements even where the absolute values are offset by the effects discussed in Section~\ref{sec:val_cruise_exp}, and it shows how the flow on the wing changes as the incidence approaches the range in which the steady solution is no longer adequate (Section~\ref{sec:val_intro}).
+
+The sweep was computed with the SST $k$--$\omega$ model at $\alpha = \SI{0}{\degree}$, \SI{1}{\degree}, \SI{2}{\degree} and \SI{3}{\degree}, with the settings of Section~\ref{sec:val_setup}, on the medium grid of the family of Section~\ref{sec:val_mesh}. These incidences are a subset of those prescribed for the drag polars of DPW-IV, which were computed on the medium grids of the workshop~\cite{vassberg2010}; these grids had between about 10 and 21 million points~\cite{morrison2010}, and the medium grid used here, with 20 million cells, is comparable with them. At the cruise condition it differs from the baseline grid by less than one count in drag and by about 0.3\% in lift (Section~\ref{sec:val_mesh}). The cruise solution of Section~\ref{sec:val_cruise}, computed on the baseline grid at $\alpha = \SI{2.38}{\degree}$, is also reported for reference. The integral coefficients are listed in Table~\ref{tab:val_alpha}, and Figure~\ref{fig:val_alpha_coeffs} compares the lift, the drag and the drag polar with the SST solution of Du and Agarwal~\cite{du2017} and with the measurements of Rivers et al.~\cite{rivers2015}, taken from the detailed plots of that work, which cover incidences between about \SI{2}{\degree} and \SI{4}{\degree}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Integral coefficients of the angle-of-attack sweep (SST $k$--$\omega$, medium grid). The cruise point at $\alpha = \SI{2.38}{\degree}$, marked with an asterisk, was computed on the baseline grid (Section~\ref{sec:val_cruise}). Drag coefficients are given in counts: $C_{D,p}$ and $C_{D,f}$ are the pressure and friction contributions, and $C_D - C_L^2/(\pi AR)$ is the drag that remains after subtracting the induced drag of an elliptically loaded wing with the same aspect ratio.}
+  \label{tab:val_alpha}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{ccccccc}
+    \hline
+    $\alpha$ (deg) & $C_L$ & $C_D$ & $C_{D,p}$ & $C_{D,f}$ & $C_D - C_L^2/(\pi AR)$ & $C_M$ \\
+    \hline
+    0          & 0.1550 & 183.5 & 55.1  & 128.4 & 175.0 & $+0.074$ \\
+    1          & 0.2960 & 206.3 & 78.2  & 128.1 & 175.3 & $+0.024$ \\
+    2          & 0.4420 & 250.3 & 123.2 & 127.0 & 181.2 & $-0.022$ \\
+    2.38$^{*}$ & 0.4993 & 277.6 & 151.1 & 126.5 & 189.4 & $-0.039$ \\
+    3          & 0.5848 & 348.5 & 224.2 & 124.3 & 227.5 & $-0.061$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_alpha_coeffs}
+  \caption{Lift coefficient (a), drag coefficient (b) and drag polar (c) of the angle-of-attack sweep (SST $k$--$\omega$, medium grid), with the cruise point computed on the baseline grid. The SST solution of Du and Agarwal~\cite{du2017} and the NTF, Ames and ETW measurements~\cite{rivers2015} are digitised from the respective papers; the point of Du and Agarwal at \SI{4}{\degree}, at 582 counts, lies outside the range of (b) and (c). In (c) the measured lift coefficients are interpolated from the measured lift curves at the incidences of the drag measurements; since the ETW lift curve is not reported, only the ETW point used in Section~\ref{sec:val_cruise} is shown in (a) and (c).}
+  \label{fig:val_alpha_coeffs}
+\end{figure}
+
+\subsection{Lift}
+\label{sec:val_alpha_lift}
+
+Over the whole range the computed lift varies almost linearly with incidence (Figure~\ref{fig:val_alpha_coeffs}a). A least-squares fit of the four points gives a slope of 0.144 per degree, from which none of them deviates by more than 0.002, and a zero-lift incidence of about \SI{-1.1}{\degree}. The slope is slightly lower than the value of about 0.149 per degree found in DPW-IV for the same configuration~\cite{vassberg2010}. The solution of Du and Agarwal agrees with the present one within about 0.005 up to \SI{2}{\degree}, while at \SI{3}{\degree} the present lift is higher by about 0.01: above \SI{2.5}{\degree} the lift curve of Du and Agarwal bends, which they attribute to flow separation~\cite{du2017}. In the present computations no change of slope is found up to \SI{3}{\degree}, consistently with DPW-IV, whose solutions agree in placing the break of the lift curve between \SI{3}{\degree} and \SI{4}{\degree}~\cite{vassberg2010}.
+
+The measured lift curves are shifted towards higher incidences. Between $C_L = 0.44$ and the design lift, the NTF and Ames data reach the same lift as the computations at an incidence about \SI{0.6}{\degree} higher, the same offset found at the cruise point (Section~\ref{sec:val_cruise_coeffs}), and their slope, between 0.14 and 0.16 per degree, is close to the computed one, so that in this range the measured and computed curves are nearly parallel. Above about \SI{3.3}{\degree}, where the measured lift coefficient is about 0.54, the measured curves bend, and at the lift computed at \SI{3}{\degree}, 0.585, the offset has grown to about \SI{0.75}{\degree}. The difference in pitching moment behaves in a similar way: between $C_L = 0.44$ and the design lift the measured values~\cite{rivers2015} are higher than the computed ones by about 0.08, as at the cruise point, and the difference grows to about 0.09 only at the highest lift. A nearly constant difference is consistent with the increment due to the support, which according to Rivers and Hunter varies little with incidence, between 0.041 and 0.047 from \SI{0}{\degree} to \SI{5}{\degree}~\cite{rivers2012support}.
+
+\subsection{Drag}
+\label{sec:val_alpha_drag}
+
+The drag coefficient grows from 183.5 counts at \SI{0}{\degree} to 348.5 counts at \SI{3}{\degree} (Figure~\ref{fig:val_alpha_coeffs}b). At all incidences the computed drag is higher than that of Du and Agarwal by 6 to 9 counts, an offset similar to that found at the cruise point (Section~\ref{sec:val_cruise_coeffs}), so that the two solutions describe the same growth of drag with incidence. The growth is entirely due to the pressure drag, which increases from 55 to 224 counts, whereas the friction drag decreases slightly, from 128 to 124 counts (Table~\ref{tab:val_alpha}).
+
+Part of this growth is the induced drag associated with the lift. To separate it, the induced drag of an elliptically loaded wing with the same aspect ratio, $C_L^2/(\pi AR)$ with $AR = 9$, can be subtracted from the total, as done for the polars of DPW-IV~\cite{vassberg2010}. The remainder contains the friction drag, the viscous pressure drag, the wave drag and the part of the induced drag that exceeds the elliptic value. This quantity, reported in Table~\ref{tab:val_alpha}, is practically constant at about 175 counts up to \SI{1}{\degree}, rises by 6 counts at \SI{2}{\degree} and by a further 46 counts between \SI{2}{\degree} and \SI{3}{\degree}, where it accounts for almost half of the increase of the total drag. This steep growth coincides with the formation and strengthening of the shock on the upper surface described in Section~\ref{sec:val_alpha_cp}.
+
+In the drag polar (Figure~\ref{fig:val_alpha_coeffs}c) the computed and measured drag are compared at the same lift. At $C_L = 0.44$ the computed drag is higher than the NTF and Ames values by 16 and 25 counts respectively, and at the design lift by 8 to 18 counts, as reported in Table~\ref{tab:val_cruise}. As at the cruise point, the measured drag is not used for a quantitative assessment: it is not corrected for the support, whose effect is larger than these differences and changes with incidence, from 26 counts at \SI{0}{\degree} to 42 counts at \SI{2.5}{\degree} and 60 counts at \SI{5}{\degree} in the computations of Rivers and Hunter~\cite{rivers2012support}, and it is further affected by transition (Section~\ref{sec:val_cruise_exp}).
+
+\subsection{Pressure distributions}
+\label{sec:val_alpha_cp}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_cp_alpha}
+  \caption{Pressure distributions at $\eta = 0.283$, $0.502$ and $0.846$ for the angle-of-attack sweep (SST $k$--$\omega$, medium grid).}
+  \label{fig:val_cp_alpha}
+\end{figure}
+
+Figure~\ref{fig:val_cp_alpha} shows the pressure distributions at three of the stations of Section~\ref{sec:val_cruise_cp}, $\eta = 0.283$, $0.502$ and $0.846$, for the four incidences. At \SI{0}{\degree} and \SI{1}{\degree} no distinct shock is present at any of them: at $\eta = 0.502$ and $0.846$ the suction on the upper surface increases along the chord up to about 50--65\% and is followed by a gradual compression towards the trailing edge. A shock first appears at \SI{2}{\degree} at $\eta = 0.502$, at about 49\% of the chord, where the pressure coefficient rises from about $-0.81$ to $-0.46$, and it is followed by a weaker second compression. At the same incidence a weak shock is also present at $\eta = 0.283$, at about 58\%, while at $\eta = 0.846$ the compression is still gradual and occurs in two steps, around 40\% and beyond 60\% of the chord. At \SI{3}{\degree} a single shock is found at all three stations, at about 64\%, 57\% and 51\% of the chord from the inboard to the outboard one, preceded by a suction of about $-0.72$, $-1.01$ and $-0.93$. Between \SI{2}{\degree} and \SI{3}{\degree} the shock at $\eta = 0.502$ therefore moves downstream by about 8\% of the chord, and the pressure rise across it increases from about 0.35 to 0.46. The shock positions found at the cruise point, 53\% at $\eta = 0.502$ and 45\% at $\eta = 0.846$ (Section~\ref{sec:val_cruise_cp}), lie between those at \SI{2}{\degree} and \SI{3}{\degree}, and the second compression observed at that condition on the outer wing (Section~\ref{sec:val_cruise_flow}) is replaced at \SI{3}{\degree} by a single and stronger shock.
+
+On the lower surface the suction decreases as the incidence increases, its minimum passing from about $-0.60$ to $-0.34$ at $\eta = 0.283$, from $-0.39$ to $-0.19$ at $\eta = 0.502$ and from $-0.34$ to $-0.11$ at $\eta = 0.846$, while the rear loading, from about 70\% of the chord to the trailing edge, is practically the same at all incidences.
+
+Within the range considered, the computed flow therefore evolves from an upper surface without distinct shocks at low incidence to a single shock at \SI{3}{\degree}, which strengthens and moves downstream as the incidence increases, while the lift remains linear and the drag starts to grow steeply. Beyond this range the solutions of DPW-IV show a break of both the lift and the pitching-moment curves between \SI{3}{\degree} and \SI{4}{\degree}, which the authors consider likely to be associated with stall of the outer wing or with a rapid growth of the side-of-body separation~\cite{vassberg2010}, and the measured lift curves bend above about \SI{3.3}{\degree}. The buffet condition investigated with WMLES in the following chapters, $\alpha = \SI{4.87}{\degree}$, lies beyond this break.

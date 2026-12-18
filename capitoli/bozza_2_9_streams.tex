@@ -1,0 +1,87 @@
+% BOZZA della sezione 2.9 (Validation of STREAmS), 10 dicembre 2026.
+% Va inserita nel capitolo 02 dopo \label{sec:val_streams}, al posto delle due sottosezioni vuote.
+% ROSSO, \sett{}: numeri del run di settembre (Re circa 4.52e6) o del run nuovo non ancora noti. Da sostituire,
+%   poi rileggere TUTTA la sezione: anche le frasi qualitative (urto, attrito, C_M) possono cambiare.
+% BLU, \verif{}: informazioni sul codice da confermare con il relatore o con chi sviluppa STREAmS (stato_tesi 8.1).
+% Figure: figure/fig_streams_conv.pdf, figure/fig_cp_streams.pdf (script in claude/script_streams/).
+%   Finche' non sono copiate da daitarn, \figstreams mette un riquadro al loro posto.
+% Tabella: ricostruita a mano dai numeri della sezione 8.2 di stato_tesi; sul run nuovo si sostituisce
+%   con l'uscita di tab_streams.py (a cui va aggiunta la riga delle basi del bordo d'uscita, se si tiene).
+% All'inserimento: togliere \sett, \verif e \figstreams (al posto di \figstreams: \includegraphics[width=\linewidth]{...}).
+\providecommand{\sett}[1]{\textcolor{red}{#1}}
+\providecommand{\verif}[1]{\textcolor{blue}{#1}}
+\providecommand{\figstreams}[1]{\IfFileExists{figure/#1.pdf}{\includegraphics[width=\linewidth]{#1}}{\fbox{\parbox{0.9\linewidth}{\centering\vspace{2cm}\texttt{\detokenize{#1}.pdf} non ancora copiata da daitarn\vspace{2cm}}}}}
+
+STREAmS is the solver used for the wall-modelled large-eddy simulations of the following chapters. Before it is applied to the unsteady buffet problem, its steady RANS solution at the cruise condition is compared with the Fluent solution of Section~\ref{sec:val_turb}, obtained on the same grid, with the same turbulence model and at the same incidence. This comparison is the main part of the assessment, while the measurements and the DPW-IV solutions remain in the background, since the differences between computations and measurements have already been discussed in Section~\ref{sec:val_cruise_exp}. The solver and the setup of the computation are described first, and the results are then compared in Section~\ref{sec:val_streams_comp}.
+
+\subsection{Solver and setup}
+\label{sec:val_streams_setup}
+
+STREAmS is a GPU-accelerated solver for the compressible Navier--Stokes equations developed at Sapienza University of Rome. The computation presented here uses its version for unstructured grids, \verif{based on a finite-volume discretisation}, which runs on multiple GPUs with one MPI process for each device.
+% CITAZIONE: articolo di riferimento di STREAmS e/o della versione non strutturata, da chiedere al relatore
+
+The computation uses the baseline grid of Section~\ref{sec:val_grid}, with about 27.6 million cells. The grid generated with Fluent Meshing was exported in the CGNS format, converted to the input format of STREAmS and divided into eight partitions of about 3.4 million cells, which were assigned to the eight NVIDIA H100 GPUs, with \SI{80}{GB} of memory each, of a single computing node.
+
+The freestream conditions are those of Table~\ref{tab:val_flowconditions}, and the incidence is again imposed through the direction of the freestream velocity. Air is treated as a calorically perfect gas with $R = \SI{287}{J/(kg.K)}$ and $\gamma = 1.4$. The viscosity follows Sutherland's law, Eq.~\eqref{eq:val_sutherland}, with the same coefficients used in Fluent, while the thermal conductivity is obtained from a constant Prandtl number of 0.72. The specific heat, \SI{1004.5}{J/(kg.K)}, and the thermal conductivity therefore differ slightly from the values used in Fluent (Section~\ref{sec:val_setup}).
+
+The equations are advanced towards the steady state with the explicit three-stage, low-storage Runge--Kutta scheme of Wray, with local time stepping and a Courant number of 1.2. \verif{The convective fluxes combine a central flux with the dissipative part of the HLLC approximate Riemann solver, whose activation is controlled by a shock sensor. The variables used in the dissipative flux are reconstructed with least-squares gradients and the limiter of Venkatakrishnan.}
+% CITAZIONI: Wray (Runge-Kutta), HLLC, Venkatakrishnan. Flusso centrale "AEC(1)" e ruolo del sensore (sens_bg = 1) da chiarire con il relatore.
+
+Turbulence is modelled with the Spalart--Allmaras model \verif{[variante da specificare]}, assuming a fully turbulent boundary layer as in the Fluent computations. \verif{In the freestream the working variable of the model is set to five times the kinematic viscosity}, whereas in Fluent a ratio of 10 between the turbulent and the molecular viscosity is imposed. The aircraft walls, including the trailing-edge bases, are \verif{no-slip and adiabatic}, and a symmetry condition is applied on the plane $y = 0$. \verif{The same freestream condition is imposed on the upstream cap, on the lateral surface and on the outlet}, where Fluent uses a pressure-outlet condition.
+
+The wall distance required by the turbulence model is computed before the flow solution by \verif{an iterative procedure}, carried out up to a distance of about \SI{2.7}{m} from the walls, or 0.4\,$c_\mathrm{ref}$, which contains the boundary layers of the whole aircraft.
+% 10 dicembre: troncatura a 2.7 m confermata adeguata da chi sviluppa il codice; non e' una fonte di scarto. In alternativa si puo' togliere la seconda meta' della frase.
+
+The computation was started from \verif{a uniform flow at the freestream conditions}. The first 100,100 iterations were computed with a molecular viscosity about 10\% higher than the intended one, corresponding to $Re \approx 4.5\times10^{6}$, and the computation was then continued from that solution with the correct viscosity for a further \sett{35,000} iterations. The history of the lift and drag coefficients is shown in Figure~\ref{fig:val_streams_conv}, where the dashed line marks the change of viscosity. \sett{[Salto dei coefficienti al cambio di viscosit\`a e numero di iterazioni necessarie per riassestarsi.]} The large oscillations of the initial transient are damped within about \sett{60,000} iterations. In the final part of the computation the lift coefficient is steady, varying by about \sett{$10^{-4}$} over the last \sett{5000} iterations, whereas the drag coefficient oscillates about a constant mean value with a period of about \sett{2500} iterations and a peak-to-peak amplitude of about \sett{1.5} counts; the oscillation is confined to the pressure drag, the friction drag varying by less than \sett{0.02} counts. The coefficients and the wall pressures presented in the following are therefore averaged over the last \sett{5000} iterations, which cover about \sett{two} periods of the oscillation.
+
+\begin{figure}[htbp]
+  \centering
+  \figstreams{fig_streams_conv}
+  \caption{History of (a) the lift and (b) the drag coefficients in the STREAmS computation. The dashed line marks the end of the first part of the computation, performed with a molecular viscosity about 10\% higher than the intended one. The initial transient extends beyond the range of the vertical axes.}
+  \label{fig:val_streams_conv}
+\end{figure}
+
+\subsection{Comparison with Fluent and experimental data}
+\label{sec:val_streams_comp}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Integral coefficients at the cruise condition ($\alpha = \SI{2.38}{\degree}$, baseline grid, Spalart--Allmaras model) computed with STREAmS and Fluent. Drag coefficients are given in counts, $C_{D,p}$ and $C_{D,f}$ being the pressure and friction contributions. The differences (STREAmS minus Fluent) are computed before rounding and are also given for the single components.}
+  \label{tab:val_streams}
+  \small
+  \begin{tabular}{lccccc}
+    \hline
+     & $C_L$ & $C_D$ & $C_{D,p}$ & $C_{D,f}$ & $C_M$ \\
+    \hline
+    STREAmS                    & \sett{0.5220}    & \sett{293.5}   & \sett{168.0}   & \sett{125.5}  & \sett{$-0.053$} \\
+    Fluent                     & 0.5052           & 277.0          & 153.0          & 123.9         & $-0.051$ \\
+    Difference                 & \sett{$+0.0167$} & \sett{$+16.5$} & \sett{$+15.0$} & \sett{$+1.5$} & \sett{$-0.002$} \\
+    \quad fuselage             & \sett{$+0.0023$} & \sett{$+4.4$}  & \sett{$+0.6$}  & \sett{$+3.8$} & \sett{$0.000$} \\
+    \quad wing                 & \sett{$+0.0162$} & \sett{$+11.1$} & \sett{$+12.7$} & \sett{$-1.7$} & \sett{$-0.009$} \\
+    \quad horizontal tail      & \sett{$-0.0018$} & \sett{$-0.2$}  & \sett{$+0.5$}  & \sett{$-0.6$} & \sett{$+0.007$} \\
+    \quad trailing-edge bases  & \sett{$0.0000$}  & \sett{$+1.2$}  & \sett{$+1.2$}  & \sett{$0.0$}  & \sett{$0.000$} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The integral coefficients of the two solutions are compared in Table~\ref{tab:val_streams}. STREAmS gives a lift coefficient higher by \sett{0.0167}, about \sett{3\%}, which corresponds to about \sett{\SI{0.12}{\degree}} of incidence with the lift-curve slope of Section~\ref{sec:val_alpha_lift}. Almost all of this difference is carried by the wing, \sett{$+0.0162$}, while the lift of the fuselage and the download of the horizontal tail both increase by about \sett{0.002}. The drag coefficient is higher by \sett{16.5} counts. Most of the difference is in the pressure drag, \sett{$+15.0$} counts, of which \sett{12.7} are on the wing and \sett{1.2} on the trailing-edge bases, whose negative contribution to the drag is \sett{about half} of that computed by Fluent. The friction drag differs by only \sett{1.5} counts, as the result of an increase of \sett{3.8} counts on the fuselage and of reductions of \sett{1.7} and \sett{0.6} counts on the wing and on the horizontal tail. The pitching moment is more nose-down by \sett{0.002}, a small difference that results from two larger and opposite changes: the contribution of the wing becomes more nose-down by \sett{0.009}, while that of the horizontal tail becomes more nose-up by \sett{0.007}.
+
+Since the two solutions are compared at the same incidence and not at the same lift, part of the difference in drag goes with the difference in lift. Along the drag polar computed with the SST model in Section~\ref{sec:val_alpha}, an increase of lift of \sett{0.017} near the cruise point corresponds to about \sett{12} counts of drag, almost entirely of pressure origin, so that most of the difference in pressure drag is consistent with the higher lift of the STREAmS solution.
+% Stima nostra: fit quadratico CD-CL dei punti a 2, 2.38 (baseline) e 3 gradi della Table 2.9: dCD 11.5, dCDp 11.8 counts da CL 0.5052 a 0.5220.
+% Se si fa il run STREAmS a pari C_L, questo paragrafo si sostituisce con il confronto diretto.
+
+\begin{figure}[htbp]
+  \centering
+  \figstreams{fig_cp_streams}
+  \caption{Pressure distributions at the six spanwise stations computed with STREAmS and Fluent at the cruise condition ($\alpha = \SI{2.38}{\degree}$, baseline grid, Spalart--Allmaras model). The STREAmS values are taken at the centres of the wall faces within \SI{25}{mm} of each station, those of Fluent on the plane of the station. The ETW measurements~\cite{rivers2015} ($\alpha = \SI{2.88}{\degree}$, $C_L = 0.498$) are shown for reference.}
+  \label{fig:val_streams_cp}
+\end{figure}
+
+The pressure distributions at the six stations are compared in Figure~\ref{fig:val_streams_cp}, together with the ETW measurements. For STREAmS the pressure coefficient is taken at the centres of the wall faces lying within \SI{25}{mm} of each station, with the chordwise position normalised by the local leading and trailing edges, whereas the Fluent distributions are extracted on the plane of the station. On the lower surface the two solutions practically coincide at all the stations, with a root-mean-square difference of about \sett{0.005}, and the same holds on the upper surface away from the shock, where the root-mean-square difference is between \sett{0.007} and \sett{0.018}. The two solutions differ instead in the position of the shock, which STREAmS places further downstream: by about \sett{2--2.5\%} of the local chord from $\eta = 0.201$ to $0.603$, although at the two inboard stations the shock is weak, and by about \sett{4\%} at $\eta = 0.846$. Up to this station the level of suction over the supersonic region is practically the same in the two solutions, \sett{STREAmS giving slightly higher values only at $\eta = 0.846$}. At $\eta = 0.950$ the shock lies at about the same position in the two solutions, but STREAmS gives a higher suction upstream of it, about \sett{$-0.74$} against $-0.70$.
+% Scarto quadratico medio calcolato fra x/c 0.05 e 0.95, escludendo +-0.05 attorno agli urti; urto = gradiente massimo (stato_tesi 8.2).
+
+These differences are consistent with the integral coefficients. With the shock further downstream, the region of high suction on the upper surface extends over a larger part of the chord along most of the span, in agreement with the higher lift of the wing; since the outer wing lies behind the moment reference centre (Section~\ref{sec:val_cruise_exp}), the same change makes the contribution of the wing to the pitching moment more nose-down. The displacement of the shock has the same sign as that found in Section~\ref{sec:val_turb} when the SST model is replaced by the Spalart--Allmaras model, but it is \sett{larger}, so that on the outer wing STREAmS places the shock even further downstream of the measured position than the two Fluent solutions.
+
+With respect to the reference data, the STREAmS solution therefore stands close to the Fluent one. Since the DPW-IV statistics refer to $C_L = 0.5$, the drag computed by STREAmS at a higher lift is not compared with them directly; with the lift-curve slope of Section~\ref{sec:val_alpha_lift}, the design lift would be reached at about \sett{\SI{2.23}{\degree}}, within one standard deviation of the DPW-IV median, \SI{2.34}{\degree}. The difference in pitching moment between STREAmS and Fluent is much smaller than the standard deviation of the DPW-IV solutions, 0.007, so that STREAmS shares the offset of Fluent from the measured values discussed in Section~\ref{sec:val_cruise_coeffs}. Likewise, away from the shock STREAmS reproduces the agreement of Fluent with the ETW pressure distributions, whereas on the outer wing it increases the discrepancy in the position of the shock, which, as discussed in Section~\ref{sec:val_cruise_exp}, is not explained by the support or by the deformation of the wind-tunnel model.
+
+In summary, on the same grid and with the same turbulence model, STREAmS reproduces the pressure distributions of Fluent closely except in the position of the shock, which it places further downstream by about \sett{2 to 4\%} of the chord, while the lift is higher by about \sett{3\%} and the drag by \sett{16.5} counts, mostly of pressure origin. The two computations still differ in the discretisation of the convective fluxes, in \verif{the formulation of the Spalart--Allmaras model}, in the freestream value of its working variable and in the condition imposed on the outlet; the present results do not allow the effect of each of these differences to be separated.
