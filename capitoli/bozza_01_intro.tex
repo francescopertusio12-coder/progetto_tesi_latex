@@ -118,7 +118,167 @@ The solver used in this work, STREAmS, belongs to this generation of GPU codes. 
 % frase 5: SENZA CITAZIONE per scelta (15 dicembre): l'articolo sulla versione non strutturata non e' ancora sottomesso.
 %          Da decidere con il relatore se aggiungere "in preparation" o altro.
 
+% =====================================================================================================================
+% SEZIONE 1.2 (bozza del 19 dicembre). Schema approvato da Francesco il 19 dicembre: buffet -> CRM -> misure di Koike ->
+% simulazioni. Fonti della sezione, scelte con Francesco: giannelis2017, tamaki2024, vassberg2008, tinoco2023, koike2016.
+% Quando la sezione e' nel capitolo, il TODO della 1.1 ("discussed later in this chapter") diventa \ref{sec:intro_buffet}.
+\section{Transonic buffet and the NASA Common Research Model}
+\label{sec:intro_buffet}
+
+% === PARAGRAFO 6 (19 dicembre, 15:15, bozza v1, inserito nel capitolo il 20 dicembre alle 16:48): il buffet, definizione e conseguenze ===
+Transonic buffet is a large-amplitude, self-sustained oscillation of the shock wave on the upper surface of a wing. It occurs in a narrow range of Mach numbers and angles of attack, when the shock becomes strong enough to separate the boundary layer and the separated flow interacts with the shock itself~\cite{giannelis2017,tamaki2024}. The frequency of the oscillation is typically of the same order as that of the low-frequency structural modes, so that the structure can respond with vibrations that degrade the handling qualities of the aircraft and reduce its fatigue life~\cite{giannelis2017}. For this reason, the onset of buffet defines the boundary of the flight envelope at high speed and high angle of attack~\cite{tamaki2024}.
+% FONTI (verificate nei PDF il 18-19 dicembre):
+% frasi 1-2: giannelis2017 p. 39 (abstract e introduzione: in una banda stretta di condizioni transoniche l'interazione fra
+%            urti e strati separati in modo intermittente produce oscillazioni d'urto ampie e autosostenute);
+%            tamaki2024 p. 2489 (oscillazioni autosostenute degli urti sul dorso, quando lo strato limite separa per
+%            l'interazione con l'urto). "Strong enough to separate" riprende il paragrafo 2 della 1.1.
+% frase 3: giannelis2017 p. 39 (frequenza ridotta dell'oscillazione dello stesso ordine dei modi strutturali a bassa
+%          frequenza; velivolo soggetto a cicli limite, quindi qualita' di volo e vita a fatica peggiori; abstract: il buffet
+%          limita l'inviluppo ed e' dannoso per qualita' di volo e integrita' strutturale).
+% frase 4: tamaki2024 p. 2489 (l'inizio del buffet determina i limiti dell'inviluppo ad alta velocita' e ad alta incidenza).
+
+% === PARAGRAFO 7 (19 dicembre, 15:15, bozza v1, inserito nel capitolo il 20 dicembre alle 16:48): profili e ali a freccia; perche' servono simulazioni
+%     scale-resolving ===
+The frequency content of buffet is usually described by the Strouhal number $St$, the frequency made non-dimensional with a reference chord and the free-stream velocity. On two-dimensional aerofoils the shock oscillation appears in the pressure spectra as a narrow peak, generally at $St < 0.1$, whereas on swept wings the spectra show a broad bump at higher frequencies, between about $St = 0.2$ and $0.6$~\cite{giannelis2017,tamaki2024}. On swept wings the shock front also develops spanwise undulations that travel towards the wing tip, known as buffet cells~\cite{tamaki2024}. Since buffet is an unsteady phenomenon, its prediction requires time-accurate simulations. Unsteady RANS (URANS) computations can reproduce the low-frequency motion of the shock, but their results are very sensitive to the turbulence model and to the discretisation, and they cannot represent the broadband content produced by the intermittently separated flow~\cite{giannelis2017}. These limitations motivate the use of scale-resolving simulations, introduced in Section~\ref{sec:intro_context}.
+% FONTI (verificate nei PDF il 18-19 dicembre):
+% frase 1: definizione di St come in tamaki2024 (nomenclatura p. 2489: St = f c_ref / u_inf); per un profilo la corda.
+% frase 2: tamaki2024 p. 2489 (profili: St generalmente minore di 0.1, picco a banda stretta; ali a freccia: picco a banda
+%          relativamente larga fra 0.2 e 0.6); giannelis2017 p. 66 (Dandois: gobba larga fra St 0.2 e 0.6 contro un picco a
+%          St = 0.06 sulla sezione bidimensionale equivalente) e p. 65 (Roos: frequenze circa un ordine di grandezza piu' alte
+%          che sui profili).
+% frase 3: tamaki2024 p. 2489 (strutture d'urto non uniformi in apertura, chiamate buffet cells: moti ondulati dell'urto che
+%          si propagano verso l'esterno). Koike (paragrafo 9) misura la propagazione dalla radice verso l'estremita'.
+% frase 4: sintesi (la 2.1 dice gia' che le RANS stazionarie non descrivono il buffet).
+% frase 5: giannelis2017 p. 46 (le URANS colgono bene le caratteristiche principali, ma sono molto sensibili a modello di
+%          turbulenza, discretizzazione spaziale e temporale e schema numerico) e p. 50 (le URANS colgono l'oscillazione a
+%          bassa frequenza ma non l'effetto dello spettro turbolento a banda larga del flusso separato in modo intermittente).
+% frase 6: aggancio al paragrafo 3 della 1.1, senza fonte. Giannelis p. 50 dice anche che i metodi scale-resolving stanno
+%          diventando praticabili per lo studio del buffet (non usato per non ripetere la 1.1).
+
+% === PARAGRAFO 8 (20 dicembre, bozza v3, inserito nel capitolo il 20 dicembre alle 17:14): il CRM, cos'e' e perche' e' nato ===
+% v3 (20 dicembre, 17:14): parte centrale rivista con Francesco: tolti Boeing, DLR-F6 e la priorita' alla validazione;
+% scopo e programma di prove in due frasi ("wide range of angles of attack"). v2 in claude/backup/bozza_01_intro_20261220_1714.tex.
+% Corrispondenza con le FONTI sotto (numerate sulla v1): frase 1 = aggancio; 2 = v1-1; 3 = v1-2 e v1-3 (scopo); 4 = v1-5;
+% 5 = v1-6; 6 = aggancio a Koike. Le frasi v1-4 (priorita' alla validazione) e il DLR-F6 sono state tolte.
+% v2 (richiesta di Francesco: transizioni piu' fluide): aggiunta una frase iniziale che parte dal bisogno di un caso di
+% prova (riprende "scale-resolving simulations" del paragrafo 7) e riscritta l'ultima frase come aggancio al paragrafo
+% su Koike. Nelle FONTI sotto la frase n della v1 e' la frase n+1 della v2. v1 in claude/backup/bozza_01_intro_20261220_1705.tex.
+The assessment of such simulations requires a test case with a realistic geometry and reliable reference data. In this work the test case is the NASA Common Research Model (CRM), a generic transport aircraft configuration with a wide-body fuselage, a low-mounted supercritical wing designed for transonic cruise at $M_\infty = 0.85$, a horizontal tail and engine nacelles. It was developed by NASA together with the organisers of the AIAA CFD Drag Prediction Workshops (DPW) to provide a modern and publicly available geometry for the validation of CFD. The model was planned to be tested over a wide range of angles of attack, not only at cruise, and in several wind tunnels, so that the data obtained in different facilities could be compared~\cite{vassberg2008}. Starting with the fourth workshop (DPW-IV), the CRM became the reference geometry of the series, and the later workshops have moved from the cruise condition towards shock-induced separation and the onset of buffet, where CFD predictions still need to improve~\cite{tinoco2023}. On the same geometry, a solver can therefore be validated first at cruise, where steady reference data are abundant, as done in Chapter~\ref{ch:rans_validation}, and then in buffet conditions, for which unsteady measurements on a scaled model are also available.
+% FONTI (verificate nei PDF il 19-20 dicembre):
+% frase 1: vassberg2008 p. 1 (abstract: configurazione ala/fusoliera/gondola/pilone/piano di coda; ala supercritica transonica
+%          moderna; fusoliera rappresentativa di un trasporto commerciale wide-body), p. 3 (configurazione ad ala bassa;
+%          Mach di progetto 0.85), p. 4 (M = 0.85, CL = 0.5, Re = 40 milioni: il CL resta nella 2.1). Gondole sotto l'ala:
+%          vassberg2008 p. 6 e tinoco2023 p. 7.
+% frase 2: vassberg2008 p. 2-3 (gruppo di lavoro SFW della NASA; il comitato DPW da' contributo tecnico e il quadro del
+%          workshop; Boeing guida il progetto aerodinamico, la NASA il modello di galleria e le prove); tinoco2023 p. 5 lo
+%          dice in una frase (TWG della NASA "in collaboration with the DPW Organizing Committee").
+% frase 3: vassberg2008 p. 1 (richiesta alla NASA di nuove banche dati sperimentali per validare la CFD), p. 2-3 (difficolta'
+%          di avere una geometria moderna e pubblica; la piu' recente del DPW era il DLR-F6, anni '80, crociera a M = 0.75).
+% frase 4: vassberg2008 p. 3 (progettato con fisica e validazione CFD come priorita' rispetto alla resistenza minima).
+%          NB: l'ala e' comunque ottimizzata (SYN107, p. 6): per questo NON scrivere "non ottimizzato".
+% frase 5: vassberg2008 p. 2 e p. 8 (oltre la resistenza di crociera, momento di beccheggio su tutto il campo di incidenze),
+%          p. 2 (utilita' di un modello comune provato in piu' gallerie per collegare misure e correzioni fra impianti),
+%          p. 8 (prove previste in NTF e Ames 11-ft), p. 9 (prove previste anche in altri impianti nel mondo).
+% frase 6: tinoco2023 p. 5-6 (CRM geometria dal DPW-IV al DPW-VII; studio di buffet con sweep in alpha nel DPW-V e nel DPW-VI;
+%          DPW-VII centrato sull'effetto della separazione indotta dall'urto su portanza e momento al crescere di alpha) e
+%          abstract pp. 1-2 (soluzioni chieste vicino all'inizio del buffet; serve ancora migliorare la CFD con separazione
+%          estesa e vicino all'inizio del buffet).
+% frase 7: aggancio al capitolo RANS (oggi capitolo 2, label ch:rans_validation) e al paragrafo su Koike; senza fonte.
+% RIPETIZIONI CON LA 2.1: frasi 1 e 6 in parte gia' nella 2.1 (ala supercritica, fusoliera wide-body, DPW-IV). Da snellire
+%          poi la 2.1, che tiene AR, freccia e punto di progetto (CL 0.5).
+
+% === PARAGRAFO 9 (20 dicembre, bozza v2, inserito nel capitolo il 20 dicembre alle 17:46): le misure di Koike, versione breve ===
+% Ultima frase cambiata il 20 dicembre alle 17:46 (scelta di Francesco): niente rimando al capitolo, che dira' la 1.3.
+% v2 (richiesta di Francesco): niente dettagli dell'articolo nell'introduzione, vanno nel capitolo WMLES (come i dati di
+% riferimento nella 2.2.3 del capitolo RANS). Tolti: galleria 2 m x 2 m, WBT0, scala (80% del modello NASA, 2.2% della
+% scala reale), Reynolds, 24 sensori a eta 0.50 e 0.60, altre misure, tre regimi con le incidenze, 100 m/s.
+% v1 in claude/backup/bozza_01_intro_20261220_1734.tex. Le FONTI sotto restano come MATERIALE PER IL CAPITOLO WMLES.
+% Corrispondenza v2: frase 1 = v1-1 (p. 2); frase 2 = v1-2 e v1-4 (pp. 1-2: scopo, galleria JAXA, M = 0.85 = Mach di
+% progetto del CRM, incidenze da -0.9 a circa 6 gradi, Fig. 3 e Fig. 8); frase 3 = v1-5 e v1-6 (pp. 12, 20, 24: gobba
+% a St 0.3 fra 3 e 5.5 gradi; propagazione dalla radice all'estremita'); frase 4: rimando senza fonte.
+% (Il TODO sul rimando al capitolo WMLES non serve piu': la frase finale non contiene rimandi.)
+As noted by Koike et al.~\cite{koike2016}, unsteady measurements on modern transport configurations at transonic conditions are scarce, since most wind-tunnel data are time-averaged. To provide such data for the validation of unsteady CFD, they measured the unsteady pressure on the wing of a scaled model of the CRM in the JAXA transonic wind tunnel, at the design Mach number and over a range of angles of attack that includes buffet conditions. At moderate angles of attack beyond the onset of buffet, the pressure spectra show a broad bump at $St \approx 0.3$ and the pressure fluctuations travel from the wing root towards the tip, consistent with the features of swept-wing buffet described above. These measurements are the reference data for the WMLES presented in this thesis.
+% FONTI (verificate nel PDF di koike2016 il 18 e il 20 dicembre; pagine del paper AIAA 2016-4044):
+% frase 1: p. 2 (quasi tutti i dati di galleria sono valori mediati; i dati instazionari, fluttuazioni e spettri, sono
+%          insufficienti per la validazione e molto limitati soprattutto per modelli di velivoli moderni in transonico).
+% frase 2: p. 1 (abstract: dati di validazione per la CFD instazionaria; galleria transonica JAXA 2 m x 2 m) e p. 2
+%          (modello WBT0, piano di coda a 0 gradi, montato su blade sting dall'alto).
+% frase 3: Koike p. 2 dice "80% scaled NASA CRM"; che l'80% sia rispetto al modello di galleria NASA (NTF) e non alla
+%          scala reale lo dice esplicitamente ueno2013 pp. 2-3 ("80% scaled copy of the NASA CRM of NASA NTF", scalato per
+%          la sezione di prova della JTWT). Controllo nostro con le corde di riferimento: Koike Table 1 c_ref = 0.15131 m,
+%          modello NTF/ETW 7.45 in = 0.1892 m (rivers2015, gia' nella 2.2), scala reale 7.005 m: rapporti 0.80 e 0.0216
+%          (2.2% di scala: calcolo nostro, non scritto nelle fonti). ueno2013 non citato per scelta (poche fonti).
+% frase 4: p. 2 (M = 0.85; Re 1.515e6 e 0.947e6 sulla corda di riferimento; 24 sensori instazionari, 12 per linea sul dorso,
+%          a eta = 0.50 e 0.60; anche forze, pressioni stazionarie e deformazione dell'ala), p. 6 (Table 4, misure; sensori
+%          Kulite). Il Reynolds piu' basso e' lasciato fuori: il paper discute soprattutto 1.515e6 (p. 9).
+% frase 5: p. 24 (conclusioni: tre regioni, alpha < 3 gradi piccola oscillazione senza separazione; 3-5.5 gradi oscillazione
+%          con gobba nello spettro; > 5.5 gradi oscillazione ampia con spettro a banda larga alle basse frequenze; gobba
+%          intorno a 700 Hz, St = 0.3), p. 12 (stesse regioni nei risultati).
+% frase 6: p. 24 (propagazione in apertura dalla radice verso l'estremita' nelle regioni 2 e 3; circa 100 m/s nella 2, un
+%          po' meno nella 3) e p. 20 (110 m/s dalla correlazione, circa 100 m/s dalla fase). Aggancio al paragrafo 7.
+
+% === PARAGRAFO 10 (20 dicembre, bozza v2, inserito nel capitolo il 20 dicembre alle 18:18): la WMLES di Tamaki e Kawai, riferimento della tesi ===
+% v2 (richiesta di Francesco, piu' incisiva): la prima frase dice che hanno simulato lo stesso esperimento con la WMLES,
+% alle stesse condizioni; la griglia entra nella frase sui risultati; l'ultima spiega perche' sono il riferimento.
+% v1 in claude/backup/bozza_01_intro_20261220_1818.tex. Nelle FONTI sotto: frase 1 = v1-1 con Table 1 (M, Re, alpha);
+% frase 2 = v1-3 + v1-2; frase 3 = v1-4; frase 4 = v1-5.
+% INCIDENZA (20 dicembre): Francesco dice che le WMLES della tesi sono a 4.84 gradi (stato_tesi e istruzioni dicevano
+% 4.87). Koike riporta 4.84 gradi per l'analisi del regime con la gobba (pp. 17 e 19-21, Fig. 23-26; 4.83 nella Fig. 3
+% della deformazione); Tamaki e Kawai (Table 1, caso B) e il calcolo ZDES JAXA usano 4.87 gradi (e 5.92 contro i 5.90 di
+% Koike): probabilmente lo stesso punto di misura con un valore di alpha leggermente diverso, NON verificato.
+% Incidenza 4.84 gradi confermata da Francesco il 20 dicembre alle 18:34; da spiegare la differenza nel capitolo 5.
+The same experiment was simulated with WMLES by Tamaki and Kawai~\cite{tamaki2024}, who computed the flow around the CRM at $M_\infty = 0.85$ and $Re = 1.5\times10^{6}$ at two angles of attack beyond the onset of buffet, the lower of which, \SI{4.87}{\degree}, is very close to the \SI{4.84}{\degree} considered in this thesis. Using grids of up to about nine billion cells on more than one hundred thousand CPU cores of the Fugaku supercomputer, they captured the buffet cells travelling towards the wing tip, with propagation speeds and pressure spectra in reasonable agreement with the measurements. As the authors note, WMLES of complete aircraft configurations had rarely been performed until then~\cite{tamaki2024}. Being one of the few studies of this kind, and carried out at almost the same conditions, their work is the main numerical reference for this thesis.
+% FONTI (verificate nel PDF di tamaki2024 il 18 e il 20 dicembre):
+% frase 1: p. 2490 (obiettivo: dimostrare la capacita' della WMLES di prevedere il buffet su configurazioni di velivolo;
+%          riferimento sperimentale Koike et al. [9]) e p. 2491 (Table 1: casi B e C alle condizioni di Koike, M = 0.85,
+%          Re = 1.52e6, alpha 4.87 e 5.92 gradi; semimodello con simmetria). Incidenza NON scritta per scelta (1.3 o cap. 5).
+%          NB per il capitolo 5: le protuberanze di transizione sono anche sul bordo d'attacco della gondola (p. 2492), quindi
+%          la loro geometria sembra includere le gondole, mentre il modello di Koike e' WBT0: da verificare.
+% frase 2: p. 2489 (abstract: buffet cells che si propagano verso l'esterno; velocita' di propagazione e spettri di pressione
+%          di parete in ragionevole accordo con la galleria) e p. 2502 (conclusioni, stessa cosa). Per il capitolo 5: nel caso B
+%          la gobba a St ~ 0.3 non compare a eta = 0.5 (urto un po' piu' a valle), compare a eta = 0.64 (p. 2502).
+% frase 3: p. 2493 (Table 2: griglie da 2,197,417,395 e 9,355,463,412 celle; 36,864 e 145,152 core CPU) e p. 2492 (calcoli
+%          su Fugaku, circa 27 e 65 h per 30.8 c/u dopo il transitorio). Numeri arrotondati nel testo.
+% frase 4: p. 2490 ("WMLES around a whole aircraft configuration has rarely been performed so far"): scritto al passato per
+%          datarlo all'articolo.
+% frase 5: deduzione nostra dalla frase 4 (le WMLES del buffet sul CRM sono un sottoinsieme); nessun primato. Esistono altre
+%          WMLES del CRM in transonico (Ghate et al. 2021, Goc et al. 2023/2025, Maeyama et al. 2026, non citati per scelta):
+%          "few" resta vero. Ruolo di riferimento: scelta della tesi (da confermare con il relatore).
+
 % VOCI .bib PROPOSTE (da aggiungere a references.bib dopo l'ok):
+% [sezione 1.2, paragrafo 8: aggiunta a references.bib il 20 dicembre alle 17:14; vassberg2008 e' gia' nel .bib]
+% @inproceedings{tinoco2023,
+%   author    = {Tinoco, Edward N. and Brodersen, Olaf P. and Keye, Stefan and Laflin, Kelly R. and Vassberg, John C. and Rider, Ben and Wahls, Richard A. and Morrison, Joseph H. and Pomeroy, Brent W. and Hue, David and Murayama, Mitsuhiro},
+%   title     = {Summary Data from the Seventh {AIAA CFD} Drag Prediction Workshop},
+%   booktitle = {AIAA AVIATION 2023 Forum},
+%   address   = {San Diego, CA},
+%   year      = {2023},
+%   note      = {AIAA Paper 2023-3492},
+%   doi       = {10.2514/6.2023-3492}
+% }
+%
+% [sezione 1.2, paragrafi 6-7: aggiunte a references.bib il 20 dicembre alle 16:48; dati verificati sui PDF]
+% @article{giannelis2017,
+%   author    = {Giannelis, Nicholas F. and Vio, Gareth A. and Levinski, Oleg},
+%   title     = {A review of recent developments in the understanding of transonic shock buffet},
+%   journal   = {Progress in Aerospace Sciences},
+%   volume    = {92},
+%   pages     = {39--84},
+%   year      = {2017},
+%   doi       = {10.1016/j.paerosci.2017.05.004}
+% }
+%
+% @article{tamaki2024,
+%   author    = {Tamaki, Yoshiharu and Kawai, Soshi},
+%   title     = {Wall-modeled large-eddy simulation of transonic buffet over {NASA-CRM} using {FFVHC-ACE}},
+%   journal   = {AIAA Journal},
+%   volume    = {62},
+%   number    = {7},
+%   pages     = {2489--2504},
+%   year      = {2024},
+%   doi       = {10.2514/1.J063188}
+% }
+%
 % [paragrafo 5, aggiunta a references.bib il 15 dicembre alle 11:33]
 % @article{bernardini2023,
 %   author    = {Bernardini, Matteo and Modesti, Davide and Salvadore, Francesco and Sathyanarayana, Srikanth and Della Posta, Giacomo and Pirozzoli, Sergio},

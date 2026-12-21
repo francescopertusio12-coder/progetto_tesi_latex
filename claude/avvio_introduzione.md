@@ -1,6 +1,6 @@
 # Avvio della chat di scrittura dell'introduzione (capitolo 1)
 
-*Scritto il 14 dicembre 2026; aggiornato il 15 dicembre alle 11:40, dopo la stesura e l'inserimento della sezione 1.1. Da leggere insieme a `stato_tesi.md` (sezioni 1, 2, 6, 7 e 12).*
+*Scritto il 14 dicembre 2026; aggiornato il 15 dicembre (sezione 1.1) e il 20 dicembre sera, dopo la stesura e l'inserimento della sezione 1.2. Da leggere insieme a `stato_tesi.md` (sezioni 1, 2, 6, 7 e 12).*
 
 ## Stato
 - **1.1 Context and motivation: completa.** Cinque paragrafi, inseriti in `capitoli/01_introduzione.tex` il 14 e 15 dicembre. Il capitolo ha titolo "Introduction" e label `ch:intro`; la sezione ha label `sec:intro_context`.
@@ -9,7 +9,8 @@
 - Due TODO nel capitolo, da trasformare in `\ref` quando esisteranno le label: "discussed later in this chapter" (paragrafo 2, verso la 1.2) e "in the next chapter" (paragrafo 3, verso il capitolo 2).
 - Tesi intera compilata il 15 dicembre: 50 pagine, nessun errore, riferimento indefinito o overfull.
 - 15 dicembre, 11:52: paragrafo 3 accorciato su richiesta di Francesco (tolti gli esponenti di Choi e Moin e il profilo alare con "uno-tre ordini di grandezza"; tenuti l'inciso sui vortici grandi che portano l'energia, la sigla DNS e la crescita lineare dei punti per la WMLES, che serve al paragrafo 4).
-- **Prossimo passo:** sezione 1.2, in una chat nuova.
+- **1.2 Transonic buffet and the NASA Common Research Model: completa** (19–20 dicembre), label `sec:intro_buffet`, cinque paragrafi (6–10 nella bozza). Il TODO della 1.1 verso la 1.2 è diventato `Section~\ref{sec:intro_buffet}`. Voci nuove nel .bib: `giannelis2017`, `tamaki2024`, `tinoco2023`. Capitolo 1 compilato il 20 dicembre in una copia (con `\includeonly` e gli .aux degli altri capitoli): nessun errore, riferimento indefinito o overfull.
+- **Prossimo passo:** paragrafo 11 della 1.3 (obiettivo e collocazione della tesi), che non dipende dai risultati; il paragrafo 12 (struttura dei capitoli) per ultimo.
 
 ## Come lavorare (regole e lezioni della 1.1)
 - Un paragrafo alla volta:
@@ -35,7 +36,14 @@
 4. Dalle CPU alle GPU: crescita del calcolo, parallelismo, rallentamento del singolo processore, sistemi CPU+GPU, codici da adattare; WMLES di Goc et al. su GPU (`drikakis2016`, `spalart2016`, `bernardini2021`, `slotnick2014`, `goc2021`). Dal 15 dicembre, 12:07, Goc è in una sola frase (velivolo completo in condizioni di galleria, meno di un giorno, costo molto minore che su CPU): tolti celle, ore, costo monetario e stima per il volo.
 5. STREAmS (`bernardini2021`, `bernardini2023`) e la versione per griglie non strutturate usata nella tesi, senza citazione.
 
-**1.2 The NASA Common Research Model and transonic buffet** (prossima)
+**1.2 Transonic buffet and the NASA Common Research Model** (fatta il 19–20 dicembre; ordine deciso con Francesco: buffet → CRM → Koike → simulazioni; ogni paragrafo risponde alla domanda lasciata aperta dal precedente; poche citazioni, testo leggibile anche senza)
+6. Buffet: definizione (oscillazione d'urto ampia e autosostenuta, con lo strato limite separato dall'urto), frequenze vicine ai modi strutturali, limite dell'inviluppo (`giannelis2017`, `tamaki2024`).
+7. Profili (picco stretto, St < 0.1) contro ali a freccia (gobba larga fra St 0.2 e 0.6, buffet cells verso l'estremità); URANS sensibili a modello e numerica e senza contenuto a banda larga; aggancio alle simulazioni scale-resolving della 1.1 (`giannelis2017`, `tamaki2024`).
+8. CRM: frase d'aggancio (per valutare queste simulazioni serve un caso di prova realistico con dati affidabili); cos'è; sviluppato dalla NASA con gli organizzatori del DPW per la validazione; prove su un ampio campo di incidenze e in più gallerie; dal DPW-IV i workshop si spostano verso la separazione indotta dall'urto e il buffet; chiusura verso le misure instazionarie (`vassberg2008`, `tinoco2023`). Tolti da Francesco: C_L di progetto, Boeing, DLR-F6, priorità alla validazione.
+9. Koike, versione breve: dati instazionari scarsi; pressioni instazionarie su un modello in scala del CRM nella galleria JAXA al Mach di progetto; gobba a St ≈ 0.3 e propagazione dalla radice all'estremità; chiusura "These measurements are the reference data for the WMLES presented in this thesis." (`koike2016`). I dettagli dell'articolo vanno nel capitolo WMLES, come la 2.2.3 nel capitolo RANS.
+10. Tamaki e Kawai: hanno simulato con la WMLES lo stesso esperimento, a 4.87° (molto vicino ai 4.84° della tesi) e a un'incidenza più alta; griglie fino a circa nove miliardi di celle su più di centomila core CPU di Fugaku; buffet cells, velocità e spettri in ragionevole accordo; WMLES di velivoli completi rare (scritto al passato); per questo sono il riferimento numerico principale (`tamaki2024`).
+
+*Piano originale della 1.2 (14 dicembre), superato:*
 6. Il CRM: geometria pubblica, nata per il DPW-IV, dati di più gallerie; il DPW-7 si è spostato verso la separazione indotta dall'urto.
    - Fonti: `vassberg2008`, `vassberg2010` (riassunto del DPW-IV), `rivers2015`, `cartieri2017` (già nel .bib e verificati per il capitolo 2); Ueno et al. 2013 e Tinoco et al. 2023 (da verificare nei PDF).
    - Solo il ruolo del CRM: la 2.1 lo descrive già (evitare ripetizioni; decidere poi se snellire la 2.1). Geometria e condizioni restano nella 2.2.
@@ -45,9 +53,9 @@
 8. Le misure di Koike sul CRM in scala 80% nella galleria JAXA 2 m × 2 m. Fonti: Koike et al. 2016 (`koike2016`, PDF in `paper_introduzione/`), Ueno et al. 2013.
 9. Simulazioni del buffet sul CRM: eventualmente una frase sui metodi ibridi RANS-LES (Schulte am Hülse et al. 2020, non scaricato), poi le WMLES (Ghate et al. 2021, non scaricato; Tamaki e Kawai 2024, scaricato). Nessuna affermazione di primato. Qui può servire la rassegna "Industrial LES" del 2025 (non scaricata).
 
-**1.3 Objectives and structure of the thesis** (da scrivere per ultima, dopo i capitoli WMLES)
-10. Obiettivo: validare STREAmS, prima con RANS in crociera, poi con WMLES del buffet confrontate con Koike e con il lavoro WMLES di riferimento.
-11. Struttura dei capitoli 2–6.
+**1.3 Objectives and structure of the thesis**
+11. Obiettivo e collocazione (si può scrivere subito, deciso il 20 dicembre): valutare STREAmS, solutore GPU per griglie non strutturate, nella WMLES del buffet sul CRM; prima la validazione RANS in crociera (capitolo 4), poi le WMLES alle condizioni di Koike (M = 0.85, Re = 1.5×10^6, α = 4.84°) confrontate con le misure e con Tamaki e Kawai (capitolo 5); rispetto a loro cambiano griglia (non strutturata contro cartesiana) e hardware (GPU contro CPU), detto come fatto, senza confronti di costo prima dei risultati.
+12. Struttura dei capitoli 2–6 (per ultima, quando i capitoli sono definitivi).
 
 ## Fonti
 PDF in `~/Desktop/file_tesi_utili/paper_introduzione/`: a ogni sessione chiedere a Francesco l'accesso in sola lettura.
@@ -61,11 +69,12 @@ PDF in `~/Desktop/file_tesi_utili/paper_introduzione/`: a ogni sessione chiedere
 | `goc_2021.pdf` | Goc et al., Flow 1, E14, 2021 | `goc2021` | nel .bib, usato nella 1.1 |
 | `bernardini_2021.pdf` | Bernardini et al., STREAmS, CPC 263, 107906, 2021 (versione pubblicata, sostituita al preprint il 15 dicembre) | `bernardini2021` | nel .bib, usato nella 1.1 |
 | `bernardini_2023.pdf` | Bernardini et al., STREAmS-2.0, CPC 285, 108644, 2023 | `bernardini2023` | nel .bib, usato nella 1.1 |
-| `giannellis_2017.pdf` | Giannelis, Vio e Levinski, Prog. Aerosp. Sci. 92, 39–84, 2017 | `giannelis2017` (proposta) | da verificare; paragrafo 7 |
-| `Unsteady Pressure Measurement of Transonic Buffet on NASA Common Research Model.pdf` | Koike, Ueno, Nakakita e Hashimoto, AIAA 2016-4044 | `koike2016` (già nel .bib) | da verificare; paragrafo 8 |
-| `ueno_2013.pdf` | Ueno et al., AIAA 2013-0493 | `ueno2013` (proposta) | da verificare; paragrafi 6 e 8 |
-| `tamaki-kawai-2024-...pdf` | Tamaki e Kawai, AIAA J. 62(7), 2489–2504, 2024 | `tamaki2024` (proposta) | da verificare; paragrafo 9 e 1.3 |
-| `tinoco-2023-summary-data-...pdf` | Tinoco et al., riassunto del DPW-7, AIAA 2023-3492 | `tinoco2023` (proposta) | da verificare; paragrafo 6 |
+| `giannellis_2017.pdf` | Giannelis, Vio e Levinski, Prog. Aerosp. Sci. 92, 39–84, 2017 | `giannelis2017` | nel .bib, usato nella 1.2 (paragrafi 6–7) |
+| `Unsteady Pressure Measurement of Transonic Buffet on NASA Common Research Model.pdf` | Koike, Ueno, Nakakita e Hashimoto, AIAA 2016-4044 | `koike2016` | nel .bib, usato nella 1.2 (paragrafo 9); dettagli per il capitolo 5 nei commenti della bozza |
+| `ueno_2013.pdf` | Ueno et al., AIAA 2013-0493 | `ueno2013` (non nel .bib) | verificato, non citato per scelta: il modello JAXA è all'80% del modello NTF (utile nel capitolo 5) |
+| `tamaki-kawai-2024-...pdf` | Tamaki e Kawai, AIAA J. 62(7), 2489–2504, 2024 | `tamaki2024` | nel .bib, usato nella 1.2 (paragrafi 6, 7, 10) |
+| `tinoco-2023-summary-data-...pdf` | Tinoco et al., riassunto del DPW-7, AIAA 2023-3492 | `tinoco2023` | nel .bib, usato nella 1.2 (paragrafo 8) |
+| `UPSTREAmS.pdf` | aggiunto il 18 dicembre, non aperto | — | forse l'articolo sulla versione non strutturata di STREAmS |
 
 ## Fatti verificati e correzioni (14–15 dicembre)
 - **Choi e Moin:** i "da uno a tre ordini di grandezza" valgono per un profilo (allungamento 4, senza separazione) da Re_c = 10^7 in su, non per un velivolo completo. A Re_c = 10^6 la Table I dà numeri vicini (3.6×10^7 contro 5.2×10^7): il vantaggio della WMLES vale ai Reynolds di volo. Possibile domanda all'esame: perché la WMLES al Reynolds di Koike (1.5×10^6)? Risposta da preparare, magari con il relatore.
@@ -83,12 +92,21 @@ PDF in `~/Desktop/file_tesi_utili/paper_introduzione/`: a ogni sessione chiedere
   - Rassegna "Industrial LES" 2025: RANS male vicino allo stallo; nove dei primi dieci sistemi TOP500 del 2023 con CPU e GPU; WMLES del CRM in transonico (Ghate et al. 2021, Tamaki e Kawai 2024, Maeyama et al. 2024).
 - **Spunti non verificati** (servirebbero i PDF): Salvadore, Bernardini e Botti 2013 (J. Comput. Phys. 235, 129–142), primo solutore GPU del gruppo; "High-speed turbulent flows towards the exascale: STREAmS-2 porting and performance" (arXiv 2304.05494).
 
+## Fatti verificati per la 1.2 (18–20 dicembre)
+- **Pagine usate** (dettagli nei commenti di `capitoli/bozza_01_intro.tex`, paragrafi 6–10): Giannelis p. 39 (definizione, inviluppo, modi strutturali), p. 46 (sensibilità delle URANS), p. 50 (scale-resolving, banda larga), pp. 65–66 (ali a freccia, St 0.2–0.6 contro 0.06; interesse per il CRM); Tamaki e Kawai p. 2489 (definizione, inviluppo, buffet cells, St), p. 2490 (WMLES di velivoli completi rare), p. 2491 (Table 1: casi B e C a 4.87° e 5.92°), pp. 2492–2493 (Fugaku, Table 2), p. 2502 (conclusioni); Vassberg 2008 pp. 1–4 e 8–9; Tinoco 2023 abstract e pp. 5–6, conclusioni p. 42; Koike pp. 1–2, 6, 12, 17, 19–21, 24.
+- **Incidenza:** Koike presenta il regime con la gobba a 4.84° (4.83° nella figura della deformazione); Tamaki e Kawai e il calcolo ZDES JAXA (rapporto JSS2 2017–18) usano 4.87°, e 5.92° contro i 5.90° di Koike. Probabilmente lo stesso punto di misura con un α leggermente diverso: non verificato. Le WMLES della tesi sono a 4.84° (Francesco, 20 dicembre).
+- **Scala del modello JAXA:** 80% del modello di galleria NASA (Ueno 2013 pp. 2–3; c_ref 0.15131 m contro 7.45 in), cioè circa il 2.2% della scala reale (calcolo nostro).
+- **Considerate e non usate nella 1.2** (scelta di Francesco: poche fonti): Ohmichi et al. 2018 (ZDES dell'ala del CRM), Ehrle et al. 2020 (AZDES, URANS e DDES del CRM al Reynolds di volo, open access), Ghate et al. 2021 (WMLES del CRM in transonico, NTRS), Goc et al. (AIAA 2023-4338, arXiv 2407.07180: LES ancora poco usata sul CRM), Maeyama et al. 2026 (seguito di Tamaki e Kawai, non trovato), Ishida 2017 e Hashimoto 2018 (conferenze JAXA), analisi di stabilità globale (Timme 2020 e seguiti), rassegna di Sansica, Lusher e Timme (arXiv 2612.14625, preprint: utile come mappa).
+
 ## Decisioni e domande aperte
+- **Incidenza delle WMLES della tesi:** 4.84° (confermato da Francesco il 20 dicembre). Nella 1.2 è scritto che il 4.87° di Tamaki e Kawai è "very close"; la differenza va spiegata nel capitolo 5. Le istruzioni del progetto dicono ancora 4.87°: le corregge Francesco.
+- **Stile emerso per la 1.2:** poche citazioni, testo leggibile anche senza; dettagli degli articoli nei capitoli che li usano; transizioni esplicite fra i paragrafi; numeri solo dove servono al discorso.
+- **2.1 da snellire:** due frasi ora ripetono la 1.2 (stato, sezione 12, punto 21).
 - **Versione non strutturata di STREAmS:** l'articolo non è ancora sottomesso e non si cita (decisione di Francesco del 15 dicembre). Da chiedere al relatore se aggiungere "in preparation" o una nota. Si può usare come spunto per il capitolo 3, scrivendo con parole proprie e senza riportare risultati o figure inediti senza l'ok degli autori.
 - **Ripetizioni con il capitolo 2:** l'introduzione dice solo perché (la LES risolta a parete costa troppo, la WMLES è praticabile, punti lineari con il Reynolds). Il capitolo 2 dice come: scale viscose, esponenti e numeri di Choi e Moin (Re^13/7 contro Re per la WMLES, Table I), modello di parete; con un rimando all'indietro e senza riscrivere le stesse frasi.
 - **Lunghezza:** Francesco vuole un'introduzione asciutta; per la 1.2 partire già da paragrafi brevi.
 - Figura nell'introduzione? Non deciso: la vista del CRM c'è già nella 2.1 (`fig:val_crm_iso`).
-- Lavoro WMLES di riferimento: probabilmente Tamaki e Kawai 2024, da confermare con il relatore.
+- Lavoro WMLES di riferimento: Tamaki e Kawai 2024, scritto così nella 1.2 (paragrafo 10); da confermare con il relatore.
 - Modello di sottogriglia e modello di parete delle WMLES: stato, sezione 12, punto 19.
 - Titolo "Conclusioni" ancora da portare in inglese (stato, sezione 12, punto 12).
 
