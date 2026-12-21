@@ -125,7 +125,7 @@ The solver used in this work, STREAmS, belongs to this generation of GPU codes. 
 \section{Transonic buffet and the NASA Common Research Model}
 \label{sec:intro_buffet}
 
-% === PARAGRAFO 6 (19 dicembre, 15:15, bozza v1, inserito nel capitolo il 20 dicembre alle 16:48): il buffet, definizione e conseguenze ===
+% === PARAGRAFO 6 (19 dicembre, 15:15, bozza v1, inserito il 20 dicembre alle 16:48, SOSTITUITO dalla v2 il 21 dicembre alle 11:58): il buffet, definizione e conseguenze ===
 Transonic buffet is a large-amplitude, self-sustained oscillation of the shock wave on the upper surface of a wing. It occurs in a narrow range of Mach numbers and angles of attack, when the shock becomes strong enough to separate the boundary layer and the separated flow interacts with the shock itself~\cite{giannelis2017,tamaki2024}. The frequency of the oscillation is typically of the same order as that of the low-frequency structural modes, so that the structure can respond with vibrations that degrade the handling qualities of the aircraft and reduce its fatigue life~\cite{giannelis2017}. For this reason, the onset of buffet defines the boundary of the flight envelope at high speed and high angle of attack~\cite{tamaki2024}.
 % FONTI (verificate nei PDF il 18-19 dicembre):
 % frasi 1-2: giannelis2017 p. 39 (abstract e introduzione: in una banda stretta di condizioni transoniche l'interazione fra
@@ -137,7 +137,7 @@ Transonic buffet is a large-amplitude, self-sustained oscillation of the shock w
 %          limita l'inviluppo ed e' dannoso per qualita' di volo e integrita' strutturale).
 % frase 4: tamaki2024 p. 2489 (l'inizio del buffet determina i limiti dell'inviluppo ad alta velocita' e ad alta incidenza).
 
-% === PARAGRAFO 7 (19 dicembre, 15:15, bozza v1, inserito nel capitolo il 20 dicembre alle 16:48): profili e ali a freccia; perche' servono simulazioni
+% === PARAGRAFO 7 (19 dicembre, 15:15, bozza v1, inserito il 20 dicembre alle 16:48, SOSTITUITO dalla v2 il 21 dicembre alle 11:58): profili e ali a freccia; perche' servono simulazioni
 %     scale-resolving ===
 The frequency content of buffet is usually described by the Strouhal number $St$, the frequency made non-dimensional with a reference chord and the free-stream velocity. On two-dimensional aerofoils the shock oscillation appears in the pressure spectra as a narrow peak, generally at $St < 0.1$, whereas on swept wings the spectra show a broad bump at higher frequencies, between about $St = 0.2$ and $0.6$~\cite{giannelis2017,tamaki2024}. On swept wings the shock front also develops spanwise undulations that travel towards the wing tip, known as buffet cells~\cite{tamaki2024}. Since buffet is an unsteady phenomenon, its prediction requires time-accurate simulations. Unsteady RANS (URANS) computations can reproduce the low-frequency motion of the shock, but their results are very sensitive to the turbulence model and to the discretisation, and they cannot represent the broadband content produced by the intermittently separated flow~\cite{giannelis2017}. These limitations motivate the use of scale-resolving simulations, introduced in Section~\ref{sec:intro_context}.
 % FONTI (verificate nei PDF il 18-19 dicembre):
@@ -154,6 +154,63 @@ The frequency content of buffet is usually described by the Strouhal number $St$
 %          bassa frequenza ma non l'effetto dello spettro turbolento a banda larga del flusso separato in modo intermittente).
 % frase 6: aggancio al paragrafo 3 della 1.1, senza fonte. Giannelis p. 50 dice anche che i metodi scale-resolving stanno
 %          diventando praticabili per lo studio del buffet (non usato per non ripetere la 1.1).
+
+% === PARAGRAFI 6, 7, 7b - VERSIONE 2 (21 dicembre, 11:48; B e C rivisti alle 11:56; inseriti nel capitolo il 21 dicembre alle 11:58): il buffet in tre paragrafi ===
+% Richiesta di Francesco (21 dicembre): (1) aggancio alla 1.1 invece di partire con la definizione; (2) descrizione piu'
+% completa del fenomeno (moto lungo la corda sui profili e sulle ali senza freccia, perturbazioni lungo l'apertura sulle ali
+% a freccia). Inoltre: fenomenologia e problema di calcolo separati; la chiusura porta al caso di prova invece di rimandare
+% alla 1.1. Sostituiscono i paragrafi 6 e 7 v1 qui sopra (gia' nel capitolo). Fonti: le stesse della sezione.
+% Scelte fatte in attesa di conferma: niente margine di 1.3 g (Vassberg p. 5); ultima frase con "feasible", vicina alla 1.1.
+
+% --- paragrafo 6 v2 (A): aggancio e fenomeno ---
+Among the separated flows at the edges of the flight envelope discussed in Section~\ref{sec:intro_context}, the one considered in this thesis is transonic buffet. Within a narrow range of Mach numbers and angles of attack, the shock wave on the upper surface of the wing becomes strong enough to separate the boundary layer, and the interaction between the shock and the separated flow makes the shock oscillate with large amplitude in a self-sustained way~\cite{giannelis2017,tamaki2024}. On an aerofoil, the shock remains present throughout the cycle but moves back and forth along the chord while its strength varies, so that the pressure distribution, and with it the loads on the wing, oscillate as well~\cite{giannelis2017}. The frequency of this oscillation is typically of the same order as that of the low-frequency structural modes, and the resulting vibrations degrade the handling qualities of the aircraft and reduce its fatigue life~\cite{giannelis2017}. Buffet onset is therefore a key quantity in aircraft design, as it defines the boundary of the flight envelope at high speed and high angle of attack~\cite{tamaki2024}.
+% FONTI:
+% frase 1: aggancio al paragrafo 2 della 1.1 (flussi separati ai margini dell'inviluppo; buffet "of direct interest").
+% frase 2: giannelis2017 p. 39 (abstract e introduzione: banda stretta di condizioni transoniche; interazione fra urti e strati
+%          separati in modo intermittente; oscillazioni d'urto ampie e autosostenute); tamaki2024 p. 2489 (oscillazioni
+%          autosostenute degli urti sul dorso, quando lo strato limite separa per l'interazione con l'urto). "Strong enough to
+%          separate" riprende il paragrafo 2 della 1.1.
+% frase 3: giannelis2017 p. 40 (moto d'urto di tipo A di Tijdeman: oscillazioni quasi sinusoidali lungo il dorso; l'urto c'e'
+%          per tutto il ciclo ma cambia intensita', massima nell'escursione verso monte). Oscillazione di pressione e carichi:
+%          conseguenza diretta (non scritta cosi' nella fonte). Per le ali senza freccia vedi koike2016 p. 1 (paragrafo 7 v2).
+% frase 4: giannelis2017 p. 39 (frequenza ridotta dello stesso ordine dei modi strutturali a bassa frequenza; cicli limite;
+%          qualita' di volo e vita a fatica peggiori).
+% frase 5: tamaki2024 p. 2489 (l'inizio del buffet e' cruciale per il progetto perche' determina i limiti dell'inviluppo ad
+%          alta velocita' e ad alta incidenza).
+
+% --- paragrafo 7 v2 (B): profili e ali senza freccia contro ali a freccia ---
+The character of the oscillation depends on the wing planform. On aerofoils and unswept wings the shock moves essentially along the chord~\cite{giannelis2017,koike2016}, and the pressure spectra show a narrow peak. In terms of the Strouhal number $St = f c/U_\infty$, where $f$ is the frequency, $c$ a reference chord and $U_\infty$ the free-stream velocity, this peak generally lies below $St = 0.1$~\cite{tamaki2024}. On swept wings, in addition to this chordwise motion, disturbances travel along the shock towards the wing tip, forming the so-called buffet cells, and the spectra show a broad bump at higher frequencies, between about $St = 0.2$ and $0.6$~\cite{koike2016,tamaki2024}. Experimental and numerical studies suggest that the mechanism of buffet on swept wings may differ significantly from that observed on aerofoils, and the origin of the spanwise disturbances has not yet been clarified~\cite{giannelis2017,koike2016}. The results obtained on aerofoils therefore cannot be directly transferred to an aircraft wing: to predict buffet on a swept wing, the three-dimensional flow over the whole wing has to be considered~\cite{giannelis2017}.
+% FONTI:
+% frase 1: sintesi (introduce il confronto).
+% frase 2: koike2016 p. 1 ("on unswept wings, the shockwave mainly oscillates in the wing chord direction"; spettro con un
+%          picco forte); giannelis2017 p. 65 (Benoit e Legrain: su un'ala rettangolare senza freccia il buffet si comporta come
+%          sui profili, spettri a banda stretta); tamaki2024 p. 2489 (profili: St generalmente minore di 0.1, picco a banda
+%          stretta; definizione di St nella nomenclatura); giannelis2017 p. 66 (St = 0.06 sulla sezione bidimensionale).
+% (21 dicembre, 14:34: definizione di St riscritta con la formula, richiesta di Francesco; U_inf come nella 2.2.)
+% frase 3: koike2016 p. 2 (sulle ali a freccia la propagazione della pressione in apertura si aggiunge all'oscillazione lungo
+%          la corda; al posto del picco lo spettro ha una gobba); tamaki2024 p. 2489 (buffet cells: moti ondulati dell'urto
+%          che si propagano verso l'esterno; picco a banda relativamente larga fra 0.2 e 0.6); giannelis2017 p. 66 (Dandois,
+%          gobba fra St 0.2 e 0.6).
+% frase 4: giannelis2017 p. 39 (abstract: il meccanismo del buffet tridimensionale puo' differire in modo significativo da
+%          quello delle sezioni bidimensionali); koike2016 p. 2 (l'origine delle onde che si propagano in apertura non e'
+%          ancora chiarita).
+% frase 5 (aggiunta il 21 dicembre alle 11:56, richiesta di Francesco: dire chiaramente che serve l'ala intera):
+%          giannelis2017 p. 66 (gli esperimenti di Dandois mettono in dubbio che il buffet tridimensionale si possa spiegare con
+%          i modelli bidimensionali) e p. 39 (abstract, meccanismo diverso). "Cannot be directly transferred": sintesi nostra.
+
+% --- paragrafo 7b v2 (C): perche' e' difficile calcolarlo ---
+Since buffet is an unsteady phenomenon, its prediction requires time-accurate simulations. Unsteady RANS (URANS) computations can reproduce the low-frequency motion of the shock, but their results are very sensitive to the turbulence model and to the discretisation, and they cannot represent the broadband content produced by the intermittently separated flow~\cite{giannelis2017}. Moreover, on an aircraft the shock oscillation can also depend on the interaction of the wing with the fuselage~\cite{tamaki2024}. A reliable prediction therefore calls for scale-resolving simulations of the complete aircraft configuration, and WMLES, introduced in Section~\ref{sec:intro_context}, is one of the approaches that make them feasible.
+% FONTI:
+% frase 1: sintesi (la 2.1 dice gia' che le RANS stazionarie non descrivono il buffet).
+% frase 2: giannelis2017 p. 46 (URANS molto sensibili a modello di turbolenza, discretizzazione spaziale e temporale, schema
+%          numerico) e p. 50 (le URANS colgono l'oscillazione a bassa frequenza ma non lo spettro turbolento a banda larga del
+%          flusso separato in modo intermittente).
+% frase 3 (rivista il 21 dicembre alle 11:56: la pianta e' passata nel paragrafo B): tamaki2024 p. 2490 (nelle configurazioni
+%          reali l'interazione con la fusoliera e gli effetti della pianta dell'ala possono essere fattori cruciali per le
+%          oscillazioni d'urto).
+% frase 4: conclusione del discorso, senza fonte; "feasible" resta vicino alla 1.1 (paragrafo 3: la WMLES evita il costo
+%          vicino alla parete; WMLES completata su un velivolo completo da Goc et al. 2021, paragrafo 4).
+% Il paragrafo 8 (CRM) si aggancia con la sua frase attuale: "The assessment of such simulations requires a test case ...".
 
 % === PARAGRAFO 8 (20 dicembre, bozza v3, inserito nel capitolo il 20 dicembre alle 17:14): il CRM, cos'e' e perche' e' nato ===
 % v3 (20 dicembre, 17:14): parte centrale rivista con Francesco: tolti Boeing, DLR-F6 e la priorita' alla validazione;
@@ -244,6 +301,52 @@ The same experiment was simulated with WMLES by Tamaki and Kawai~\cite{tamaki202
 % frase 5: deduzione nostra dalla frase 4 (le WMLES del buffet sul CRM sono un sottoinsieme); nessun primato. Esistono altre
 %          WMLES del CRM in transonico (Ghate et al. 2021, Goc et al. 2023/2025, Maeyama et al. 2026, non citati per scelta):
 %          "few" resta vero. Ruolo di riferimento: scelta della tesi (da confermare con il relatore).
+
+% =====================================================================================================================
+% SEZIONE 1.3 (bozza del 21 dicembre). Due paragrafi: obiettivo e collocazione (questo, il dodicesimo del capitolo) e
+% struttura dei capitoli (dopo, in versione provvisoria). Nessuna fonte nuova.
+\section{Objectives and structure of the thesis}
+\label{sec:intro_objectives}
+
+% === PARAGRAFI 12 e 12b (21 dicembre, 15:31; 12b ampliato alle 15:38; inseriti nel capitolo il 21 dicembre alle 15:40): obiettivo e collocazione della tesi ===
+% v2 (richiesta di Francesco: attacco troppo brusco): il paragrafo 12 parte da Tamaki e Kawai (fine della 1.2) e dal
+% loro costo, richiama le GPU della 1.1 e arriva all'obiettivo; i due passi e la collocazione vanno nel paragrafo 12b.
+% Tolte la frase di richiamo generico ("brings together the elements...") e "affordable". v1 in
+% claude/backup/bozza_01_intro_20261221_1531.tex.
+The work of Tamaki and Kawai shows that WMLES can reproduce the main features of buffet on a complete aircraft, but also that such simulations still require very large computational resources. As discussed in Section~\ref{sec:intro_context}, solvers designed for GPUs can make computations of this kind considerably cheaper than on conventional processors~\cite{goc2021}, and the version of STREAmS for unstructured grids belongs to this class of solvers. The aim of this thesis is to assess this version of STREAmS for the WMLES of transonic buffet on the CRM, a configuration for which both unsteady measurements and a reference WMLES are available.
+% FONTI paragrafo 12: frase 1 = sintesi di tamaki2024 (risultati, p. 2489; griglie e core, p. 2493) gia' detti nel paragrafo 10;
+% frase 2 = goc2021 come nella 1.1, paragrafo 4 (WMLES di un velivolo su GPU in meno di un giorno, costo molto minore che su CPU,
+% pp. E14-4 e E14-17), formulata come possibilita' ("can make"); frase 3 = obiettivo (stato_tesi, sezione 1).
+
+The assessment is carried out in two steps. The first is a validation of the whole numerical chain, from the grid to the solver, in a simpler situation: the steady flow around the CRM at its cruise condition, where the boundary layers are largely attached and reference data are abundant. RANS simulations are first performed with the commercial solver Ansys Fluent, which is used to assess the grids through a mesh sensitivity analysis, to compare two turbulence models and to compute an angle-of-attack sweep up to the incidences at which shock-induced separation begins. The same grid is then used with STREAmS and the Spalart--Allmaras model, so that the two codes can be compared directly, and all the results are compared with wind-tunnel measurements and with the solutions of the DPW-IV, discussing the possible sources of the differences. The second step is the WMLES of the CRM at the conditions of the experiment of Koike et al.~\cite{koike2016}, at $M_\infty = 0.85$, $Re = 1.5\times10^{6}$ and $\alpha = \SI{4.84}{\degree}$. The simulations are compared with the unsteady pressures measured on the wing and with the WMLES of Tamaki and Kawai~\cite{tamaki2024}, which computed the same flow with a Cartesian-grid solver running on CPUs, whereas the present simulations use an unstructured-grid solver running on GPUs. Comparing the results with both an experiment and an independent simulation of the same case helps to interpret possible discrepancies, which may come from the numerical method as well as from differences between the computation and the experiment.
+% v3 del paragrafo 12b (21 dicembre, 15:38, richiesta di Francesco: parte finale piu' ampia): primo passo con i contenuti
+% del capitolo RANS (2.1, 2.5, 2.7, 2.8, 2.9, 2.6.4: sensibilita' della griglia, SST e SA, sweep 0-3 gradi fino all'inizio
+% della separazione indotta dall'urto, STREAmS SA sulla stessa griglia, ETW e DPW-IV, cause delle differenze); secondo passo
+% con il confronto con le pressioni instazionarie di Koike e con Tamaki e Kawai; frase finale sul doppio confronto (ragionamento
+% nostro, senza fonte). Nessun risultato anticipato. DA RIVEDERE quando le WMLES sono finite: le grandezze confrontate.
+% v2 in claude/backup/bozza_01_intro_20261221_1538.tex.
+% CONTENUTO (nessuna fonte nuova; frasi basate sulla 1.1, sulla 1.2 e sulla 2.1):
+% frase 1: obiettivo (stato_tesi, sezione 1: validare STREAmS; 1.1 paragrafo 5: versione non strutturata usata nella tesi).
+% frase 2: richiamo di 1.1 (GPU, WMLES con punti lineari in Re) e 1.2 (CRM, Koike). "Remains affordable": riprende la 1.1
+%          (la WMLES evita il costo vicino alla parete). Se sembra troppo forte: "that avoids the cost of resolving the wall".
+% frase 3-4: capitolo RANS come descritto nella 2.1 (Fluent per le griglie e la strategia di meshing, poi STREAmS SA sulla
+%          stessa griglia; confronto con le misure di galleria, ETW di rivers2015, e con il DPW-IV). Condizione di crociera:
+%          M = 0.85, CL = 0.5, Re = 5e6 (nella 2.2, non ripetuta qui). Confronto modelli di turbolenza e sweep in alpha non
+%          citati qui: vanno nel paragrafo sulla struttura.
+% frase 5: condizioni delle WMLES (stato_tesi; alpha 4.84 confermato da Francesco il 20 dicembre); confronto con Koike e con
+%          Tamaki e Kawai (stato_tesi, scaletta del capitolo 5). Nessun risultato anticipato.
+% frase 6: tamaki2024 p. 2490-2491 (FFVHC-ACE, griglie cartesiane gerarchiche; calcoli su Fugaku, core CPU) contro STREAmS
+%          (versione non strutturata, GPU). Solo fatti: nessun confronto di costo o di accuratezza prima dei risultati.
+
+% === PARAGRAFO 13 (21 dicembre, 15:40, VERSIONE PROVVISORIA, inserito nel capitolo il 21 dicembre alle 15:40): struttura dei capitoli ===
+The thesis is organised as follows. Chapter~2 introduces the equations and the turbulence models used in this work: after the compressible Navier--Stokes equations and the cost of resolving all the scales of turbulence, it describes the RANS approach with the Spalart--Allmaras and $k$--$\omega$ SST models, large-eddy simulation and the wall-modelled approach adopted in the WMLES. Chapter~3 describes the numerical method of the unstructured-grid version of STREAmS and its implementation on GPUs. Chapter~4 presents the validation at cruise conditions with steady RANS simulations, from the generation of the grids to the comparison between Fluent, STREAmS and the reference data. Chapter~5 is devoted to the WMLES of transonic buffet: it describes the experiment of Koike et al., the grid and the numerical setup, and compares the results with the measurements and with the simulations of Tamaki and Kawai. Finally, Chapter~6 summarises the main findings, discusses the limitations of the work and outlines possible future developments.
+% VERSIONE PROVVISORIA, basata sulla struttura in sei capitoli approvata il 14 dicembre (stato_tesi, sezione 2):
+% - numeri dei capitoli scritti a mano secondo la numerazione FINALE (il capitolo RANS sara' il 4); finche' capitoli/ e
+%   MAIN_TESI.tex non sono riorganizzati, nel PDF il rimando \ref{ch:rans_validation} del paragrafo 8 da' ancora "Chapter 2":
+%   incoerenza temporanea. TODO: sostituire i numeri con \ref quando i capitoli avranno le label.
+% - capitolo 3 (STREAmS) ancora "da valutare": se si toglie o si accorpa, riscrivere la frase.
+% - contenuti dei capitoli 2 e 5 dalle scalette di stato_tesi (sezione 2); da rivedere a capitoli scritti (per esempio se nel
+%   capitolo 2 entra il paragrafo facoltativo sui metodi ibridi RANS-LES, o se nel capitolo 5 si riportano i costi su GPU).
 
 % VOCI .bib PROPOSTE (da aggiungere a references.bib dopo l'ok):
 % [sezione 1.2, paragrafo 8: aggiunta a references.bib il 20 dicembre alle 17:14; vassberg2008 e' gia' nel .bib]
