@@ -1,0 +1,29 @@
+% BOZZA del capitolo 2 (Turbulence modelling), dal 24 dicembre 2026.
+% Il testo e' in capitoli/02_turbulence.tex; qui le fonti frase per frase, con le pagine lette nei PDF di
+% file_tesi_utili/paper_introduzione/capitolo_2/. Il file non e' incluso in MAIN_TESI.tex.
+% Struttura approvata: 2.1 Governing equations; 2.2 Turbulence and its scales; 2.3 Turbulent boundary layers;
+% 2.4 From direct simulation to turbulence modelling; 2.5 RANS modelling; 2.6 Large-eddy simulation; 2.7 Wall-modelled LES.
+
+% === PREMESSA (ragionamento approvato il 24 dicembre; inserita il 24 dicembre) ===
+% Nessuna citazione: presenta il capitolo.
+
+% === 2.1 GOVERNING EQUATIONS (inserita il 24 dicembre) ===
+% PARAGRAFO 1
+% frase 1: principi generali, senza citazione.
+% frase 2: schlichting2017 p. 51 (continuo: numero di Knudsen molto piccolo); pope2000 pp. 10-11 dice lo stesso.
+% frase 3: schlichting2017 p. 68 (il nome Navier-Stokes e' dato alle equazioni della quantita' di moto).
+% frase 4: schlichting2017 p. 51 (cinque grandezze: tre componenti di velocita', p e T; cinque equazioni di conservazione).
+% frasi 5-7: considerazioni sul caso della tesi (zona supersonica e urti: capitolo RANS, sezione sul campo di moto).
+% PARAGRAFO 2
+% equazioni: schlichting2017 pp. 76-78, eq. (3.78)-(3.83), senza forze di volume; energia totale anche p. 71, eq. (3.57)-(3.59).
+%            Stesso sistema in bernardini2021, eq. (1), da citare nel capitolo su STREAmS.
+% ATTENZIONE: nei run Fluent il viscous heating e' disattivato (manca il termine con sigma_ij u_i). Il testo presenta le
+%            equazioni generali e non dice che ogni simulazione le risolve per intero.
+% PARAGRAFO 3
+% sforzi viscosi: schlichting2017 pp. 62-65; ipotesi di Stokes p. 65, eq. (3.38) (ipotesi accettata per il gran numero di
+%            conferme sperimentali), p. 66 (viscosita' di volume nulla); Fourier p. 73, eq. (3.70).
+% conducibilita': costante in Fluent (0.0242 W/(m K)); in STREAmS da Pr = 0.72.
+% sistema chiuso: schlichting2017 p. 51.
+% PARAGRAFO 4
+% Reynolds come rapporto fra forze d'inerzia e d'attrito: schlichting2017 p. 7.
+% valori: 5x10^6 (tab:val_flowconditions) e 1.5x10^6 (koike2016).

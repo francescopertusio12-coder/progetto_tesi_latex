@@ -1,0 +1,36 @@
+\chapter{Turbulence modelling}
+\label{ch:turbulence}
+
+This thesis relies on two types of simulation: RANS computations for the cruise condition and WMLES for the buffet condition. Both start from the same equations of motion, but they treat turbulence in different ways: in the former the whole effect of turbulence is represented by a model, while in the latter a part of the turbulent motion is computed directly. This chapter explains where this difference comes from. It starts from the equations that govern the motion of the air, shows why the turbulent flow around an aircraft cannot be computed in full, and then describes the models used in the following chapters.
+% Fonti frase per frase: commenti in capitoli/bozza_02_turbolenza.tex.
+
+\section{Governing equations}
+\label{sec:turb_equations}
+
+The motion of a fluid is governed by three physical principles: mass is conserved, the momentum of the fluid changes according to the forces acting on it, and energy is conserved. Applied to a fluid treated as a continuum, an assumption that is valid when the mean free path of the molecules is much smaller than the lengths of interest in the flow, these principles lead to a system of partial differential equations, the Navier--Stokes equations. Strictly speaking the name refers to the momentum equation, but it is commonly used for the complete system, as is done here. The state of the flow at each point and instant is defined by five quantities, the three components of the velocity, the pressure and the temperature, and the system provides five equations to determine them: one for the mass, three for the components of the momentum and one for the energy~\cite{schlichting2017}. The flows considered in this thesis are compressible. At $M_\infty = 0.85$ the air reaches supersonic speeds over the wing and shock waves form, across which density, pressure and temperature change abruptly. The density therefore cannot be treated as constant, and the energy equation has to be solved together with the others.
+
+Using index notation, with summation over repeated indices, the equations can be written in conservative form as~\cite{schlichting2017}
+\begin{align}
+  \frac{\partial \rho}{\partial t} + \frac{\partial (\rho u_j)}{\partial x_j} &= 0,
+  \label{eq:turb_mass} \\
+  \frac{\partial (\rho u_i)}{\partial t} + \frac{\partial (\rho u_i u_j)}{\partial x_j} &= -\frac{\partial p}{\partial x_i} + \frac{\partial \sigma_{ij}}{\partial x_j},
+  \label{eq:turb_momentum} \\
+  \frac{\partial (\rho E)}{\partial t} + \frac{\partial (\rho u_j H)}{\partial x_j} &= \frac{\partial (\sigma_{ij} u_i)}{\partial x_j} - \frac{\partial q_j}{\partial x_j},
+  \label{eq:turb_energy}
+\end{align}
+where $\rho$ is the density, $u_i$ the velocity component in the direction $x_i$, $p$ the pressure, $E$ the total energy per unit mass, sum of the internal and kinetic energies, $H = E + p/\rho$ the total enthalpy, $\sigma_{ij}$ the viscous stress tensor and $q_j$ the heat flux. Body forces such as gravity are neglected. The first equation states that the density at a point can change only if mass flows in or out. In the second, the momentum changes because it is transported by the flow itself and because of the pressure gradient and the viscous stresses; the transport term is non-linear, since it contains the product of two velocity components. In the third, the total energy changes through the transport of total enthalpy, which includes the work of the pressure, through the work of the viscous stresses and through heat conduction.
+
+The behaviour of air enters through the relations that give the stresses, the heat flux and the thermodynamic state. Air is a Newtonian fluid, in which the viscous stresses are proportional to the rate of deformation, while heat conduction follows Fourier's law:
+\begin{equation}
+  \sigma_{ij} = \mu \left( \frac{\partial u_i}{\partial x_j} + \frac{\partial u_j}{\partial x_i} - \frac{2}{3} \frac{\partial u_k}{\partial x_k} \delta_{ij} \right), \qquad
+  q_j = -\lambda \frac{\partial T}{\partial x_j},
+  \label{eq:turb_constitutive}
+\end{equation}
+where $\mu$ is the dynamic viscosity, $\lambda$ the thermal conductivity and $\delta_{ij}$ the Kronecker delta. The factor $2/3$ comes from the hypothesis of Stokes, according to which a uniform expansion or compression of the fluid produces no viscous stress; it is an assumption, but the resulting equations are supported by a large number of experiments~\cite{schlichting2017}. The air is also treated as a calorically perfect gas, with $p = \rho R T$. The viscosity depends on the temperature through Sutherland's law, Eq.~\eqref{eq:val_sutherland}, and the thermal conductivity is either constant or related to the viscosity through the Prandtl number, depending on the solver. With these relations the unknowns are as many as the equations: the system is closed and describes the instantaneous flow completely, without any further modelling.
+
+The form of these equations is the same for any flow, but the character of their solution depends strongly on the Reynolds number,
+\begin{equation}
+  Re = \frac{\rho_\infty U_\infty c_\mathrm{ref}}{\mu_\infty},
+  \label{eq:turb_reynolds}
+\end{equation}
+which expresses the ratio between inertial and viscous forces~\cite{schlichting2017}. In this thesis the Reynolds number based on the reference chord is $5\times10^{6}$ for the cruise condition and $1.5\times10^{6}$ for the buffet condition. What happens to the flow at such large values is the subject of the next section.
