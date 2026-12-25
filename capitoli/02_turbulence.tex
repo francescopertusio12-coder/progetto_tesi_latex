@@ -34,3 +34,32 @@ The form of these equations is the same for any flow, but the character of their
   \label{eq:turb_reynolds}
 \end{equation}
 which expresses the ratio between inertial and viscous forces~\cite{schlichting2017}. In this thesis the Reynolds number based on the reference chord is $5\times10^{6}$ for the cruise condition and $1.5\times10^{6}$ for the buffet condition. What happens to the flow at such large values is the subject of the next section.
+
+\section{Turbulence and its scales}
+\label{sec:turb_scales}
+
+The equations of the previous section describe laminar and turbulent flows alike, and which of the two occurs depends mainly on the Reynolds number. Every real flow contains small disturbances, coming for example from the incoming stream or from the roughness of the surface. At low Reynolds number the viscosity damps them and the motion remains regular: the flow is laminar. As the Reynolds number increases this damping becomes too weak, the disturbances grow, and the motion eventually turns irregular and unsteady: the flow is turbulent~\cite{schlichting2017}. On a flat plate this transition takes place at a Reynolds number of about $5\times10^{5}$, although the value changes with the level of the disturbances, the surface roughness and the pressure distribution~\cite{schlichting2017}. The Reynolds numbers considered in this thesis are higher, and in the wind-tunnel experiments used as reference the transition is also forced at 10\% of the wing chord, by means of small dots glued on the surface~\cite{koike2016,rivers2015}. The boundary layers can therefore be considered turbulent over most of the wing.
+
+A turbulent flow is three-dimensional and unsteady, and it contains eddies of very different sizes. An eddy is understood here as a motion of the fluid that keeps a certain coherence over a region of a given size, and that can contain smaller eddies inside it~\cite{pope2000}. The main practical consequence of turbulence is that it mixes the fluid much more effectively than a laminar motion does. In a boundary layer, faster fluid is continuously carried towards the wall and slower fluid away from it, which makes the wall shear stress, and with it the friction drag of a wing, much larger than in laminar conditions~\cite{pope2000}. The same mixing supplies energy to the fluid near the wall and allows the boundary layer to remain attached for longer when the pressure increases along the flow~\cite{schlichting2017}, as happens across a shock wave. Turbulence therefore affects the two aspects of the flow that matter most in this work, friction and separation.
+
+The way in which the energy is distributed among the eddies is described by the idea of the energy cascade~\cite{pope2000}. The largest eddies have a size $\ell_0$ comparable with that of the flow itself, which in a boundary layer is its thickness, and they draw their energy from the mean motion. They are unstable and break up into smaller eddies, which break up in turn, so that the energy is passed on to smaller and smaller scales. The viscosity plays almost no role in this process until the eddies become so small that it can dissipate their energy into heat. Large and small eddies therefore have a different nature: the former depend on the geometry and on the boundary conditions, whereas the latter have lost memory of them and are, to a good approximation, similar in all flows at high Reynolds number~\cite{pope2000}. This difference is the basis of large-eddy simulation, discussed later in this chapter.
+% TODO: "later in this chapter" diventa un \ref alla sezione 2.6 quando esistera'.
+
+The size of the smallest eddies can be estimated with a dimensional argument due to Kolmogorov~\cite{pope2000}. If $u_0$ is the characteristic velocity of the largest eddies, their kinetic energy per unit mass is of the order of $u_0^2$ and is passed on in a time of the order of $\ell_0/u_0$. The rate at which energy enters the cascade, and is eventually dissipated, is then
+\begin{equation}
+  \varepsilon \sim \frac{u_0^2}{\ell_0/u_0} = \frac{u_0^3}{\ell_0}.
+  \label{eq:turb_epsilon}
+\end{equation}
+This rate is set by the large eddies and does not depend on the viscosity, which determines instead the size at which the cascade ends. The only length that can be formed with $\varepsilon$ and the kinematic viscosity $\nu$ is, apart from a numerical factor, the Kolmogorov length
+\begin{equation}
+  \eta = \left( \frac{\nu^3}{\varepsilon} \right)^{1/4},
+  \label{eq:turb_eta}
+\end{equation}
+and combining the two relations gives
+\begin{equation}
+  \frac{\eta}{\ell_0} \sim Re_0^{-3/4}, \qquad Re_0 = \frac{u_0 \ell_0}{\nu}.
+  \label{eq:turb_ratio}
+\end{equation}
+The Reynolds number in this expression is that of the largest eddies and not the one based on the chord, although for a given flow the two increase together. When $Re_0$ grows by a factor of ten, the ratio between the largest and the smallest eddies grows by a factor of almost six.
+
+The higher the Reynolds number, the wider is therefore the range of eddies that make up the flow and that a simulation would have to represent. Close to a solid wall the situation becomes even more demanding, because the size of the eddies is also limited by the distance from the wall, as described in the next section.

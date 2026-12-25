@@ -13,7 +13,8 @@
 
 ## Aggiornamento del 24 dicembre 2026 (vale su quello che segue; versione estesa nella knowledge del progetto)
 - **Struttura approvata:** 2.1 Governing equations; 2.2 Turbulence and its scales; 2.3 Turbulent boundary layers; 2.4 From direct simulation to turbulence modelling; 2.5 RANS modelling; 2.6 Large-eddy simulation; 2.7 Wall-modelled LES. Obiettivo circa 13 pagine, in 2-3 giorni.
-- **Stato:** premessa e 2.1 inserite in `capitoli/02_turbulence.tex` (fonti in `capitoli/bozza_02_turbolenza.tex`), voce `schlichting2017` nel .bib, tesi compilata in una copia senza errori (57 pagine). La 2.2 comincia da laminare e turbolento.
+- **Stato:** premessa, 2.1 e 2.2 inserite in `capitoli/02_turbulence.tex` (fonti in `capitoli/bozza_02_turbolenza.tex`), voci `schlichting2017` e `pope2000` nel .bib, tesi compilata in una copia senza errori (59 pagine). Prossimo passo: 2.3, con il grafico u+ - y+ in inglese e nello stile della tesi.
+- **Per il capitolo 5:** Koike mette i trip al 10% della corda e riporta che sostituirli ha cambiato i risultati di una prova; prod3 ha il trip al 5%: da dichiarare e motivare.
 - **Metodo:** per ogni sezione ragionamento in italiano e testo inglese insieme; inserimento dopo l'ok.
 - **PDF** in `file_tesi_utili/paper_introduzione/capitolo_2/`: Moin e Mahesh 1998, Schlichting e Gersten 2017, Pope 2000, Nicoud e Ducros 1999, Larsson et al. 2016 (citare da `Larsson_review.pdf`).
 - **Modelli delle WMLES:** WALE e modello di parete di equilibrio, raccordo a max(0.15 mm, seconda cella); costante di WALE da chiedere.
