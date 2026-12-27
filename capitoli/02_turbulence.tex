@@ -63,3 +63,68 @@ and combining the two relations gives
 The Reynolds number in this expression is that of the largest eddies and not the one based on the chord, although for a given flow the two increase together. When $Re_0$ grows by a factor of ten, the ratio between the largest and the smallest eddies grows by a factor of almost six.
 
 The higher the Reynolds number, the wider is therefore the range of eddies that make up the flow and that a simulation would have to represent. Close to a solid wall the situation becomes even more demanding, because the size of the eddies is also limited by the distance from the wall, as described in the next section.
+
+\section{Laminar and turbulent boundary layers}
+\label{sec:turb_bl}
+
+At a solid wall the flow has to satisfy the no-slip condition: the air adheres to the surface, and its velocity relative to the wall is zero~\cite{schlichting2017}. Even when the Reynolds number is high, and viscous effects are negligible in most of the flow, the velocity therefore has to change from zero to the value of the outer flow within a thin layer next to the wall, the boundary layer. Its thickness $\delta$ grows along the surface, and it is usually defined as the distance from the wall at which the velocity reaches 99\% of the outer one~\cite{schlichting2017}.
+
+Since the velocity varies so rapidly in the direction normal to the wall, $y$, the viscous stresses in this layer are large. The tangential stress that the air exerts on the surface is the wall shear stress,
+\begin{equation}
+  \tau_w = \mu_w \left( \frac{\partial u}{\partial y} \right)_{y=0},
+  \label{eq:turb_tauw}
+\end{equation}
+where $u$ is the velocity parallel to the wall and $\mu_w$ the viscosity of the air at the wall. Integrated over the surface of the aircraft it gives the friction drag, and it is often expressed through the skin-friction coefficient $C_f = \tau_w / (\tfrac{1}{2} \rho_\infty U_\infty^2)$. The subscript $w$ indicates that a quantity is evaluated at the wall. The distinction is necessary in a compressible flow, because the air that is slowed down near the wall becomes warmer: its density $\rho_w$ is lower, and its viscosity $\mu_w$ higher, than in the outer flow. Their ratio is the kinematic viscosity at the wall, $\nu_w = \mu_w / \rho_w$.
+
+Starting from the leading edge of a wing, the boundary layer is initially laminar. The air moves in parallel layers that exchange momentum only through the viscosity, whose effect extends over the whole thickness. Further downstream the disturbances described in the previous section grow, and the boundary layer becomes turbulent. The transition is accompanied by a marked increase of the thickness and of the wall shear stress~\cite{schlichting2017}, because the turbulent eddies bring faster fluid close to the wall. It also changes the response to an increase of pressure along the surface: a laminar boundary layer separates after a very small pressure rise, while a turbulent one can overcome a much larger one~\cite{schlichting2017}. The state of the boundary layer ahead of the shock can therefore influence the flow over the whole wing, and transition has to be treated explicitly in the simulations. The RANS computations of this thesis assume that the boundary layer is turbulent from the leading edge, whereas in the WMLES the transition is triggered at a prescribed position, as described in the following chapters.
+
+The rest of this section concerns the turbulent boundary layer, which covers most of the wing. Its main difference from the laminar one is that the viscosity acts directly only in a region next to the wall that is much thinner than $\delta$~\cite{schlichting2017}. Two very different lengths are therefore present: the thickness $\delta$, comparable with the size of the largest eddies, and a much smaller length that characterises the region near the wall. In this region the flow is determined by the wall shear stress and by the density and viscosity of the air at the wall, and from these quantities a velocity and a length can be formed~\cite{pope2000},
+\begin{equation}
+  u_\tau = \sqrt{\frac{\tau_w}{\rho_w}}, \qquad
+  \delta_\nu = \frac{\nu_w}{u_\tau},
+  \label{eq:turb_utau}
+\end{equation}
+called the friction velocity and the viscous length. The distance from the wall and the mean velocity can then be expressed in wall units,
+\begin{equation}
+  y^+ = \frac{y}{\delta_\nu} = \frac{u_\tau\, y}{\nu_w}, \qquad
+  u^+ = \frac{u}{u_\tau}.
+  \label{eq:turb_wallunits}
+\end{equation}
+The value of $y^+$ has the form of a local Reynolds number: where it is small the viscosity dominates, where it is large the turbulent motion does.
+
+The interest of these units is that, close to the wall, the mean velocity profiles of different flows collapse onto a single curve, known as the law of the wall~\cite{pope2000} and shown in Figure~\ref{fig:turb_law_of_wall}. In the viscous sublayer, for $y^+ < 5$, the turbulent stresses are negligible and the profile is linear, $u^+ = y^+$. For $y^+ > 30$, as long as the distance from the wall is small compared with $\delta$, the direct effect of the viscosity disappears and the profile becomes logarithmic,
+\begin{equation}
+  u^+ = \frac{1}{\kappa} \ln y^+ + B,
+  \label{eq:turb_loglaw}
+\end{equation}
+with $\kappa \approx 0.41$ and $B \approx 5.2$~\cite{pope2000}. The region in between, where neither expression holds, is the buffer layer. Beyond about $0.2\,\delta$ the profile departs from the logarithmic law and depends on the outer flow, in particular on the pressure gradient, so that no universal law is available~\cite{pope2000,tamaki2024}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figure/fig_law_of_wall.pdf}
+  \caption{Mean velocity profile of a turbulent boundary layer in wall units, for $Re_\tau = 1000$. The solid line combines the law of the wall of van Driest and the wake function of Coles, as given by Pope~\cite{pope2000}; the dotted and dashed lines are the linear and the logarithmic laws.}
+  \label{fig:turb_law_of_wall}
+\end{figure}
+
+These relations refer to flows of constant density. As noted above, in the present cases the density varies across the boundary layer, but for adiabatic walls, as assumed in this thesis, and at moderate Mach numbers the effect on the velocity profile in wall units is small~\cite{schlichting2017}, and the law of the wall is used here without corrections.
+
+The ratio between the two lengths is the friction Reynolds number~\cite{pope2000},
+\begin{equation}
+  Re_\tau = \frac{\delta}{\delta_\nu} = \frac{u_\tau\, \delta}{\nu_w},
+  \label{eq:turb_retau}
+\end{equation}
+which is also the value of $y^+$ at the edge of the boundary layer. It measures how far apart the scales of the wall and of the outer flow are. Since the logarithmic region extends approximately from $y^+ = 30$ to $y = 0.2\,\delta$, it exists only if $Re_\tau$ is larger than about 150, and it covers a wide range of distances only when $Re_\tau$ is of the order of thousands.
+
+This structure has direct consequences for the simulations. A RANS computation that resolves the flow down to the wall needs its first cell inside the viscous sublayer, and for this reason the grids of Chapter~\ref{ch:rans_validation} were built with $y^+$ of the order of one. The cells have to be thin, but only in the direction normal to the wall. When the eddies themselves are computed, the requirement becomes much more severe, because the eddies near the wall scale with the viscous length and have to be resolved in all directions~\cite{goc2021}. WMLES avoids this requirement by using the law of the wall to relate the velocity at some distance from the wall to the wall shear stress, as described later in this chapter.
+% TODO: "later in this chapter" diventa un \ref alla sezione 2.7 quando esistera'.
+
+\section{From direct simulation to turbulence modelling}
+\label{sec:turb_modelling}
+
+The Navier--Stokes equations describe a turbulent flow completely, but no analytical solution exists even for the simplest turbulent flows~\cite{moin1998}, and they can only be solved numerically. The most direct way is to solve them as they are, without any model, on a grid that represents all the eddies. This is direct numerical simulation (DNS). The computational domain has to contain the largest eddies, of size $\ell_0$, while the cells have to be comparable with the smallest ones, of size $\eta$. The number of points in each direction is therefore proportional to $\ell_0/\eta$, and from Eq.~\eqref{eq:turb_ratio} their total number $N$ in three dimensions grows as~\cite{pope2000}
+\begin{equation*}
+  N \sim \left( \frac{\ell_0}{\eta} \right)^{3} \sim Re_0^{9/4}.
+\end{equation*}
+The time step has to decrease together with the cells, so that the overall cost grows approximately as $Re_0^3$~\cite{pope2000}: when the Reynolds number increases by a factor of ten, the computation becomes about a thousand times more expensive. For this reason DNS is limited to low and moderate Reynolds numbers, and it is used as a research tool rather than for engineering calculations~\cite{moin1998,pope2000}. Spalart and Venkatakrishnan doubt that it will become possible for aircraft within this century~\cite{spalart2016}.
+
+The turbulent flow around an aircraft therefore cannot be computed in full, and other methods are needed. They start from the observation that such a detailed description is rarely necessary: the lift and the drag of a wing, for example, depend on the overall effect of the eddies and not on where each of them is at a given instant. It is then possible to compute only a part of the turbulent motion, or none of it, and to represent the effect of the rest with a turbulence model. The larger the part that is modelled, the lower is the cost of the simulation, but the more its result depends on the model. The two approaches used in this thesis are described in the following sections, starting from the one that relies most on modelling, based on the Reynolds-averaged Navier--Stokes equations, and moving on to large-eddy simulation.

@@ -43,3 +43,33 @@
 % PARAGRAFO 4 (Kolmogorov): pope2000 p. 183 (epsilon ~ u0^3/l0), p. 185 eq. (6.1), p. 186 eq. (6.7).
 %   fattore: 10^(3/4) = 5.6.
 % PARAGRAFO 5: aggancio alla 2.3.
+
+% === 2.3 LAMINAR AND TURBULENT BOUNDARY LAYERS (inserita il 26 dicembre) ===
+% PARAGRAFO 1: no-slip schlichting2017 pp. 3-4; strato sottile p. 95; delta_99 p. 30.
+% PARAGRAFO 2: tau_w = mu du/dy: schlichting2017 p. 4 (sforzo proporzionale al gradiente di velocita').
+%   Aria piu' calda, meno densa e piu' viscosa a parete: conseguenza della parete adiabatica e della legge di Sutherland.
+% PARAGRAFO 3 (laminare e transizione): transizione con aumento di spessore e tau_w: schlichting2017 p. 33 (e Fig. 2.4).
+%   Separazione: p. 47 (lo strato limite laminare sopporta solo un aumento di pressione molto piccolo).
+%   Esperimento di Prandtl con il filo sulla sfera (origine dei trip): p. 46.
+%   Completamente turbolento nelle RANS: sezione sul setup e sezione sulle differenze con gli esperimenti.
+%   Trip nelle WMLES: prod3 a x/c = 0.05, Koike a 0.10 (da motivare nel capitolo WMLES).
+% PARAGRAFO 4: sottostrato viscoso molto piu' sottile di delta: schlichting2017 p. 35.
+%   u_tau, delta_nu, y+: pope2000 pp. 269-270, eq. (7.25)-(7.28); y+ come Reynolds locale p. 270.
+% PARAGRAFO 5: legge di parete e regioni pope2000 pp. 273-275; legge log eq. (7.43)-(7.44) p. 274 (kappa 0.41, B 5.2).
+%   limite 0.2 delta per gli strati limite e scia: pp. 305-306 (0.3 delta di Tab. 7.1 vale per i canali).
+%   dipendenza dal gradiente di pressione: tamaki2024, introduzione.
+% FIGURA: curva calcolata, non misurata. Van Driest pope2000 eq. (7.144)-(7.145) con A+ = 26; scia di Coles eq. (7.148)-(7.149), Pi = 0.5.
+%   Re_tau = 1000 e' solo un esempio. Script: claude/script_figure/plot_law_of_wall.py.
+% PARAGRAFO 6 (comprimibilita'): schlichting2017 pp. 619-621, eq. (19.41)-(19.43); anche p. 625.
+%   Verifica sulle stime di prod3 (Ma_tau 0.046-0.062): scarto dalla legge log sotto il 2% fino al bordo, circa nullo al raccordo.
+% PARAGRAFO 7: Re_tau pope2000 p. 270; 150 = 30/0.2.
+% PARAGRAFO 8: vortici di parete da risolvere in tutte le direzioni: goc2021 p. E14-5.
+
+% === 2.4 FROM DIRECT SIMULATION TO TURBULENCE MODELLING (inserita il 27 dicembre, versione 2) ===
+% PARAGRAFO 1 (DNS e costo)
+% nessuna soluzione analitica: moin1998 p. 539; definizione di DNS p. 540; pope2000 p. 344.
+% numero di punti: pope2000 p. 347, eq. (9.8)-(9.9); costo ~ Re^3 p. 348, eq. (9.12) (Reynolds dei vortici grandi, non della corda).
+% limiti: pope2000 pp. 336 e 344; strumento di ricerca: moin1998, sommario p. 539 e p. 540.
+% DNS di un aereo: spalart2016 p. 223 (non sono fiduciosi che accada nel XXI secolo, o che accada mai).
+% PARAGRAFO 2 (ponte verso i modelli): considerazioni generali, senza citazione.
+% La versione 1 (con media, filtro e confronto RANS-LES) e' in claude/backup/bozza_2_4_v1_20261226.tex: si riusa in 2.5 e 2.6.
