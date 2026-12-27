@@ -128,3 +128,88 @@ The Navier--Stokes equations describe a turbulent flow completely, but no analyt
 The time step has to decrease together with the cells, so that the overall cost grows approximately as $Re_0^3$~\cite{pope2000}: when the Reynolds number increases by a factor of ten, the computation becomes about a thousand times more expensive. For this reason DNS is limited to low and moderate Reynolds numbers, and it is used as a research tool rather than for engineering calculations~\cite{moin1998,pope2000}. Spalart and Venkatakrishnan doubt that it will become possible for aircraft within this century~\cite{spalart2016}.
 
 The turbulent flow around an aircraft therefore cannot be computed in full, and other methods are needed. They start from the observation that such a detailed description is rarely necessary: the lift and the drag of a wing, for example, depend on the overall effect of the eddies and not on where each of them is at a given instant. It is then possible to compute only a part of the turbulent motion, or none of it, and to represent the effect of the rest with a turbulence model. The larger the part that is modelled, the lower is the cost of the simulation, but the more its result depends on the model. The two approaches used in this thesis are described in the following sections, starting from the one that relies most on modelling, based on the Reynolds-averaged Navier--Stokes equations, and moving on to large-eddy simulation.
+
+\section{RANS modelling}
+\label{sec:turb_rans}
+
+In the RANS approach only the mean flow is computed, and the effect of all the turbulent eddies is represented by a model. It is used in this thesis for the cruise condition, where the quantities of interest, the aerodynamic forces and the pressure distributions, are mean values.
+
+\subsection{Averaged equations}
+\label{sec:turb_rans_equations}
+
+The approach is based on an idea of Reynolds: each quantity is written as the sum of a mean value and a fluctuation, and the equations are then averaged~\cite{wilcox2006}. For the velocity, $u_i = \overline{u}_i + u_i'$, where the overbar denotes the average over a time much longer than that of the turbulent fluctuations, so that $\overline{u_i'} = 0$. When the density varies, however, this average introduces additional unknowns that contain the fluctuations of the density, starting from the conservation of mass~\cite{schlichting2017,wilcox2006}. The equations become much simpler if the velocity is averaged using the density as a weight, as proposed by Favre~\cite{schlichting2017,wilcox2006}:
+\begin{equation}
+  \widetilde{u}_i = \frac{\overline{\rho u_i}}{\overline{\rho}}, \qquad
+  u_i = \widetilde{u}_i + u_i'', \qquad
+  \overline{\rho u_i''} = 0.
+  \label{eq:turb_favre}
+\end{equation}
+The same average, indicated by a tilde, is used for the temperature, the enthalpy and the energy, while the density and the pressure keep the ordinary one~\cite{wilcox2006}. If the density is constant the two averages coincide.
+
+With these definitions, the average of Eqs.~\eqref{eq:turb_mass}--\eqref{eq:turb_energy} gives~\cite{wilcox2006}
+\begin{align}
+  \frac{\partial \overline{\rho}}{\partial t} + \frac{\partial (\overline{\rho}\, \widetilde{u}_j)}{\partial x_j} &= 0,
+  \label{eq:turb_rans_mass} \\
+  \frac{\partial (\overline{\rho}\, \widetilde{u}_i)}{\partial t} + \frac{\partial (\overline{\rho}\, \widetilde{u}_i \widetilde{u}_j)}{\partial x_j} &= -\frac{\partial \overline{p}}{\partial x_i} + \frac{\partial}{\partial x_j} \left( \overline{\sigma}_{ij} + \tau_{ij} \right),
+  \label{eq:turb_rans_momentum} \\
+  \frac{\partial (\overline{\rho} \widetilde{E})}{\partial t} + \frac{\partial (\overline{\rho}\, \widetilde{u}_j \widetilde{H})}{\partial x_j} &= \frac{\partial}{\partial x_j} \left[ \widetilde{u}_i \left( \overline{\sigma}_{ij} + \tau_{ij} \right) - \overline{q}_j - q^t_j \right],
+  \label{eq:turb_rans_energy}
+\end{align}
+where
+\begin{equation}
+  \tau_{ij} = -\overline{\rho u_i'' u_j''}, \qquad
+  q^t_j = \overline{\rho u_j'' h''},
+  \label{eq:turb_reynolds_stress}
+\end{equation}
+and $h$ is the enthalpy per unit mass. The mean viscous stress $\overline{\sigma}_{ij}$ and heat flux $\overline{q}_j$ are given by Eq.~\eqref{eq:turb_constitutive} applied to the mean velocity and temperature, an approximation confirmed by experiments for boundary layers up to Mach numbers of about 5~\cite{schlichting2017}. In the energy equation, two terms related to the transport of the kinetic energy of the fluctuations have been neglected. This is usually a good approximation up to supersonic Mach numbers, because this energy is small compared with the enthalpy~\cite{wilcox2006}.
+
+The averaged equations have the same form as the original ones, with the mean quantities in place of the instantaneous ones, except for the two terms in Eq.~\eqref{eq:turb_reynolds_stress}. Both come from the transport terms, which contain the product of two quantities that fluctuate: the mean of a product is not the product of the means, and what remains is the mean product of the fluctuations~\cite{wilcox2006}. The term $\tau_{ij}$ represents the momentum carried by the turbulent eddies, that is, the mixing described in Section~\ref{sec:turb_scales}. Since it acts on the mean flow as an additional stress, it is called the Reynolds-stress tensor. In general it is larger than the viscous stress, except in the region directly at the wall~\cite{schlichting2017}. In the same way, $q^t_j$ is the heat carried by the eddies, or turbulent heat flux.
+
+The Reynolds-stress tensor is symmetric and therefore introduces six new unknowns, but no equation has been added to determine them~\cite{wilcox2006}. Equations for these stresses can be derived from the Navier--Stokes equations, but they contain further unknown averages, so that the system remains open~\cite{wilcox2006}. This is the closure problem: averaging removes the fluctuations from the solution, but not their effect on the mean flow, which has to be represented by a model.
+
+\subsection{The Boussinesq hypothesis}
+\label{sec:turb_rans_boussinesq}
+
+The most common way to represent the Reynolds stresses follows an idea of Boussinesq, who assumed that they behave like the viscous ones~\cite{pope2000,wilcox2006}. The viscous stress comes from the random motion of the molecules, which carry momentum between neighbouring layers of fluid moving at different velocities, and in a Newtonian fluid it is proportional to the rate of deformation, as in Eq.~\eqref{eq:turb_constitutive}. The turbulent eddies also carry momentum, and their effect is assumed to have the same form, with the mean velocity in place of the instantaneous one~\cite{wilcox2006}:
+\begin{equation}
+  \tau_{ij} = \mu_t \left( \frac{\partial \widetilde{u}_i}{\partial x_j} + \frac{\partial \widetilde{u}_j}{\partial x_i} - \frac{2}{3} \frac{\partial \widetilde{u}_k}{\partial x_k} \delta_{ij} \right) - \frac{2}{3} \overline{\rho} k \delta_{ij}, \qquad
+  k = \frac{1}{2} \frac{\overline{\rho u_i'' u_i''}}{\overline{\rho}},
+  \label{eq:turb_boussinesq}
+\end{equation}
+where $\mu_t$ is the eddy viscosity and $k$ the turbulent kinetic energy, that is, the mean kinetic energy of the fluctuations per unit mass. The last term is needed for consistency: by definition the three normal stresses add up to $-2 \overline{\rho} k$, while the term in brackets gives no contribution to their sum~\cite{wilcox2006}.
+
+The same reasoning is applied to the turbulent heat flux, which is assumed to be proportional to the gradient of the mean temperature, as in Fourier's law~\cite{wilcox2006}:
+\begin{equation}
+  q^t_j = - \frac{c_p \mu_t}{Pr_t} \frac{\partial \widetilde{T}}{\partial x_j},
+  \label{eq:turb_heat_flux}
+\end{equation}
+where $c_p$ is the specific heat at constant pressure and $Pr_t$ the turbulent Prandtl number, which expresses how effectively the eddies carry momentum compared with heat. It is often taken as constant, and the most common values for boundary layers are 0.89 and 0.90~\cite{wilcox2006}. With these two relations, all the unknowns introduced by the average are reduced to $\mu_t$ and $k$.
+
+The eddy viscosity is a property of the flow and not of the fluid, so it changes from point to point~\cite{schlichting2017,wilcox2006}. Moreover, Eq.~\eqref{eq:turb_boussinesq} is an assumption: it links the turbulent stresses only to the local deformation of the mean flow, while in reality they take some time to adapt when this changes~\cite{wilcox2006}. The results are accurate for many flows of engineering interest, but less reliable where the deformation changes suddenly~\cite{wilcox2006}, as on a transonic wing, where the boundary layer meets a shock wave.
+
+What remains to be determined is the eddy viscosity. From its dimensions, $\nu_t = \mu_t / \overline{\rho}$ is the product of a velocity and a length~\cite{pope2000}, characteristic of the turbulent eddies. Many models obtain it by solving additional transport equations, which describe how a quantity is carried by the flow, diffused, produced and destroyed. The models are classified according to the number of these equations~\cite{wilcox2006}: one-equation models, such as Spalart--Allmaras, and two-equation models, such as $k$--$\omega$ SST. These two models are used in this thesis and are described in the next sections.
+
+\subsection{The Spalart--Allmaras model}
+\label{sec:turb_sa}
+
+The Spalart--Allmaras model was developed for aerodynamic flows and obtains the eddy viscosity from a single transport equation~\cite{spalart1994}. This equation is not derived from the Navier--Stokes equations: it was built term by term on empirical and dimensional arguments, and calibrated on mixing layers, wakes and flat-plate boundary layers~\cite{spalart1994}.
+
+The transported variable is a modified viscosity $\tilde{\nu}$, where the tilde belongs to the original notation and does not denote an average. It is related to the eddy viscosity by~\cite{spalart1994}
+\begin{equation*}
+  \nu_t = \tilde{\nu} f_{v1}, \qquad
+  f_{v1} = \frac{\chi^3}{\chi^3 + c_{v1}^3}, \qquad
+  \chi = \frac{\tilde{\nu}}{\nu},
+\end{equation*}
+where $c_{v1}$ is a constant. Away from the wall $\tilde{\nu}$ is much larger than $\nu$ and practically coincides with $\nu_t$, while close to the wall the function $f_{v1}$ makes $\nu_t$ smaller. The reason for this choice is numerical: near the wall $\tilde{\nu}$ varies linearly with the distance, and is therefore easy to resolve on the grid~\cite{spalart1994}.
+
+Without the terms that control the transition from laminar to turbulent flow, which are not needed when the boundary layers are treated as fully turbulent, the transport equation is~\cite{spalart1994}
+\begin{equation}
+  \begin{split}
+  \frac{\partial \tilde{\nu}}{\partial t} + \widetilde{u}_j \frac{\partial \tilde{\nu}}{\partial x_j} = {} & c_{b1} \tilde{S} \tilde{\nu} - c_{w1} f_w \left( \frac{\tilde{\nu}}{d} \right)^2 \\
+  & + \frac{1}{\sigma} \left[ \frac{\partial}{\partial x_j} \left( (\nu + \tilde{\nu}) \frac{\partial \tilde{\nu}}{\partial x_j} \right) + c_{b2} \frac{\partial \tilde{\nu}}{\partial x_j} \frac{\partial \tilde{\nu}}{\partial x_j} \right],
+  \end{split}
+  \label{eq:turb_sa}
+\end{equation}
+where $d$ is the distance from the nearest wall. The first term on the right-hand side is the production. It depends on $\tilde{S}$, which is based on the vorticity of the mean flow, so that the eddy viscosity grows where the velocity gradients are strong, as in a boundary layer. The second is the destruction, which represents the limiting effect of the wall on the eddies and becomes negligible far from it. The terms in square brackets describe the diffusion. At the wall $\tilde{\nu} = 0$. The model was built so that the law of the wall is one of its solutions; the expressions of $\tilde{S}$ and $f_w$ and the values of the constants are given in the original paper~\cite{spalart1994}.
+
+The model does not provide $k$, so the last term of Eq.~\eqref{eq:turb_boussinesq} is neglected~\cite{spalart1994}. Its results are satisfactory for many engineering applications, in particular for airfoils and wings, but less consistent in separated flows~\cite{wilcox2006}. In this thesis it is used to assess the influence of the turbulence model in Section~\ref{sec:val_turb} and to compare the two solvers in Section~\ref{sec:val_streams}.

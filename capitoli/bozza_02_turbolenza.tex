@@ -73,3 +73,41 @@
 % DNS di un aereo: spalart2016 p. 223 (non sono fiduciosi che accada nel XXI secolo, o che accada mai).
 % PARAGRAFO 2 (ponte verso i modelli): considerazioni generali, senza citazione.
 % La versione 1 (con media, filtro e confronto RANS-LES) e' in claude/backup/bozza_2_4_v1_20261226.tex: si riusa in 2.5 e 2.6.
+
+% === 2.5 RANS MODELLING, introduzione e 2.5.1 AVERAGED EQUATIONS (inserite il 27 dicembre, versione 2) ===
+% Fonte principale: Wilcox (2006), terza edizione. Notazione della tesi: sigma_ij (Wilcox t_ij), tau_ij con la densita' inclusa (Wilcox rho*tau_ij), q^t (Wilcox q_T).
+% PARAGRAFO 1 (media)
+% media di Reynolds: wilcox2006 pp. 33-37, eq. (2.4)-(2.7); tempo di media molto maggiore di quello delle fluttuazioni pp. 36-37.
+% incognite in piu' con densita' variabile: wilcox2006 p. 241, eq. (5.7), e p. 242; schlichting2017 pp. 611-612.
+% media di Favre: wilcox2006 pp. 242-243, eq. (5.9), (5.12), (5.14); schlichting2017 p. 612, eq. (19.4).
+% quali grandezze si mediano con Favre: wilcox2006 p. 244, eq. (5.28), e p. 245 (Schlichting invece media la temperatura in modo ordinario, p. 612).
+% le due medie coincidono a densita' costante: schlichting2017 p. 613.
+% PARAGRAFO 2 (equazioni)
+% massa, quantita' di moto, energia: wilcox2006 p. 248, eq. (5.47)-(5.49); tau_ij p. 245, eq. (5.33); q^t p. 245, eq. (5.35).
+% E medio comprende l'energia cinetica turbolenta: wilcox2006 p. 249, eq. (5.52).
+% sforzo viscoso e flusso termico calcolati con le grandezze medie: schlichting2017 p. 615, punto 6 (verificato per strati limite a Ma < 5).
+% due termini trascurati nell'energia: wilcox2006 pp. 250-251 (sezione 5.4.3).
+% PARAGRAFO 3 (tensore di Reynolds)
+% media di un prodotto: wilcox2006 p. 39, eq. (2.14); sforzi apparenti p. 33 e p. 40.
+% maggiore dello sforzo viscoso tranne a parete: schlichting2017 p. 507.
+% PARAGRAFO 4 (chiusura): sei incognite wilcox2006 pp. 40-41; equazioni per gli sforzi e nuove incognite pp. 41-43.
+
+% === 2.5.2 THE BOUSSINESQ HYPOTHESIS (inserita il 27 dicembre) ===
+% PARAGRAFO 1: ipotesi wilcox2006 p. 250, eq. (5.53); k p. 245, eq. (5.34); pope2000 p. 93, eq. (4.45). Somma degli sforzi normali: wilcox2006 p. 250.
+%   analogia con il trasporto molecolare: wilcox2006 pp. 54-56. Anno non scritto: Pope dice 1877, Schlichting 1872.
+% PARAGRAFO 2: flusso termico e Pr_t (0.89 o 0.90): wilcox2006 p. 250, eq. (5.54). Per Wilcox il valore costante e' soddisfacente per flussi senza urti fino a bassi Mach supersonici.
+% PARAGRAFO 3: mu_t dipende dal flusso: schlichting2017 p. 538; wilcox2006 p. 303. Ipotesi e non legge: wilcox2006 p. 53, nota 1.
+%   ritardo degli sforzi e casi in cui l'ipotesi e' imprecisa: wilcox2006 pp. 303-304.
+%   Ultima frase (ala transonica): considerazione nostra, senza citazione.
+% PARAGRAFO 4: nu_t = velocita' x lunghezza: pope2000 p. 358, eq. (10.3); wilcox2006 p. 108, eq. (4.2).
+%   modelli a una e due equazioni: wilcox2006 p. 107. Ruolo di k e omega (p. 122, eq. (4.31)) da spiegare nella 2.5.4.
+
+% === 2.5.3 THE SPALART-ALLMARAS MODEL (inserita il 27 dicembre) ===
+% Voce .bib: volume = {1} perche' lo stile non stampa il campo number da solo (la rivista indica "1994, n. 1").
+% PARAGRAFO 1: costruzione con argomenti empirici e dimensionali, calibrazione su mixing layer, scie e lastra piana: spalart1994, sommario p. 5 e p. 7.
+% PARAGRAFO 2: nu_t = nu_tilde f_v1: spalart1994 p. 12, eq. (7), e p. 20, eq. (A1). nu_tilde lineare vicino a parete e facile da risolvere: p. 12.
+% PARAGRAFO 3: equazione di trasporto: spalart1994 p. 12, eq. (9) (forma senza i termini di transizione; quella completa e' la (A2), p. 20).
+%   produzione con la vorticita': p. 8 e p. 20 (sotto la A3). Distruzione come effetto di blocco della parete, trascurabile lontano: p. 10. Legge di parete come soluzione: p. 12.
+%   nu_tilde = 0 a parete e costanti: pp. 20-21 (refuso in c_w1 a p. 21: manca il quadrato su kappa, giusto a p. 10).
+% PARAGRAFO 4: sforzi senza il termine con k: spalart1994 p. 7 e p. 20. Uso diretto in flusso comprimibile: p. 21.
+%   risultati buoni su ali e profili, meno regolari nei flussi separati: wilcox2006 pp. 120-122.
