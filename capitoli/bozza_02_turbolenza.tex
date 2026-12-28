@@ -125,3 +125,32 @@
 % PARAGRAFO 5: menter1994 p. 1603 (bump transonico, M 0.925); wilcox2006 p. 280 e pp. 282-284 (NACA 0012 a M 0.8, bump a M 0.875).
 %   Critica da sapere: per wilcox2006 (pp. 282-284) il limitatore di Menter e' ottimo in transonico ma troppo forte oltre M 2.
 % PARAGRAFO 6: goc2021 p. E14-2; slotnick2014 p. 12. URANS e buffet gia' nella 1.2.
+
+% === 2.6 LARGE-EDDY SIMULATION (inserita il 28 dicembre) ===
+% INTRODUZIONE: pope2000 p. 558 (vortici grandi e piccoli, separazione non stazionaria, costo fra RANS e DNS).
+% 2.6.1: filtro pope2000 p. 561 eq. (13.1)-(13.2) e martin2000 p. 362 eq. (1); griglia come filtro wilcox2006 pp. 437-438; filtro di Favre martin2000 p. 362.
+%   equazioni filtrate martin2000 p. 363 eq. (2), (3), (6); sforzo (8), flusso (9) con c_p Q_j = q^sgs. Segni: in Martin tau_ij = +rho(...), qui con il meno come nelle RANS.
+%   Energia: J_j/2 = -u_i tau_ij (nostro segno) + momento triplo (trascurato, come nelle RANS); D_j trascurato (circa 5% del flusso termico, p. 373). Identita' verificata numericamente.
+%   Campo filtrato tridimensionale e non stazionario: pope2000 p. 582. Differenza con le RANS al variare della griglia: conseguenza della definizione.
+%   Figura: spettro modello pope2000 eq. (6.246)-(6.248), Delta al 90% dell'energia come esempio.
+% 2.6.2: viscosita' di sottogriglia pope2000 p. 587 eq. (13.127)-(13.129), martin2000 p. 365 eq. (16) e p. 368 eq. (23); termine con k: martin2000 pp. 365-366.
+%   WALE: nicoud1999, versione HAL p. 12 eq. (13), S^d p. 10 eq. (10); parete pp. 4 e 12; taglio puro p. 11; vantaggi p. 20. Verificati numericamente y^3 e taglio puro.
+% 2.6.3: larsson2016 p. 2; pope2000 pp. 598-600, eq. (13.174); spalart2016 p. 224.
+
+% === 2.7 WALL-MODELLED LES (inserita il 28 dicembre) ===
+% INTRODUZIONE, PAR. 1: strato esterno risolto e interno modellato, confine a 0.2 delta: larsson2016 pp. 1-2 e Fig. 4 p. 5. Zona esterna dipendente dal caso, difficile da modellare: tamaki2024 p. 2490.
+%   PAR. 2: lato delle celle 0.05-0.1 delta: larsson2016 p. 9 (Fig. 7). Numero di punti: choi2012 pp. 011702-2 e -3, eq. (10) e (13), e Tabella I p. 011702-4 (Re_c 10^7: 8.20e8 / 7.76e9 = 0.106; 10^8: 9.09e9 / 5.98e11 = 0.015).
+%   PAR. 3: due famiglie, scambio di informazioni: larsson2016 pp. 5 e 8. "The cells are too large to compute the gradient": considerazione nostra.
+%   Figura: disegno nostro, script claude/script_figure/plot_wmles_schema.py (solo illustrativa).
+% 2.7.1: modello di equilibrio piu' comune: larsson2016 p. 7. Equazioni p. 9, eq. (3)-(5), con kappa, A+ e Pr_t; energia scritta con un solo segno di derivata (equivalente). Legge di parete come soluzione: p. 7.
+%   Direzione dello sforzo e soluzione iterativa: p. 10. Verifica numerica (28 dicembre): a densita' costante u+ = 16.43 a y+ = 100, come la legge logaritmica con B = 5.2.
+%   Confronto con il codice: stesse equazioni e costanti nella sezione 5.4 di UPSTREAmS (bozza, non citabile). Sorgente non ancora letto.
+% 2.7.2: h_wm ideale 0.2 delta e log-layer mismatch: larsson2016 pp. 10-11; celle sotto 0.33 e 0.3 h_wm: p. 11. Regola di raccordo della tesi: riassunto del setup WMLES, sezione 4.
+% 2.7.3: transizione larsson2016 pp. 11-12. Equilibrio e separazione larsson2016 pp. 5 e 13-14; separazione da urto, buffet 2D e modello di equilibrio tamaki2024 p. 2490; ricerca aperta larsson2016 p. 18.
+%   Reynolds: larsson2016 p. 3 (Re_tau < 600, al massimo 50% dei punti risparmiati). Re_tau stimato nelle nostre WMLES circa 100-300 (riassunto del setup, sezioni 4 e 7): il numero va nel capitolo 5.
+%   Griglia della stima di Larsson allungata lungo la parete: p. 2 (Dx+ 40, Dz+ 20, Dy+ 1). Equazioni risolte fino a parete: p. 8. Costo con celle cubiche: ragionamento nostro.
+%   Scelta di Francesco (28 dicembre): finale prudente, senza anticipare i risultati del capitolo 5; tolta la frase di pope2000 p. 635 sui flussi separati.
+
+% === REVISIONE DEL 28 DICEMBRE (approvata da Francesco): 6 ritocchi ===
+% 2.1: "Gravity is neglected" al posto di "Body forces such as gravity" (il trip delle WMLES e' una forza di volume). Tolti quattro rimandi "described in the next section(s)" (2.1, 2.2, 2.5.2, 2.6.3). 2.3: "These units are useful because".
+% Scelta di Francesco: il capitolo e' una trattazione teorica basata sulle fonti; non deve coincidere con le varianti implementate in Fluent (per esempio il limitatore della SST).

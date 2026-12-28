@@ -18,7 +18,7 @@ Using index notation, with summation over repeated indices, the equations can be
   \frac{\partial (\rho E)}{\partial t} + \frac{\partial (\rho u_j H)}{\partial x_j} &= \frac{\partial (\sigma_{ij} u_i)}{\partial x_j} - \frac{\partial q_j}{\partial x_j},
   \label{eq:turb_energy}
 \end{align}
-where $\rho$ is the density, $u_i$ the velocity component in the direction $x_i$, $p$ the pressure, $E$ the total energy per unit mass, sum of the internal and kinetic energies, $H = E + p/\rho$ the total enthalpy, $\sigma_{ij}$ the viscous stress tensor and $q_j$ the heat flux. Body forces such as gravity are neglected. The first equation states that the density at a point can change only if mass flows in or out. In the second, the momentum changes because it is transported by the flow itself and because of the pressure gradient and the viscous stresses; the transport term is non-linear, since it contains the product of two velocity components. In the third, the total energy changes through the transport of total enthalpy, which includes the work of the pressure, through the work of the viscous stresses and through heat conduction.
+where $\rho$ is the density, $u_i$ the velocity component in the direction $x_i$, $p$ the pressure, $E$ the total energy per unit mass, sum of the internal and kinetic energies, $H = E + p/\rho$ the total enthalpy, $\sigma_{ij}$ the viscous stress tensor and $q_j$ the heat flux. Gravity is neglected. The first equation states that the density at a point can change only if mass flows in or out. In the second, the momentum changes because it is transported by the flow itself and because of the pressure gradient and the viscous stresses; the transport term is non-linear, since it contains the product of two velocity components. In the third, the total energy changes through the transport of total enthalpy, which includes the work of the pressure, through the work of the viscous stresses and through heat conduction.
 
 The behaviour of air enters through the relations that give the stresses, the heat flux and the thermodynamic state. Air is a Newtonian fluid, in which the viscous stresses are proportional to the rate of deformation, while heat conduction follows Fourier's law:
 \begin{equation}
@@ -33,7 +33,7 @@ The form of these equations is the same for any flow, but the character of their
   Re = \frac{\rho_\infty U_\infty c_\mathrm{ref}}{\mu_\infty},
   \label{eq:turb_reynolds}
 \end{equation}
-which expresses the ratio between inertial and viscous forces~\cite{schlichting2017}. In this thesis the Reynolds number based on the reference chord is $5\times10^{6}$ for the cruise condition and $1.5\times10^{6}$ for the buffet condition. What happens to the flow at such large values is the subject of the next section.
+which expresses the ratio between inertial and viscous forces~\cite{schlichting2017}. In this thesis the Reynolds number based on the reference chord is $5\times10^{6}$ for the cruise condition and $1.5\times10^{6}$ for the buffet condition.
 
 \section{Turbulence and its scales}
 \label{sec:turb_scales}
@@ -42,8 +42,7 @@ The equations of the previous section describe laminar and turbulent flows alike
 
 A turbulent flow is three-dimensional and unsteady, and it contains eddies of very different sizes. An eddy is understood here as a motion of the fluid that keeps a certain coherence over a region of a given size, and that can contain smaller eddies inside it~\cite{pope2000}. The main practical consequence of turbulence is that it mixes the fluid much more effectively than a laminar motion does. In a boundary layer, faster fluid is continuously carried towards the wall and slower fluid away from it, which makes the wall shear stress, and with it the friction drag of a wing, much larger than in laminar conditions~\cite{pope2000}. The same mixing supplies energy to the fluid near the wall and allows the boundary layer to remain attached for longer when the pressure increases along the flow~\cite{schlichting2017}, as happens across a shock wave. Turbulence therefore affects the two aspects of the flow that matter most in this work, friction and separation.
 
-The way in which the energy is distributed among the eddies is described by the idea of the energy cascade~\cite{pope2000}. The largest eddies have a size $\ell_0$ comparable with that of the flow itself, which in a boundary layer is its thickness, and they draw their energy from the mean motion. They are unstable and break up into smaller eddies, which break up in turn, so that the energy is passed on to smaller and smaller scales. The viscosity plays almost no role in this process until the eddies become so small that it can dissipate their energy into heat. Large and small eddies therefore have a different nature: the former depend on the geometry and on the boundary conditions, whereas the latter have lost memory of them and are, to a good approximation, similar in all flows at high Reynolds number~\cite{pope2000}. This difference is the basis of large-eddy simulation, discussed later in this chapter.
-% TODO: "later in this chapter" diventa un \ref alla sezione 2.6 quando esistera'.
+The way in which the energy is distributed among the eddies is described by the idea of the energy cascade~\cite{pope2000}. The largest eddies have a size $\ell_0$ comparable with that of the flow itself, which in a boundary layer is its thickness, and they draw their energy from the mean motion. They are unstable and break up into smaller eddies, which break up in turn, so that the energy is passed on to smaller and smaller scales. The viscosity plays almost no role in this process until the eddies become so small that it can dissipate their energy into heat. Large and small eddies therefore have a different nature: the former depend on the geometry and on the boundary conditions, whereas the latter have lost memory of them and are, to a good approximation, similar in all flows at high Reynolds number~\cite{pope2000}. This difference is the basis of large-eddy simulation, discussed in Section~\ref{sec:turb_les}.
 
 The size of the smallest eddies can be estimated with a dimensional argument due to Kolmogorov~\cite{pope2000}. If $u_0$ is the characteristic velocity of the largest eddies, their kinetic energy per unit mass is of the order of $u_0^2$ and is passed on in a time of the order of $\ell_0/u_0$. The rate at which energy enters the cascade, and is eventually dissipated, is then
 \begin{equation}
@@ -62,7 +61,7 @@ and combining the two relations gives
 \end{equation}
 The Reynolds number in this expression is that of the largest eddies and not the one based on the chord, although for a given flow the two increase together. When $Re_0$ grows by a factor of ten, the ratio between the largest and the smallest eddies grows by a factor of almost six.
 
-The higher the Reynolds number, the wider is therefore the range of eddies that make up the flow and that a simulation would have to represent. Close to a solid wall the situation becomes even more demanding, because the size of the eddies is also limited by the distance from the wall, as described in the next section.
+The higher the Reynolds number, the wider is therefore the range of eddies that make up the flow and that a simulation would have to represent. Close to a solid wall the situation becomes even more demanding, because the size of the eddies is also limited by the distance from the wall.
 
 \section{Laminar and turbulent boundary layers}
 \label{sec:turb_bl}
@@ -92,7 +91,7 @@ called the friction velocity and the viscous length. The distance from the wall 
 \end{equation}
 The value of $y^+$ has the form of a local Reynolds number: where it is small the viscosity dominates, where it is large the turbulent motion does.
 
-The interest of these units is that, close to the wall, the mean velocity profiles of different flows collapse onto a single curve, known as the law of the wall~\cite{pope2000} and shown in Figure~\ref{fig:turb_law_of_wall}. In the viscous sublayer, for $y^+ < 5$, the turbulent stresses are negligible and the profile is linear, $u^+ = y^+$. For $y^+ > 30$, as long as the distance from the wall is small compared with $\delta$, the direct effect of the viscosity disappears and the profile becomes logarithmic,
+These units are useful because, close to the wall, the mean velocity profiles of different flows collapse onto a single curve, known as the law of the wall~\cite{pope2000} and shown in Figure~\ref{fig:turb_law_of_wall}. In the viscous sublayer, for $y^+ < 5$, the turbulent stresses are negligible and the profile is linear, $u^+ = y^+$. For $y^+ > 30$, as long as the distance from the wall is small compared with $\delta$, the direct effect of the viscosity disappears and the profile becomes logarithmic,
 \begin{equation}
   u^+ = \frac{1}{\kappa} \ln y^+ + B,
   \label{eq:turb_loglaw}
@@ -115,8 +114,7 @@ The ratio between the two lengths is the friction Reynolds number~\cite{pope2000
 \end{equation}
 which is also the value of $y^+$ at the edge of the boundary layer. It measures how far apart the scales of the wall and of the outer flow are. Since the logarithmic region extends approximately from $y^+ = 30$ to $y = 0.2\,\delta$, it exists only if $Re_\tau$ is larger than about 150, and it covers a wide range of distances only when $Re_\tau$ is of the order of thousands.
 
-This structure has direct consequences for the simulations. A RANS computation that resolves the flow down to the wall needs its first cell inside the viscous sublayer, and for this reason the grids of Chapter~\ref{ch:rans_validation} were built with $y^+$ of the order of one. The cells have to be thin, but only in the direction normal to the wall. When the eddies themselves are computed, the requirement becomes much more severe, because the eddies near the wall scale with the viscous length and have to be resolved in all directions~\cite{goc2021}. WMLES avoids this requirement by using the law of the wall to relate the velocity at some distance from the wall to the wall shear stress, as described later in this chapter.
-% TODO: "later in this chapter" diventa un \ref alla sezione 2.7 quando esistera'.
+This structure has direct consequences for the simulations. A RANS computation that resolves the flow down to the wall needs its first cell inside the viscous sublayer, and for this reason the grids of Chapter~\ref{ch:rans_validation} were built with $y^+$ of the order of one. The cells have to be thin, but only in the direction normal to the wall. When the eddies themselves are computed, the requirement becomes much more severe, because the eddies near the wall scale with the viscous length and have to be resolved in all directions~\cite{goc2021}. WMLES avoids this requirement by using the law of the wall to relate the velocity at some distance from the wall to the wall shear stress, as described in Section~\ref{sec:turb_wmles}.
 
 \section{From direct simulation to turbulence modelling}
 \label{sec:turb_modelling}
@@ -187,7 +185,7 @@ where $c_p$ is the specific heat at constant pressure and $Pr_t$ the turbulent P
 
 The eddy viscosity is a property of the flow and not of the fluid, so it changes from point to point~\cite{schlichting2017,wilcox2006}. Moreover, Eq.~\eqref{eq:turb_boussinesq} is an assumption: it links the turbulent stresses only to the local deformation of the mean flow, while in reality they take some time to adapt when this changes~\cite{wilcox2006}. The results are accurate for many flows of engineering interest, but less reliable where the deformation changes suddenly~\cite{wilcox2006}, as on a transonic wing, where the boundary layer meets a shock wave.
 
-What remains to be determined is the eddy viscosity. From its dimensions, $\nu_t = \mu_t / \overline{\rho}$ is the product of a velocity and a length~\cite{pope2000}, characteristic of the turbulent eddies. Many models obtain it by solving additional transport equations, which describe how a quantity is carried by the flow, diffused, produced and destroyed. The models are classified according to the number of these equations~\cite{wilcox2006}: one-equation models, such as Spalart--Allmaras, and two-equation models, such as $k$--$\omega$ SST. These two models are used in this thesis and are described in the next sections.
+What remains to be determined is the eddy viscosity. From its dimensions, $\nu_t = \mu_t / \overline{\rho}$ is the product of a velocity and a length~\cite{pope2000}, characteristic of the turbulent eddies. Many models obtain it by solving additional transport equations, which describe how a quantity is carried by the flow, diffused, produced and destroyed. The models are classified according to the number of these equations~\cite{wilcox2006}: one-equation models, such as Spalart--Allmaras, and two-equation models, such as $k$--$\omega$ SST. These are the two models used in this thesis.
 
 \subsection{The Spalart--Allmaras model}
 \label{sec:turb_sa}
@@ -242,3 +240,116 @@ where $a_1$ is a constant, $\Omega$ is the magnitude of the vorticity and $F_2$ 
 This limiter improves the prediction of separation, also when it is caused by a shock wave at transonic speeds~\cite{menter1994,wilcox2006}. In this thesis the model is used for most of the RANS simulations of Chapter~\ref{ch:rans_validation}.
 
 These improvements do not remove the main limit of the RANS approach, in which the effect of all the turbulent eddies is modelled. The results are reasonably accurate when the boundary layers are largely attached, as in cruise, but separated flows remain difficult to predict~\cite{goc2021,slotnick2014}. For the buffet condition, in which the boundary layer separates behind the shock wave, this thesis therefore uses large-eddy simulation, which computes the largest eddies directly.
+
+\section{Large-eddy simulation}
+\label{sec:turb_les}
+
+In large-eddy simulation (LES) the large eddies are computed, with their evolution in time, and only the effect of the small ones is modelled. This choice follows from the different nature of the two, described in Section~\ref{sec:turb_scales}: the large eddies carry most of the energy and depend on the geometry, while the small ones are similar in all flows and can be represented by simple models~\cite{pope2000}. LES is therefore expected to be more reliable than RANS when the flow is dominated by large unsteady motions, as in unsteady separation, at a cost that lies between those of RANS and DNS~\cite{pope2000}.
+
+\subsection{Filtered equations}
+\label{sec:turb_les_equations}
+
+Large and small eddies are separated with a filter, which replaces each quantity $f$ with its weighted average over a small region around the point considered~\cite{martin2000,pope2000},
+\begin{equation*}
+  \overline{f}(\mathbf{x}, t) = \int G(\mathbf{r}) \, f(\mathbf{x} - \mathbf{r}, t) \, \mathrm{d}\mathbf{r},
+\end{equation*}
+where $G$ is the filter function, whose integral is equal to one. The size of this region is the filter width $\Delta$: the eddies larger than $\Delta$ are retained and the smaller ones are removed. In practice the filter is usually not applied explicitly: the grid itself acts as a filter, because it cannot represent eddies smaller than its cells, and $\Delta$ is related to their size~\cite{wilcox2006}. In this section the overbar denotes the filter and not the average in time. As in the RANS equations, in a compressible flow the density is used as a weight, $\widetilde{f} = \overline{\rho f} / \overline{\rho}$~\cite{martin2000}.
+
+Applied to Eqs.~\eqref{eq:turb_mass}--\eqref{eq:turb_energy}, the filter gives equations with the same form as the RANS ones, Eqs.~\eqref{eq:turb_rans_mass}--\eqref{eq:turb_rans_energy}, if the same simplifications are made in the energy equation. The additional terms have the same origin as well: the filter of a product is not the product of the filtered quantities, and the difference between the two gives the subgrid-scale stress and heat flux~\cite{martin2000},
+\begin{equation}
+  \tau^{sgs}_{ij} = -\overline{\rho} \left( \widetilde{u_i u_j} - \widetilde{u}_i \widetilde{u}_j \right), \qquad
+  q^{sgs}_j = \overline{\rho} \left( \widetilde{u_j h} - \widetilde{u}_j \widetilde{h} \right),
+  \label{eq:turb_sgs}
+\end{equation}
+which take the place of $\tau_{ij}$ and $q^t_j$ and represent the effect of the eddies smaller than $\Delta$ on the computed flow.
+
+Although the equations look alike, their solutions are different. RANS gives the mean flow, and all the eddies are modelled however fine the grid is. The filtered flow is still three-dimensional and unsteady~\cite{pope2000}, because it contains all the eddies larger than $\Delta$, and the mean values are obtained by averaging it in time. The model concerns only the smaller eddies, and its contribution decreases as the grid is refined. Figure~\ref{fig:turb_spectrum} compares the part of the turbulent motion that is resolved and modelled in DNS, LES and RANS.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figure/fig_energy_spectrum.pdf}
+  \caption{Distribution of the turbulent kinetic energy among eddies of different size, and part of it that is resolved or modelled in DNS, LES and RANS. The curve is the model spectrum of Pope~\cite{pope2000}, drawn so that the area below it is proportional to the energy. The filter width $\Delta$ is placed, as an example, where the larger eddies carry 90\% of the energy.}
+  \label{fig:turb_spectrum}
+\end{figure}
+
+\subsection{Subgrid-scale model}
+\label{sec:turb_sgs}
+
+The subgrid-scale stress depends on the eddies that have been removed, so it is unknown and has to be modelled. As in RANS, the usual choice is the Boussinesq hypothesis: Eqs.~\eqref{eq:turb_boussinesq} and~\eqref{eq:turb_heat_flux} are written for the filtered velocity and temperature, with a subgrid-scale viscosity $\mu_{sgs} = \overline{\rho} \nu_{sgs}$ in place of $\mu_t$~\cite{martin2000,pope2000}. The last term of Eq.~\eqref{eq:turb_boussinesq}, which contains the energy of the small eddies, generally has little influence and can be neglected~\cite{martin2000}.
+
+The task of this viscosity is more limited than in RANS. It does not have to represent the whole turbulent mixing, but only to remove from the computed flow the energy that the large eddies would transfer to the small ones through the cascade~\cite{nicoud1999,pope2000}. No additional transport equation is generally needed, because the length characteristic of the modelled eddies is given by $\Delta$ and their velocity can be estimated from the gradients of the computed velocity~\cite{pope2000}.
+
+In this thesis the wall-adapting local eddy-viscosity (WALE) model of Nicoud and Ducros is used~\cite{nicoud1999},
+\begin{equation}
+  \nu_{sgs} = (C_w \Delta)^2 \, \frac{\left( S^d_{ij} S^d_{ij} \right)^{3/2}}{\left( \widetilde{S}_{ij} \widetilde{S}_{ij} \right)^{5/2} + \left( S^d_{ij} S^d_{ij} \right)^{5/4}},
+  \label{eq:turb_wale}
+\end{equation}
+where $C_w$ is a constant, $\widetilde{S}_{ij}$ is the symmetric part of the velocity gradient, that is, the rate of deformation, and $S^d_{ij}$ is the traceless symmetric part of the square of the velocity gradient, which depends on both the deformation and the rotation of the flow.
+
+The advantage of this formula appears near the wall, where the turbulent fluctuations vanish and $\nu_{sgs}$ has to vanish with them. In the simplest model, due to Smagorinsky, $\nu_{sgs}$ depends only on the rate of deformation, which is not zero at the wall, and a correction based on the distance from the wall is needed. In WALE it goes to zero without corrections and with the correct dependence on the distance, $\nu_{sgs} \sim y^3$. It is also practically zero in a laminar boundary layer, so that the model does not prevent transition. Finally, it uses only local quantities, which makes it suitable for unstructured grids~\cite{nicoud1999}.
+
+\subsection{Resolution near the wall}
+\label{sec:turb_les_wall}
+
+LES is less expensive than DNS because the smallest eddies do not have to be resolved. Near a wall this advantage is largely lost. There even the eddies that carry most of the energy are very small: their size is proportional to the viscous length $\delta_\nu$, which becomes a smaller fraction of the boundary-layer thickness as the Reynolds number increases. A simulation that also computes these eddies is called wall-resolved LES. For a portion of boundary layer of side $\delta$, the number of points needed in the outer part does not depend on the Reynolds number, while the number needed near the wall grows as $Re_\tau^2$~\cite{larsson2016,pope2000}. At high Reynolds number almost all the points are therefore used in the region near the wall, and the cost of LES approaches that of DNS~\cite{larsson2016}.
+
+For this reason wall-resolved LES is not feasible at the Reynolds numbers of aircraft in flight~\cite{pope2000,spalart2016}, and Spalart and Venkatakrishnan do not expect it to become possible long before DNS~\cite{spalart2016}. The alternative is to compute the eddies only in the outer part of the boundary layer, and to represent the region near the wall with a model. This is wall-modelled LES, the approach used in this thesis.
+
+\section{Wall-modelled LES}
+\label{sec:turb_wmles}
+
+Wall-modelled LES treats the two parts of the boundary layer in different ways. In the outer part, from about $0.2\,\delta$ to the edge, the eddies are large and are computed as in any LES. In the inner part, closer to the wall, they are too small to be computed at a reasonable cost, and their effect is represented by a model~\cite{larsson2016}. This division follows from the structure described in Section~\ref{sec:turb_bl}. Near the wall the velocity follows a law that is common to different flows, and is therefore easier to model. Farther from it the velocity depends on the particular flow, for example on the pressure gradient, and has to be computed~\cite{tamaki2024}.
+
+Since the eddies near the wall are not computed, the size of the cells is no longer set by the viscous length but by the thickness of the boundary layer, with typical sides between $0.05\,\delta$ and $0.1\,\delta$~\cite{larsson2016}. The number of points then grows much more slowly with the Reynolds number. For the boundary layer on a flat plate, Choi and Moin~\cite{choi2012} estimate that it is proportional to $Re_L$, the Reynolds number based on the length of the plate, while in wall-resolved LES it grows as $Re_L^{13/7}$. For an airfoil, the same authors estimate that WMLES needs about one tenth of the points of a wall-resolved LES at a chord Reynolds number of $10^7$, and less than 2\% at $10^8$.
+
+The inner part can be modelled in two ways. In hybrid LES/RANS methods the RANS equations are solved near the wall and the LES equations farther from it. In the second type, used in this thesis, the LES equations are solved down to the wall, but the wall shear stress is provided by a wall model~\cite{larsson2016}. The model is needed because the cells are too large to compute the velocity gradient at the wall, which appears in Eq.~\eqref{eq:turb_tauw}. The principle is shown in Figure~\ref{fig:turb_wmles}. At each point of the wall and at each instant, the model receives from the LES the velocity and the temperature at a distance $h_{wm}$ from the wall. It returns the wall shear stress $\tau_w$ and the wall heat flux $q_w$, which the LES uses as boundary conditions~\cite{larsson2016}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figure/fig_wmles_schema.pdf}
+  \caption{Principle of wall-modelled LES. (a) Boundary layer with the grid of the LES, whose cells are proportional to $\delta$. (b) Enlargement of the inner part, where the wall model is solved on its own grid, refined towards the wall. The sketch is only illustrative and does not reproduce the grid used in this thesis.}
+  \label{fig:turb_wmles}
+\end{figure}
+
+\subsection{The equilibrium wall model}
+\label{sec:turb_wm}
+
+The wall model adopted here is the equilibrium model, the most common of this type~\cite{larsson2016}. The flow between the wall and $h_{wm}$ is treated as a thin layer parallel to the wall, in which convection and pressure gradient are assumed to balance each other. The equations of momentum and energy then contain only derivatives in the direction normal to the wall, $y$~\cite{larsson2016}:
+\begin{align}
+  \frac{\mathrm{d}}{\mathrm{d} y} \left[ (\mu + \mu_{t,wm}) \frac{\mathrm{d} u}{\mathrm{d} y} \right] &= 0,
+  \label{eq:turb_wm_momentum} \\
+  \frac{\mathrm{d}}{\mathrm{d} y} \left[ (\mu + \mu_{t,wm}) \, u \frac{\mathrm{d} u}{\mathrm{d} y} + c_p \left( \frac{\mu}{Pr} + \frac{\mu_{t,wm}}{Pr_t} \right) \frac{\mathrm{d} T}{\mathrm{d} y} \right] &= 0,
+  \label{eq:turb_wm_energy}
+\end{align}
+where $u$ is the velocity parallel to the wall, $Pr$ the Prandtl number of the air and $\mu_{t,wm}$ an eddy viscosity that represents the eddies of the inner part. The first equation states that the shear stress, sum of the viscous and the turbulent one, does not change with the distance from the wall and is therefore equal to $\tau_w$ everywhere. The second states that the heat flux changes only because of the work done by this stress.
+
+The eddy viscosity is given by a mixing-length model~\cite{larsson2016},
+\begin{equation}
+  \mu_{t,wm} = \kappa \rho \sqrt{\frac{\tau_w}{\rho}} \; y \left[ 1 - \exp \left( - \frac{y^+}{A^+} \right) \right]^2,
+  \label{eq:turb_wm_viscosity}
+\end{equation}
+with $\kappa = 0.41$, $A^+ = 17$ and $Pr_t = 0.9$. As in the RANS models, it is built from a velocity and a length, but no transport equation is needed: the velocity $\sqrt{\tau_w/\rho}$ comes from the wall shear stress, and the length $\kappa y$ is proportional to the distance from the wall. The term in square brackets reduces the eddy viscosity very close to the wall, where the turbulent fluctuations are damped.
+
+If the density is constant, the solution of these equations is the law of the wall of Section~\ref{sec:turb_bl}, linear for $y^+ < 5$ and logarithmic for $y^+ > 30$~\cite{larsson2016}. The model therefore assumes the shape of the velocity profile and has to find the value of $\tau_w$ for which this profile, which starts from zero at the wall, reaches at $h_{wm}$ the velocity computed by the LES. The temperature at $h_{wm}$ is also taken from the LES, while at the wall the heat flux is zero, because the walls are adiabatic. Since the eddy viscosity depends on $\tau_w$, the solution is found iteratively. The direction of the stress is that of the velocity parallel to the wall at $h_{wm}$.
+
+\subsection{Matching height}
+\label{sec:turb_wm_height}
+
+The distance $h_{wm}$, called the matching height, is chosen by the user and has to satisfy two conditions. The first is that it lies in the inner part of the boundary layer, where the model is valid; Larsson et al.~\cite{larsson2016} indicate $0.2\,\delta$ as the ideal value. The second is that the LES is accurate at that distance, because an error in the velocity given to the model becomes an error in $\tau_w$.
+
+The simplest choice would be to take the velocity from the first cell above the wall, but there the LES is not accurate. Near the wall the size of the eddies is proportional to the distance from it, so in the first cell they are about as large as the cell itself and cannot be represented, however fine the grid is. This leads to an error in the velocity profile and in $\tau_w$ known as the log-layer mismatch. To avoid it, $h_{wm}$ is fixed independently of the grid and some cells are placed below it. In the studies reviewed by Larsson et al.~\cite{larsson2016}, the results no longer change when the height of the cells is less than about one third of $h_{wm}$.
+
+In the simulations of this thesis the matching height is prescribed as a distance from the wall, and velocity and temperature are interpolated between the two cells on either side of it. Where the cells are too large, the centre of the second cell is used instead. Below $h_{wm}$ the LES equations are still solved, with the WALE model, but their solution is not used by the wall model.
+
+\subsection{Application to the present flow}
+\label{sec:turb_wm_application}
+
+The assumptions of the wall model have to be compared with the flow studied in this thesis, the buffet of the CRM at a chord Reynolds number of $1.5 \times 10^{6}$. Three aspects are important: transition, separation and the Reynolds number.
+
+The wall model assumes that the boundary layer is turbulent. In a laminar one it gives a wall shear stress that is too high, so that WMLES cannot predict by itself where transition occurs~\cite{larsson2016}. In the present simulations transition is triggered at a prescribed position by a force applied near the wall, and upstream of it the wall model gives the laminar values.
+
+The model also assumes equilibrium, whereas a boundary layer that meets a shock wave slows down rapidly and can separate. However, this assumption concerns only the inner part, which is expected to adapt quickly to the changes of the flow above it, while the remaining 80\% of the boundary layer is computed by the LES~\cite{larsson2016}. Tamaki and Kawai~\cite{tamaki2024} report that WMLES has given accurate results for separation caused by shock waves, including the buffet of a two-dimensional wing, and they also used an equilibrium model for the buffet of the CRM. The treatment of the separated region itself is less established and is still a subject of research~\cite{larsson2016}.
+
+The last aspect is the Reynolds number. The advantage of WMLES comes from the difference in size between the eddies of the inner and of the outer part, which grows with $Re_\tau$. For this reason Larsson et al.~\cite{larsson2016} recommend it for high Reynolds numbers: they estimate that, when $Re_\tau$ is below about 600, it still needs at least half of the points of a wall-resolved LES. In this thesis the Reynolds number is set by the experiment of Koike et al.~\cite{koike2016}, which provides the unsteady measurements for the comparison, and on the upper surface of the wing, ahead of the shock, $Re_\tau$ is estimated to be below this value. The simulations are therefore outside the range in which WMLES is most advantageous.
+
+A wall-resolved LES would still be considerably more expensive on the unstructured grids used here. Their cells are approximately cubic, so near the wall they would have to be refined in all three directions, and not mainly in height as in the grids considered in that estimate. The wall model can also be applied when $h_{wm}$ lies close to the wall in wall units, because its equations are solved down to the wall~\cite{larsson2016}. At a low Reynolds number, however, the inner and the outer part are less clearly separated, and the accuracy of the approach cannot be taken for granted. It has to be judged from the comparison with the measurements.
