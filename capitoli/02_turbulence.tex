@@ -192,7 +192,7 @@ What remains to be determined is the eddy viscosity. From its dimensions, $\nu_t
 \subsection{The Spalart--Allmaras model}
 \label{sec:turb_sa}
 
-The Spalart--Allmaras model was developed for aerodynamic flows and obtains the eddy viscosity from a single transport equation~\cite{spalart1994}. This equation is not derived from the Navier--Stokes equations: it was built term by term on empirical and dimensional arguments, and calibrated on mixing layers, wakes and flat-plate boundary layers~\cite{spalart1994}.
+The Spalart--Allmaras model was developed for aerodynamic flows and obtains the eddy viscosity from a single transport equation. This equation is not derived from the Navier--Stokes equations: it was built term by term on empirical and dimensional arguments, and calibrated on mixing layers, wakes and flat-plate boundary layers~\cite{spalart1994}.
 
 The transported variable is a modified viscosity $\tilde{\nu}$, where the tilde belongs to the original notation and does not denote an average. It is related to the eddy viscosity by~\cite{spalart1994}
 \begin{equation*}
@@ -200,9 +200,9 @@ The transported variable is a modified viscosity $\tilde{\nu}$, where the tilde 
   f_{v1} = \frac{\chi^3}{\chi^3 + c_{v1}^3}, \qquad
   \chi = \frac{\tilde{\nu}}{\nu},
 \end{equation*}
-where $c_{v1}$ is a constant. Away from the wall $\tilde{\nu}$ is much larger than $\nu$ and practically coincides with $\nu_t$, while close to the wall the function $f_{v1}$ makes $\nu_t$ smaller. The reason for this choice is numerical: near the wall $\tilde{\nu}$ varies linearly with the distance, and is therefore easy to resolve on the grid~\cite{spalart1994}.
+where $c_{v1}$ is a constant. In most of the boundary layer $\tilde{\nu}$ is much larger than $\nu$ and practically coincides with $\nu_t$, while very close to the wall the function $f_{v1}$ reduces $\nu_t$. This choice simplifies the numerical solution, because near the wall $\tilde{\nu}$ varies linearly with the distance~\cite{spalart1994}.
 
-Without the terms that control the transition from laminar to turbulent flow, which are not needed when the boundary layers are treated as fully turbulent, the transport equation is~\cite{spalart1994}
+The original model also includes terms that control the transition from laminar to turbulent flow, which are not needed when the boundary layers are treated as fully turbulent. Without them, the transport equation is~\cite{spalart1994}
 \begin{equation}
   \begin{split}
   \frac{\partial \tilde{\nu}}{\partial t} + \widetilde{u}_j \frac{\partial \tilde{\nu}}{\partial x_j} = {} & c_{b1} \tilde{S} \tilde{\nu} - c_{w1} f_w \left( \frac{\tilde{\nu}}{d} \right)^2 \\
@@ -210,6 +210,35 @@ Without the terms that control the transition from laminar to turbulent flow, wh
   \end{split}
   \label{eq:turb_sa}
 \end{equation}
-where $d$ is the distance from the nearest wall. The first term on the right-hand side is the production. It depends on $\tilde{S}$, which is based on the vorticity of the mean flow, so that the eddy viscosity grows where the velocity gradients are strong, as in a boundary layer. The second is the destruction, which represents the limiting effect of the wall on the eddies and becomes negligible far from it. The terms in square brackets describe the diffusion. At the wall $\tilde{\nu} = 0$. The model was built so that the law of the wall is one of its solutions; the expressions of $\tilde{S}$ and $f_w$ and the values of the constants are given in the original paper~\cite{spalart1994}.
+where $d$ is the distance from the nearest wall. The terms on the right-hand side are, in order, the production, the destruction and the diffusion. The production depends on $\tilde{S}$, which is based on the vorticity of the mean flow, so that eddy viscosity is generated in boundary layers and wakes, where vorticity is present. The destruction represents the limiting effect of the wall on the eddies and becomes negligible far from it. At the wall $\tilde{\nu} = 0$. The model was built so that the law of the wall is one of its solutions, and it is applied in the same form to compressible flows. The expressions of $\tilde{S}$ and $f_w$ and the values of the constants are given in the original paper~\cite{spalart1994}.
 
 The model does not provide $k$, so the last term of Eq.~\eqref{eq:turb_boussinesq} is neglected~\cite{spalart1994}. Its results are satisfactory for many engineering applications, in particular for airfoils and wings, but less consistent in separated flows~\cite{wilcox2006}. In this thesis it is used to assess the influence of the turbulence model in Section~\ref{sec:val_turb} and to compare the two solvers in Section~\ref{sec:val_streams}.
+
+\subsection{The \texorpdfstring{$k$--$\omega$}{k-omega} SST model}
+\label{sec:turb_sst}
+
+The $k$--$\omega$ models solve one transport equation for the turbulent kinetic energy $k$ and one for the specific dissipation rate $\omega$, which measures how fast this energy is dissipated and has the dimensions of the inverse of a time. The velocity and the length that define the eddy viscosity are then proportional to $\sqrt{k}$ and $\sqrt{k}/\omega$, so that $\nu_t = k/\omega$~\cite{wilcox2006}.
+
+The $k$--$\omega$ model of Wilcox is accurate near the wall, where it needs no additional corrections, but its results depend strongly on the value of $\omega$ assigned outside the boundary layer, which is largely arbitrary. The $k$--$\varepsilon$ model, which uses the dissipation rate $\varepsilon$ in place of $\omega$, does not have this problem but is less accurate near the wall. The shear-stress transport (SST) model of Menter combines the two: it uses the first near the wall and the second, rewritten in terms of $\omega$, in the outer part of the boundary layer and outside it~\cite{menter1994,pope2000}.
+
+In conservative form, the equations of the model are~\cite{menter1994}
+\begin{align}
+  \frac{\partial (\overline{\rho} k)}{\partial t} + \frac{\partial (\overline{\rho}\, \widetilde{u}_j k)}{\partial x_j} = {} & \tau_{ij} \frac{\partial \widetilde{u}_i}{\partial x_j} - \beta^* \overline{\rho} \omega k + \frac{\partial}{\partial x_j} \left[ (\mu + \sigma_k \mu_t) \frac{\partial k}{\partial x_j} \right],
+  \label{eq:turb_sst_k} \\
+  \begin{split}
+  \frac{\partial (\overline{\rho} \omega)}{\partial t} + \frac{\partial (\overline{\rho}\, \widetilde{u}_j \omega)}{\partial x_j} = {} & \frac{\gamma}{\nu_t} \tau_{ij} \frac{\partial \widetilde{u}_i}{\partial x_j} - \beta \overline{\rho} \omega^2 + \frac{\partial}{\partial x_j} \left[ (\mu + \sigma_\omega \mu_t) \frac{\partial \omega}{\partial x_j} \right] \\
+  & + 2 (1 - F_1) \frac{\overline{\rho} \sigma_{\omega 2}}{\omega} \frac{\partial k}{\partial x_j} \frac{\partial \omega}{\partial x_j}.
+  \end{split}
+  \label{eq:turb_sst_omega}
+\end{align}
+As in the Spalart--Allmaras model, the first three terms on the right-hand side of both equations are the production, the destruction and the diffusion. The last term of Eq.~\eqref{eq:turb_sst_omega} appears when the $k$--$\varepsilon$ model is rewritten in terms of $\omega$, and is multiplied by $1 - F_1$. The function $F_1$ is equal to one near the wall, where the term vanishes and the equations are those of the $k$--$\omega$ model. It tends to zero towards the edge of the boundary layer, where the term is fully active and the equations become those of the $k$--$\varepsilon$ model. The constants $\sigma_k$, $\sigma_\omega$, $\beta$ and $\gamma$ have different values in the two models and are blended with the same function, so that the transition is gradual; $\sigma_{\omega 2}$ is the value of $\sigma_\omega$ in the $k$--$\varepsilon$ model.
+
+Menter also modified the definition of the eddy viscosity. When the pressure increases along the flow, the relation $\nu_t = k/\omega$ overestimates the turbulent shear stress, and the separation of the boundary layer is underestimated. To avoid this, the model uses the observation, due to Bradshaw, that in a boundary layer the shear stress is proportional to $k$, and limits the eddy viscosity as~\cite{menter1994}
+\begin{equation*}
+  \nu_t = \frac{a_1 k}{\max (a_1 \omega, \, \Omega F_2)},
+\end{equation*}
+where $a_1$ is a constant, $\Omega$ is the magnitude of the vorticity and $F_2$ is a function equal to one in boundary layers and zero in free shear flows. Where $\Omega$ is large, the shear stress is limited to $\overline{\rho} a_1 k$; elsewhere the relation $\nu_t = k/\omega$ is recovered. The functions $F_1$ and $F_2$ and the constants are given in the original paper~\cite{menter1994}.
+
+This limiter improves the prediction of separation, also when it is caused by a shock wave at transonic speeds~\cite{menter1994,wilcox2006}. In this thesis the model is used for most of the RANS simulations of Chapter~\ref{ch:rans_validation}.
+
+These improvements do not remove the main limit of the RANS approach, in which the effect of all the turbulent eddies is modelled. The results are reasonably accurate when the boundary layers are largely attached, as in cruise, but separated flows remain difficult to predict~\cite{goc2021,slotnick2014}. For the buffet condition, in which the boundary layer separates behind the shock wave, this thesis therefore uses large-eddy simulation, which computes the largest eddies directly.

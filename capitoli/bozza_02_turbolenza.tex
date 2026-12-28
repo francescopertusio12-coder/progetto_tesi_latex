@@ -102,7 +102,8 @@
 % PARAGRAFO 4: nu_t = velocita' x lunghezza: pope2000 p. 358, eq. (10.3); wilcox2006 p. 108, eq. (4.2).
 %   modelli a una e due equazioni: wilcox2006 p. 107. Ruolo di k e omega (p. 122, eq. (4.31)) da spiegare nella 2.5.4.
 
-% === 2.5.3 THE SPALART-ALLMARAS MODEL (inserita il 27 dicembre) ===
+% === 2.5.3 THE SPALART-ALLMARAS MODEL (inserita il 27 dicembre, rivista la sera dello stesso giorno) ===
+% Revisione: nu_tilde coincide con nu_t solo dentro lo strato limite (p. 12: al bordo chi e' di ordine 1); produzione legata alla vorticita' (p. 8); stessa forma per flussi comprimibili (p. 21).
 % Voce .bib: volume = {1} perche' lo stile non stampa il campo number da solo (la rivista indica "1994, n. 1").
 % PARAGRAFO 1: costruzione con argomenti empirici e dimensionali, calibrazione su mixing layer, scie e lastra piana: spalart1994, sommario p. 5 e p. 7.
 % PARAGRAFO 2: nu_t = nu_tilde f_v1: spalart1994 p. 12, eq. (7), e p. 20, eq. (A1). nu_tilde lineare vicino a parete e facile da risolvere: p. 12.
@@ -111,3 +112,16 @@
 %   nu_tilde = 0 a parete e costanti: pp. 20-21 (refuso in c_w1 a p. 21: manca il quadrato su kappa, giusto a p. 10).
 % PARAGRAFO 4: sforzi senza il termine con k: spalart1994 p. 7 e p. 20. Uso diretto in flusso comprimibile: p. 21.
 %   risultati buoni su ali e profili, meno regolari nei flussi separati: wilcox2006 pp. 120-122.
+
+% === 2.5.4 THE K-OMEGA SST MODEL (inserita il 27 dicembre) ===
+% PARAGRAFO 1: k e omega, nu_t ~ k/omega, lunghezza ~ k^(1/2)/omega: wilcox2006 p. 122, eq. (4.31); nu_t = k/omega anche menter1994 p. 1603, eq. (A6).
+% PARAGRAFO 2: menter1994 p. 1598 (niente funzioni di smorzamento a parete, k-omega preferito nel sottostrato), p. 1599 (sensibilita' a omega esterno, "quite arbitrary";
+%   k-epsilon senza questo difetto ma meno accurato nella zona logaritmica con gradiente avverso; combinazione dei due). Conferma indipendente: pope2000 p. 384.
+% PARAGRAFO 3: equazioni menter1994 p. 1603, eq. (A1)-(A3); F_1 p. 1604, eq. (A8)-(A10). Menter usa la derivata lagrangiana D(rho k)/Dt: qui forma conservativa,
+%   come in wilcox2006 p. 255, eq. (5.74)-(5.75), e nella pagina SST della NASA TMR (tmbwg.github.io/turbmodels/sst.html).
+%   Verifica numerica: con le costanti dell'appendice le equazioni ammettono la legge logaritmica; il termine aggiuntivo viene dalla trasformazione di k-epsilon.
+% PARAGRAFO 4: menter1994 p. 1600, eq. (9)-(12) (Bradshaw, sforzo sovrastimato), e p. 1604, eq. (A14); separazione sottostimata pp. 1598 e 1601-1602.
+%   Nota: la versione del 2003 e Fluent usano la velocita' di deformazione al posto della vorticita' (scelta di non parlarne nel testo).
+% PARAGRAFO 5: menter1994 p. 1603 (bump transonico, M 0.925); wilcox2006 p. 280 e pp. 282-284 (NACA 0012 a M 0.8, bump a M 0.875).
+%   Critica da sapere: per wilcox2006 (pp. 282-284) il limitatore di Menter e' ottimo in transonico ma troppo forte oltre M 2.
+% PARAGRAFO 6: goc2021 p. E14-2; slotnick2014 p. 12. URANS e buffet gia' nella 1.2.
