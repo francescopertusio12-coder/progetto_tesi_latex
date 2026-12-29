@@ -1,1 +1,84 @@
-\chapter{Discussion of Results}
+\chapter{Wall-Modelled LES of Transonic Buffet}
+\label{ch:wmles}
+
+% La sezione "Introduction" di questo capitolo si scrive per ultima e va qui.
+
+\section{Test case and reference data}
+\label{sec:wmles_case}
+
+\subsection{Geometry and flow conditions}
+\label{sec:wmles_conditions}
+
+The simulations presented in this chapter reproduce the flow conditions of the wind-tunnel experiment of Koike et al.~\cite{koike2016}, introduced in Section~\ref{sec:intro_buffet}. The configuration is the CRM with wing, body and horizontal tail (WBT0), at $M_\infty = 0.85$, $Re = 1.515\times10^{6}$ based on $c_\mathrm{ref}$ and $\alpha = \SI{4.84}{\degree}$. At this Reynolds number buffet begins between \SI{3}{\degree} and \SI{4}{\degree}~\cite{tamaki2024}, so the condition considered here is beyond its onset. The shock on the upper surface of the wing separates the boundary layer and oscillates along the chord, with an amplitude that is still small compared with that found at higher incidence, while pressure disturbances travel towards the wing tip~\cite{koike2016,tamaki2024}.
+% Koike pp. 2, 6 (WBT0, M, Re), p. 9 (separazione oltre 3 gradi), p. 12 (tre regimi), p. 20 (4.84 gradi, propagazione). Tamaki p. 2491 (inizio fra 3 e 4 gradi), p. 2493 (separazione per l'urto, caso B).
+
+The geometry is that of the wind-tunnel model, an 80\% copy of the model tested by NASA, with $c_\mathrm{ref} = \SI{0.1513}{m}$ and a span of \SI{1.269}{m}, about 2.2\% of the full-scale aircraft~\cite{koike2016}. The RANS computations of Chapter~\ref{ch:rans_validation} were made with the undeformed wing. Here, instead, the wing of the CAD model has the deformation measured in the experiment at this incidence~\cite{koike2016}: the tip is displaced upwards by about $0.054\,c_\mathrm{ref}$ and the outer wing is twisted nose-down by up to about \SI{0.77}{\degree}~\cite{koike2016,tamaki2024}. At cruise the missing deformation was one of the sources of the differences from the measurements; in buffet conditions it becomes essential to include it. In RANS computations of the wing--body configuration, Keye et al.~\cite{keye2013} found that, because of the lower local incidence of the outer wing, the shock-induced separation starts at a higher angle of attack and covers a smaller part of the span than on the undeformed wing. Since buffet originates from the interaction between the shock and the separated flow, a simulation with the undeformed wing at the same angle of attack would represent a different buffet condition from that of the experiment.
+% Koike p. 2 (80%), p. 3 Table 1 (corda, apertura; 0.15131/7.005 = 2.16%), p. 5 Fig. 3 (deformazione misurata a 4.83 gradi; torsione massima circa 0.77 gradi, letta dalla figura). Tamaki p. 2491 (0.054 c_ref, 0.77 gradi). Keye pp. 13-14 (separazione piu' tardi e su un tratto minore dell'ala esterna).
+
+Since the geometry has the same size as the wind-tunnel model, the free-stream conditions are those of the test. The experiment was made at a total pressure of \SI{80}{kPa} and a total temperature of \SI{323}{K}~\cite{koike2016}. The static values listed in Table~\ref{tab:wmles_conditions} follow from the isentropic relations at $M_\infty = 0.85$, and the resulting Reynolds number is that of the experiment. The table also gives the convective time $c_\mathrm{ref}/U_\infty$, the time taken by the free stream to travel one mean aerodynamic chord, which is used in the rest of the chapter to express the duration of the simulation.
+% Koike p. 6 e Table 4. Valori statici = singleideal_les.ini (T 282.22 K, p 49 881 Pa, U 286.15 m/s); Re ricalcolato 1.515e6.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Flow conditions and reference quantities of the WMLES.}
+  \label{tab:wmles_conditions}
+  \begin{tabular}{lc}
+    \hline
+    Quantity & Value \\
+    \hline
+    Mach number, $M_\infty$ & 0.85 \\
+    Angle of attack, $\alpha$ & \SI{4.84}{\degree} \\
+    Reynolds number, $Re$ (based on $c_\mathrm{ref}$) & $1.515\times10^{6}$ \\
+    Static pressure, $p_\infty$ & \SI{49.88}{kPa} \\
+    Static temperature, $T_\infty$ & \SI{282.2}{K} \\
+    Velocity, $U_\infty$ & \SI{286.2}{m/s} \\
+    Density, $\rho_\infty$ & \SI{0.616}{kg/m^3} \\
+    Dynamic viscosity, $\mu_\infty$ & \SI{1.76e-5}{kg/(m.s)} \\
+    Mean aerodynamic chord, $c_\mathrm{ref}$ & \SI{0.1513}{m} \\
+    Half-model reference area, $S_\mathrm{ref}/2$ & \SI{0.0895}{m^2} \\
+    Convective time, $c_\mathrm{ref}/U_\infty$ & \SI{0.529}{ms} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+As in Chapter~\ref{ch:rans_validation}, only half of the aircraft is simulated, with a symmetry condition on the vertical plane through the fuselage axis. The aircraft is in free air: the walls of the wind tunnel and the sting that supports the model from its upper side are not included in the computational domain. The incidence of \SI{4.84}{\degree} already accounts for the interference of the walls, for which the measurements were corrected~\cite{koike2016}. No correction for the support is mentioned, although its effect on the forces is not negligible~\cite{tamaki2024}, so this effect may still be present in the experimental data. The wing is rigid and keeps the deformed shape described above, so that possible vibrations of the model during the test are not reproduced.
+% Koike p. 2 (sostegno sul lato superiore), p. 6 (correzioni, comprese le pareti). Tamaki p. 2494 (effetto del supporto sulle forze nella galleria JAXA). 4.84 e' il valore della colonna "Corrected data" del file JAXA (Run 4912, caso 31: 4.8366 gradi).
+
+\subsection{The experiment of Koike et al.}
+\label{sec:wmles_experiment}
+
+Koike et al.~\cite{koike2016} carried out the experiment in the transonic wind tunnel of JAXA, whose test section measures \SI{2}{m} by \SI{2}{m} and has porous walls, to provide data for the validation of unsteady simulations. The pressure was measured along two chordwise lines on the wing, at $\eta \approx 0.50$ and $\eta \approx 0.60$ (Figure~\ref{fig:wmles_sensors}). On each line, twelve pressure ports give the mean pressure from the leading edge to $x/c = 0.95$, while twelve unsteady sensors record the fluctuations on the upper surface. Nine of these sensors are closely spaced around the shock. Their signals were sampled at \SI{50}{kHz} for \SI{10}{s}.
+% Koike p. 1-2 (scopo), p. 7 (galleria, pareti porose), p. 2 e p. 4 Table 2 (file, 12 prese, 12 sensori), p. 6 (50 kHz, 500 000 campioni = 10 s).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_jaxa_sensors}
+  \caption{Reference experiment. (a) Top view of the half model, with the two measurement stations and the line of the trip dots. (b) Chordwise positions of the steady pressure ports and of the unsteady sensors, from~\cite{koike2016}; the dashed line marks the trip dots.}
+  \label{fig:wmles_sensors}
+\end{figure}
+
+The boundary layer on the wing was made turbulent by trip dots about \SI{0.1}{mm} high, glued at $x/c = 0.1$. At high incidence the flow proved to be sensitive to them. When the test was repeated with a new set of dots of the same specification, the aerodynamic coefficients above about \SI{3}{\degree} differed from those of the reference run more than in any other repetition. The authors concluded that, at high incidence, even small differences between the dots can change the flow considerably.
+% Koike p. 2 (x/c = 0.1), p. 5 Table 3 (altezza 0.089-0.114 mm), p. 6 nota *2 (dischetti sostituiti), p. 9 (Run 4917).
+
+From the amplitude and the spectra of the pressure fluctuations, the authors identify three regimes. Below about \SI{3}{\degree} the fluctuations are small and the flow is not separated. Between about \SI{3}{\degree} and \SI{5.5}{\degree} the shock oscillates along the chord with a small amplitude, and the spectra show a broad bump centred at about \SI{700}{Hz}. Above \SI{5.5}{\degree} the amplitude becomes large, the fluctuations at low frequency grow and the bump disappears from the spectra. The condition simulated here, \SI{4.84}{\degree}, belongs to the second regime. The fluctuations at the frequency of the bump are dominant, and they travel from the root towards the tip of the wing at about \SI{100}{m/s}, that is, $0.35\,U_\infty$.
+% Koike pp. 12, 14, 24 (regimi), p. 20 (4.84 gradi: regime 2, periodo 1.4 ms, 100 m/s dalla fase, 110 m/s dal ritardo), p. 24 (100 m/s). 0.35 U_inf: Tamaki p. 2501 e 100/286.2.
+
+Two points have to be considered when these data are compared with the simulations. The first is the definition of the Strouhal number. Koike et al. use the local chord, which gives $St \approx 0.3$ for the bump, the value quoted in Section~\ref{sec:intro_buffet}. In this chapter it is defined as $St = f c_\mathrm{ref}/U_\infty$, as in~\cite{tamaki2024}, and the same frequency of \SI{700}{Hz} corresponds to $St \approx 0.37$. The second is the noise of the wind tunnel. The measured spectra contain a peak at about \SI{7.5}{kHz}, or $St \approx 4$, which is caused by the porous walls and cannot appear in the simulations~\cite{koike2016,tamaki2024}.
+% Koike p. 14 (corda locale, St circa 0.3), p. 7 (7.5 kHz). Tamaki p. 2489 (St con c_ref), p. 2502 (rumore a St circa 4). Calcolo: 700 x 0.1513/286.2 = 0.370; 7500 x 0.1513/286.2 = 3.97.
+
+The experimental data used in this chapter are those of run 4912, the reference run at this Reynolds number, at $\alpha = \SI{4.84}{\degree}$. The force coefficients, the mean pressures and the signals of the unsteady sensors are taken from the database made available by JAXA for the eighth AIAA Drag Prediction Workshop~\cite{jaxa2024}.
+% Koike p. 6 (Run 4912 di riferimento). Pagina DPW-8 "Test Cases", Test Case 2, che rimanda a cfdws.chofu.jaxa.jp/apc/dpw/upc.html.
+
+\subsection{The WMLES of Tamaki and Kawai}
+\label{sec:wmles_tk}
+
+Tamaki and Kawai~\cite{tamaki2024} simulated the same experiment with WMLES, using a solver based on hierarchical Cartesian grids and an equilibrium wall model. Their study covers one condition near cruise and two beyond the onset of buffet. The case considered here is the one they call case B, at $M_\infty = 0.85$, $Re = 1.52\times10^{6}$ and $\alpha = \SI{4.87}{\degree}$. The difference of \SI{0.03}{\degree} from the present incidence is small: according to the measured curves~\cite{jaxa2024}, it corresponds to less than 0.003 in $C_L$ and to about 6 counts in $C_D$. As in the present work, half of the aircraft is simulated in free air, and the wing has the deformation measured in the experiment.
+% Tamaki p. 2490 (griglie cartesiane gerarchiche, modello di parete di equilibrio), p. 2491 (casi A, B, C; semimodello, simmetria, campo lontano; deformazione), p. 2492 Table 1.
+% Delta CL e CD: pendenze 0.0766 e 0.0176 per grado fra 4.73 e 4.94 gradi (JAXA, Run 4912, casi 30-32), da 4.8366 a 4.87 gradi: 0.0026 e 5.9 counts.
+
+Case B was computed on two grids, of 2.2 and 9.4 billion cells. The smallest cells correspond to about \SI{0.14}{mm} and \SI{0.07}{mm} at the scale of the wind-tunnel model. The boundary layer is tripped by a row of small hemispheres placed at 10\% of the chord, like the dots of the experiment, but on the finer grid they are three to four times as high. The statistics are collected over 30.8 convective times, after the lift coefficient has reached a quasi-steady state. In the rest of the chapter the comparison is made with the results on the finer grid. The values that are not given in the text of the article are read from its figures, and are therefore approximate.
+% Tamaki p. 2493 Table 2 (celle 2 197 417 395 e 9 355 463 412; 0.25 e 0.125 in a scala reale, x 25.4 x 0.0216 = 0.137 e 0.069 mm), p. 2492 (semisfere: raggio 5 dx = 0.625 in; dischetti 0.162-0.208 in; medie su 30.8 c/u).
+
+The agreement of case B with the experiment is not uniform. The lift coefficient is predicted well, and the drag coefficient reasonably well on the finer grid. The shock, instead, lies downstream of the measured position and is not yet independent of the grid. On the finer grid it is found at $x/c \approx 0.50$ at $\eta = 0.50$ and at $x/c \approx 0.42$ at $\eta = 0.60$, against 0.34 and 0.32 in the experiment. According to the authors, case B is close to the onset of shock-induced separation and may therefore be more sensitive to the upstream boundary layer; the absence of the walls and of the support of the wind tunnel may also play a part. As for the unsteady flow, the pressure disturbances travel towards the wing tip at speeds between 0.17 and $0.36\,U_\infty$, against $0.35\,U_\infty$ in the experiment. The bump in the spectra does not appear at $\eta = 0.60$, where it was measured, but at a slightly different station, $\eta = 0.64$.
+% Tamaki p. 2495 (CL e CD), p. 2499 (urto a valle, non convergente in griglia; strato limite a monte; pareti, supporto e trip), p. 2501 (velocita'), p. 2502 (gobba).
+% Urto a meta' della caduta di Cp: Tamaki letto dalla Fig. 17 (0.497 e 0.420; griglia rada 0.515 e 0.466); galleria dai Cp medi dei Kulite JAXA (0.340 e 0.314-0.322).
