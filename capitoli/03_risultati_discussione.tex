@@ -82,3 +82,110 @@ Case B was computed on two grids, of 2.2 and 9.4 billion cells. The smallest cel
 The agreement of case B with the experiment is not uniform. The lift coefficient is predicted well, and the drag coefficient reasonably well on the finer grid. The shock, instead, lies downstream of the measured position and is not yet independent of the grid. On the finer grid it is found at $x/c \approx 0.50$ at $\eta = 0.50$ and at $x/c \approx 0.42$ at $\eta = 0.60$, against 0.34 and 0.32 in the experiment. According to the authors, case B is close to the onset of shock-induced separation and may therefore be more sensitive to the upstream boundary layer; the absence of the walls and of the support of the wind tunnel may also play a part. As for the unsteady flow, the pressure disturbances travel towards the wing tip at speeds between 0.17 and $0.36\,U_\infty$, against $0.35\,U_\infty$ in the experiment. The bump in the spectra does not appear at $\eta = 0.60$, where it was measured, but at a slightly different station, $\eta = 0.64$.
 % Tamaki p. 2495 (CL e CD), p. 2499 (urto a valle, non convergente in griglia; strato limite a monte; pareti, supporto e trip), p. 2501 (velocita'), p. 2502 (gobba).
 % Urto a meta' della caduta di Cp: Tamaki letto dalla Fig. 17 (0.497 e 0.420; griglia rada 0.515 e 0.466); galleria dai Cp medi dei Kulite JAXA (0.340 e 0.314-0.322).
+
+\section{Computational grid}
+\label{sec:wmles_grid}
+
+The grid used for the results was reached in three steps. Each grid was tested with a simulation, whose results were compared with the experiment and with the WMLES of Tamaki and Kawai to find what had to be improved, and the next grid was then built to correct the problem observed. The first change concerned the boundary layer on the wing and the second the shock. Since the three grids were generated with the same method, this method is described first, and each grid is then presented together with the reasons for the changes.
+
+\subsection{Grid generation}
+\label{sec:wmles_grid_gen}
+
+All the grids were generated with snappyHexMesh, the mesh generator of OpenFOAM. The domain is first filled with cubic cells with a side of \SI{409.6}{mm}, which form level 0 of the grid. Where a finer resolution is needed, each cell is divided into eight equal cubes, so that its side is halved. The new cells belong to level 1 and can be divided again in the same way. A cell of level $L$ therefore has a side of $409.6/2^{L}$~mm. The finest level used here is 13, which corresponds to \SI{0.05}{mm}. The level is prescribed region by region: for each part of the surface, it is assigned to the cells at the wall and kept up to a given distance from it. Farther away the level decreases by one at a time, with about four cells between one change and the next, so that the size of the cells varies gradually. The cubic cells do not follow the shape of the aircraft, so its surface passes through some of them. The cells that lie mostly inside the aircraft are removed, and what remains is a stepped boundary made of whole cells. The vertices on this boundary are then moved onto the surface. The cells next to the wall are therefore deformed, while away from it they remain cubic (Figure~\ref{fig:wmles_grid_le}b). There are no layers of prismatic cells like those of the RANS grids of Chapter~\ref{ch:rans_validation}, because the flow closest to the wall is not resolved and its effect is provided by the wall model (Section~\ref{sec:turb_wmles}). The outer boundaries are between about 42 and 64 mean aerodynamic chords away from the aircraft, the largest distance being downstream.
+% OpenFOAM v2412 (make_case.py, mesh_prod2.pbs, mesh_prod3_pc.sh). Cella di fondo 0.4096 m, 27 047 celle, stesso dominio per le tre griglie (log.blockMesh). nCellsBetweenLevels 4 (snappyHexMeshDict).
+% Celle a parete: castellatedMesh, snap true, addLayers false. Rimozione (celle tenute se circa meta' o piu' del volume e' nel fluido) e spostamento dei vertici: guida di OpenFOAM, sezioni 5.4.4 e 5.4.7 (letta la v9 di cfd.direct).
+% Distanze dal CAD (JAXA_cad_deformato_alfa_484.stp): monte 43.7, valle 63.6, lato 41.8, sotto 49.1, sopra 50.2 corde medie.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_wmles_grid_le}
+  \caption{Cells of the final grid (Grid~3 in Section~\ref{sec:wmles_grid_dev}) around the leading edge of the wing, in the streamwise section at $\eta = 0.50$. (a) The darkest bands along the wall are formed by the cells of \SI{0.05}{mm}. (b) Enlargement of the area marked in (a).}
+  \label{fig:wmles_grid_le}
+\end{figure}
+% Celle vere del solutore: taglio cut_s2_R144.npz (cut_slices.py) sul piano y = 0.3186 m, script claude/script_figure/plot_wmles_grid.py.
+
+Near the wall the size of the cells is chosen from the thickness of the boundary layer, $\delta$, as explained in Section~\ref{sec:turb_wmles}. On the wing the aim was to have about 10 cells across it, and slightly fewer on the fuselage and on the tail. The thickness is not known before the simulation, so it was estimated with the empirical formula for a turbulent flat plate, $\delta = 0.37\,x\,Re_x^{-1/5}$~\cite{larsson2016}, where $x$ is the distance from the point at which the boundary layer is assumed to become turbulent and $Re_x$ the Reynolds number based on it.
+
+For the first grid the boundary layer was assumed to be turbulent from the leading edge. At $\eta = 0.50$ and $x/c = 0.3$, for example, this gives a thickness of about \SI{1.1}{mm}, and therefore cells of \SI{0.1}{mm} at the wall. On the front part of the upper surface of the wing, where the boundary layer is thinnest, the cells were refined further, down to \SI{0.05}{mm}. This assumption overestimates the thickness, because the boundary layer is laminar at the leading edge and becomes turbulent only behind the trip. For the second and third grids the thickness on the upper surface was therefore estimated again, with the boundary layer turbulent from $x/c = 0.1$, where it is tripped in the experiment. At $x/c = 0.3$ the estimate decreases to about \SI{0.8}{mm}, and between $x/c = 0.2$ and 0.5 it goes from about 0.5 to \SI{1.4}{mm}. Cells of \SI{0.1}{mm} or less were then used up to \SI{1.5}{mm} from the wall, so that they contain the whole estimated boundary layer.
+% Regola di make_case.py, uguale nelle tre griglie: delta/10 ala, delta/8 fusoliera, delta/6 coda, x dal bordo d'attacco, livello massimo 12, poi 13 imposto sulla parte anteriore del dorso.
+% Stima da x/c 0.1 (report_piano.tex, 14 ottobre): usata per le zone aggiunte sul dorso di Grid 2 e 3 (0.1 mm entro 1.5 mm fino a x/c 0.75). A x/c 0.3: 1.14 mm dal bordo d'attacco, 0.83 da 0.1; da 0.1 fra x/c 0.2 e 0.5: 0.47-1.44 mm.
+% Formula: Larsson 2016, figura a p. 3 del PDF (attribuita a Chapman 1979).
+
+\subsection{Development of the grid}
+\label{sec:wmles_grid_dev}
+
+The first grid (Grid~1) has 254.8 million cells. Figure~\ref{fig:wmles_grid_zones}a shows the size of the cells above the wing. The smallest ones cover the front quarter of the chord, while a region of \SI{0.4}{mm} cells extends up to \SI{12}{mm} above the rear part, to contain the shock. As in the experiment, the boundary layer was tripped at $x/c = 0.1$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_wmles_grid_zones}
+  \caption{Side of the cells above the upper surface of the wing at $\eta = 0.50$, on Grids~1 and 2. The distance from the wall is on a logarithmic scale, and the small steps between cells of different size have been smoothed. The black line is the computed thickness of the boundary layer. The vertical lines give the position of the shock in the experiment (dashed), in the WMLES of Tamaki and Kawai (dotted) and in the simulation on each grid (solid).}
+  \label{fig:wmles_grid_zones}
+\end{figure}
+% Misurata sui tagli delle griglie vere (cut_s2: R80 per Grid 1, R46 per Grid 2), script claude/script_figure/plot_wmles_grid.py. Urto: 0.34 galleria, 0.497 Tamaki (Fig. 17, griglia fine), 0.63 Grid 1, 0.59 Grid 2.
+
+The main problem of the simulation on this grid was the position of the shock, which was too far downstream compared with both references. At $\eta = 0.50$ it was at $x/c \approx 0.63$, against 0.34 in the experiment and 0.50 in the WMLES of Tamaki and Kawai, and at $\eta = 0.60$ it was at 0.64, against 0.32 and 0.42. The cause was sought in the boundary layer ahead of the shock, because both references indicate that its state affects the flow. In the experiment, replacing the trip dots with others of the same type was enough to change the results at high incidence~\cite{koike2016}. Tamaki and Kawai found, in a simulation close to cruise, that without the trip the boundary layer did not become fully turbulent and the shock was predicted too far downstream~\cite{tamaki2024}. In the present simulation, a few instantaneous fields showed that the boundary layer became turbulent only from $x/c \approx 0.25$ at $\eta = 0.50$, and even later at $\eta = 0.60$. It was also too thin (Figure~\ref{fig:wmles_grid_bl}): at $\eta = 0.50$ and $x/c = 0.3$ its thickness was about \SI{0.5}{mm}, whereas the value given by Tamaki and Kawai corresponds to about \SI{1.1}{mm} at the scale of the model~\cite{tamaki2024}. As a result, only about 5 to 10 cells were placed across it.
+% Grid 1 = prod2. Celle: log.snappy e log.checkMesh su Space. Lato a parete: misurato sulle facce (wall_prod2.npz). Zona da 0.4 mm: snappyHexMeshDict (wing_aftupper), imposta da x/c 0.35 entro 12 mm in ogni direzione; nel taglio della griglia comincia a 0.26-0.32 secondo la quota. Trip a 0.10: trip_lines_wing.dat.
+% Urto: massimo gradiente di Cp medio su 20 istanti (4.94-6.84 ms) a 0.62-0.65 (eta 0.50) e 0.64-0.65 (eta 0.60), contro 0.34 e 0.30-0.32 della galleria.
+% Strato limite: bl_eta05_tabella, bl_eta06_R80_tabella, transizione_prod2_eta05 e eta06 (4 istanti a eta 0.50, uno a 0.60). Tamaki p. 2495 (caso A, alpha 2.94), p. 2492 (spessore di circa 2 pollici a x/c 0.3, a scala reale = 1.10 mm; caso non specificato); urto di Tamaki come nella 5.2.3. Koike p. 9 (dischetti sostituiti, prova 4917). Koike non misura lo spessore.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_wmles_grid_bl}
+  \caption{Boundary layer on the upper surface of the wing ahead of the shock, at $\eta = 0.50$. (a) Thickness computed on Grids~1 and 2, and estimates given by the flat-plate formula for a boundary layer turbulent from the leading edge and from $x/c = 0.1$. (b) Number of cells across the computed thickness. The computed values are averaged over 4 instants on Grid~1 and 12 on Grid~2.}
+  \label{fig:wmles_grid_bl}
+\end{figure}
+
+The second grid (Grid~2) has 435.7 million cells, about 180 million more than the first. The changes concern mainly the boundary layer on the wing (Figure~\ref{fig:wmles_grid_zones}b). To make it turbulent well ahead of the shock, the trip was moved forward from $x/c = 0.1$ to 0.05 and its intensity was doubled, as described in the next section. At the same time the grid was refined, and more than half of the new cells have a side of \SI{0.05}{mm}. On the upper surface these cells were extended to $x/c = 0.45$, which covers the measured position of the shock, and on the lower surface they were added around the trip, between $x/c = 0.03$ and 0.20. The cells of \SI{0.1}{mm} were extended to $x/c = 0.75$, and the region of \SI{0.4}{mm} was raised to \SI{27}{mm}. The finest cells were not extended further to limit the size of the grid, since they already make up 43\% of the total. With these changes the boundary layer is turbulent from $x/c \approx 0.2$ at both stations. Behind the trip a short region of separated flow remains, between $x/c \approx 0.13$ and 0.18, and the transition is completed only downstream of it. Between $x/c = 0.2$ and 0.45 the boundary layer contains about 10 to 15 cells instead of 5 to 10 (Figure~\ref{fig:wmles_grid_bl}). The computed thickness is close to the estimate from $x/c = 0.1$, with differences of less than 20\% in the same interval. The number of cells, however, remains below the 25 recommended for WMLES in an earlier study, a value that Tamaki and Kawai almost reach on their finer grid only for $x/c > 0.5$~\cite{tamaki2024}. The shock was slightly further upstream than on Grid~1, at $x/c \approx 0.59$ at both stations, but it was still downstream of both references. Since the trip and the grid were changed together, their effects cannot be separated.
+% Grid 2 = prod3; la run usa la versione divisa in 16 domini (prod3_16, 435 749 101 celle). bande.txt: 0.05 mm sul dorso fino a 0.45, 0.1 mm fino a 0.75 entro 1.5 mm, ventre 0.03-0.20. 187.1/435.7 = 43%.
+% Flusso rovescio a parete: x/c 0.13-0.17 (eta 0.50) e 0.14-0.18 (eta 0.60), transizione_les78. Spessore contro la stima da x/c 0.1: fra +2 e -19% per x/c 0.20-0.45. Tamaki p. 2492 (oltre 25 celle, dalla loro ref. 38; grid 2 quasi, per x/c > 0.5).
+% Urto: Cp medio 3.5-4.6 ms (wall_les78), 0.586 e 0.595. Celle da 0.05 mm: 100.9 dei 180.9 milioni in piu'. Ventre: bande.txt e taglio R46.
+% trip_ampl da 0.04 a 0.08 (ini). Strato limite: bl_les78_eta05_tabella, transizione_les78_eta05 e eta06 (12 istanti, 3.5-4.6 ms). Trip e motivo del limite a 0.45: Francesco, 29 dicembre.
+% TODO: quando c'e' la 5.4, sostituire "in the next section" con il riferimento.
+
+The second grid still had a limit, already present in the first, which concerns the resolution of the shock. The region with cells of \SI{0.4}{mm} above the wing had been enlarged with respect to Grid~1, but it reaches only \SI{27}{mm} from the surface, about 0.2 chords at $\eta = 0.50$, whereas the supersonic region extends for more than one chord (Figure~\ref{fig:wmles_grid_shock}). Above the fine region the size of the cells increases quickly, up to \SI{25.6}{mm}, almost one fifth of the chord. The computed shock is spread over about two cells, so its thickness follows their size. At $\eta = 0.50$ it is about \SI{0.7}{mm} close to the wing, but it reaches \SI{15}{mm}, or 0.11 chords, at half a chord above the leading edge, and almost 0.2 chords at 0.8 chords. Over most of its height, therefore, the shock was poorly resolved.
+% Tagli cut_s2 R36 e R46 (3.6 e 4.6 ms), script claude/script_figure/plot_wmles_grid.py. Spessore = salto di pressione / gradiente massimo lungo linee orizzontali.
+% z/c 0.50: 16.0 e 14.3 mm (0.117 e 0.105 c); z/c 0.80: 27.0 e 25.2 mm (0.199 e 0.185 c). Mediana 1.98 celle.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_wmles_grid_shock}
+  \caption{Resolution of the shock at $\eta = 0.50$. (a, b) Side of the cells on Grids~2 and 3. The orange line is the sonic line of an instantaneous field computed on each grid. (c) Thickness of the shock at different heights, defined as the pressure jump divided by the maximum pressure gradient along a horizontal line, for two instants on each grid. The coordinates are measured from the leading edge of the section.}
+  \label{fig:wmles_grid_shock}
+\end{figure}
+
+The final grid (Grid~3) has 536.9 million cells and was used for all the results presented in the rest of the chapter. The cells near the wall are the same as in Grid~2. The new cells cover the whole supersonic region above the wing, from $x/c = -0.05$ to 0.85: their side is \SI{0.4}{mm} up to 0.6 chords from the surface and \SI{0.8}{mm} up to 1.55 chords. The shape of this region was obtained from the supersonic flow computed on Grid~2 at three stations between $\eta = 0.40$ and 0.60, enlarged by 15\% in height plus 0.05 chords so as to contain the whole shock. It was then applied to the whole wing in proportion to the local chord. On this grid the thickness of the shock is about 1\% of the chord or less over most of its height (Figure~\ref{fig:wmles_grid_shock}). The simulation was started from the flow computed on Grid~2, interpolated onto the new cells.
+% Grid 3 = prod4_V3. bande.txt e make_case_prod4.py (zona supersonica: inviluppo di M > 1 su R36, R41, R46 alle tre sezioni, +15% e +0.05 c in quota, +-0.05 c in corda). Celle: log.snappy su ninja01 e log del solutore.
+% Tagli cut_s2 R130 e R144 (13.0 e 14.4 ms). Interpolazione: out_interp.log.
+% TODO: quando c'e' la 5.5, aggiungere il riferimento alla fine del paragrafo.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Main features of the three grids. The number of cells is given for each side. The distances from the wing and the limits in $x/c$ refer to the upper surface, at $\eta = 0.50$.}
+  \label{tab:wmles_grids}
+  \begin{tabular}{lccc}
+    \hline
+     & Grid~1 & Grid~2 & Grid~3 \\
+    \hline
+    Total number of cells (millions) & 254.8 & 435.7 & 536.9 \\
+    \quad side of \SI{0.05}{mm} & 86.2 & 187.1 & 187.2 \\
+    \quad side of \SI{0.1}{mm} & 71.0 & 119.2 & 119.2 \\
+    \quad side of \SI{0.2}{mm} & 33.2 & 29.7 & 29.7 \\
+    \quad side of \SI{0.4}{mm} & 48.7 & 84.4 & 164.6 \\
+    \quad side of \SI{0.8}{mm} & 13.4 & 13.1 & 30.3 \\
+    \quad side of \SI{1.6}{mm} or more & 2.2 & 2.3 & 5.9 \\
+    \hline
+    Cells of \SI{0.05}{mm} at the wall up to & $x/c = 0.25$ & $x/c = 0.45$ & $x/c = 0.45$ \\
+    Cells of \SI{0.1}{mm} at the wall up to & $x/c = 0.4$ & $x/c = 0.75$ & $x/c = 0.75$ \\
+    Cells of \SI{0.4}{mm} above the wing up to & $0.09\,c$ & $0.20\,c$ & $0.60\,c$ \\
+    Cells of \SI{0.8}{mm} above the wing up to & -- & -- & $1.55\,c$ \\
+    \hline
+    Position of the trip, $x/c$ & 0.10 & 0.05 & 0.05 \\
+    Intensity of the trip, relative to Grid~1 & 1 & 2 & 2 \\
+    \hline
+  \end{tabular}
+\end{table}
+% Celle per livello: log.snappy di prod2 (Space), prod3_16 e prod4_V3 (ninja01). 12 mm e 27 mm / 136.3 mm = 0.09 e 0.20 c.
+
+Table~\ref{tab:wmles_grids} compares the three grids. At least 95\% of their cells are hexahedra, and the maximum non-orthogonality, that is, the angle between the line joining the centres of two cells and the normal to their common face, is about \SI{65}{\degree} on all of them. The three grids do not form a convergence study. Each of them corrects a limit found on the previous one, and between the first and the second the trip was changed as well. The solutions also refer to different times, since the simulation on Grid~2 was only used as the initial part of the final one. The effect of the grid on the results is therefore not quantified. Tamaki and Kawai found that the position of the shock still changes between grids of 2.2 and 9.4 billion cells~\cite{tamaki2024}, so a dependence on the grid has to be expected here as well.
+% checkMesh: esaedri 95.4, 96.2 e 96.8%; non-ortogonalita' massima 64.7, 64.7 e 64.9 gradi; skewness massima 4.27 (4, 8 e 11 facce oltre 4). Tamaki p. 2499 (urto non convergente in griglia).
