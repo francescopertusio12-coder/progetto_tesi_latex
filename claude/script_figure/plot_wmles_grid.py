@@ -7,7 +7,7 @@ fig_wmles_grid_bl.pdf     (a) spessore dello strato limite a monte dell'urto su 
 fig_wmles_grid_shock.pdf  (a, b) lato delle celle di Grid 2 e Grid 3 sul piano y = 0.3186 m, con la linea sonica di un istante
                               (R46 = 4.6 ms, R144 = 14.4 ms); (c) spessore dell'urto alle varie quote, due istanti per griglia
                               (R36, R46; R130, R144).
-fig_wmles_grid_le.pdf     celle di Grid 3 attorno al bordo d'attacco dell'ala, sullo stesso piano (R144): (a) insieme, (b) dettaglio.
+fig_wmles_grid_zoom.pdf   celle di Grid 3 sullo stesso piano (R144), per ingrandimenti: dominio, sezione dell'ala, bordo d'attacco, parete.
                               Contorni veri delle celle del solutore (cut_slices.py taglia le celle poliedriche con il piano).
 fig_wmles_grid_zones.pdf  lato delle celle sopra il dorso di Grid 1 (R80, grid1_cut_s2_R80.npz nella cartella del tar) e Grid 2 (R46) in
                               funzione di x/c e della distanza dalla parete; per ogni lato, altezza fino a cui le celle non lo superano,
@@ -150,7 +150,7 @@ c.xaxis.set_minor_locator(NullLocator())
 c.text(0.098, 1.0, "Grid 2", color=C_2); c.text(0.0036, 1.0, "Grid 3", color=C_3)
 fig.savefig(os.path.join(OUT, "fig_wmles_grid_shock.pdf"), dpi=400); plt.close(fig)
 
-# ------------------------------------------------------------------ figura 3: celle al bordo d'attacco
+# ------------------------------------------------------------------ figura 3: celle per ingrandimenti successivi
 G3 = g["R144"]
 
 
@@ -169,21 +169,27 @@ zz = np.linspace(z_le - 1e-3, z_le + 1e-3, 201); wx = np.array([wall_x(z) for z 
 LE = np.array([wx.min(), zz[wx.argmin()]])           # punto piu' avanzato della sezione sul piano del taglio
 
 
-def draw_cells(ax, x, z, lw):
-    lo, hi = 1e3 * (G3["lo"] - LE), 1e3 * (G3["hi"] - LE)
+def draw_cells(ax, x, z, scale):
+    """celle vere nella finestra; spessore del tratto proporzionale al lato stampato, cosi' le zone fini non diventano una macchia"""
+    lo, hi = scale * (G3["lo"] - LE), scale * (G3["hi"] - LE)
     m = np.where((hi[:, 0] > x[0]) & (lo[:, 0] < x[1]) & (hi[:, 1] > z[0]) & (lo[:, 1] < z[1]))[0]
-    ax.add_collection(PolyCollection([1e3 * (G3["xz"][G3["off"][i]:G3["off"][i + 1]] - LE) for i in m], facecolors="white",
-                                     edgecolors=C_3, lw=lw))
-    ax.set(xlim=x, ylim=z, xlabel=r"$x-x_\mathrm{LE}$ (mm)"); ax.set_aspect("equal"); ax.set_facecolor("#c9c7bd")
+    lw = np.clip(0.16 * (hi[m] - lo[m]).max(1) * 2.36 * 72 / (x[1] - x[0]), 0.02, 0.45)
+    ax.add_collection(PolyCollection([scale * (G3["xz"][G3["off"][i]:G3["off"][i + 1]] - LE) for i in m], facecolors="white",
+                                     edgecolors=C_3, linewidths=lw, rasterized=len(m) > 8000))
+    ax.set(xlim=x, ylim=z, xlabel=r"$x-x_\mathrm{LE}$ (%s)" % ("m" if scale == 1 else "mm")); ax.set_aspect("equal"); ax.set_facecolor("#c9c7bd")
 
 
-fig, (a, b) = plt.subplots(1, 2, figsize=(5.48, 2.75))
-fig.subplots_adjust(left=0.085, right=0.985, bottom=0.16, top=0.91, wspace=0.24)
-draw_cells(a, (-4, 8), (-5, 7), 0.2); draw_cells(b, (-0.8, 1.0), (-0.9, 0.9), 0.4)
-a.add_patch(plt.Rectangle((-0.8, -0.9), 1.8, 1.8, fill=False, ec=C_S, lw=1.1))
-a.set_title("(a) Leading edge", loc="left"); b.set_title("(b) Detail", loc="left"); a.set_ylabel(r"$z-z_\mathrm{LE}$ (mm)")
-b.set_xticks([-0.5, 0, 0.5, 1]); b.set_yticks([-0.5, 0, 0.5])
-fig.savefig(os.path.join(OUT, "fig_wmles_grid_le.pdf")); plt.close(fig)
+d0, d1 = G3["lo"].min(0) - LE, G3["hi"].max(0) - LE; asp = (d1[1] - d0[1]) / (d1[0] - d0[0])     # il primo riquadro e' il dominio
+WIN = [((d0[0], d1[0]), (d0[1] + d1[1]) / 2, 1), ((-0.24, 0.38), 0.045, 1), ((-4, 8), 1.0, 1e3), ((-0.8, 1.0), 0.0, 1e3)]
+fig, ax = plt.subplots(2, 2, figsize=(5.48, 4.95)); ax = ax.ravel()
+fig.subplots_adjust(left=0.095, right=0.985, bottom=0.085, top=0.955, wspace=0.24, hspace=0.30)
+for n, ((x, zc, s), tt) in enumerate(zip(WIN, ("(a) Whole domain", "(b) Wing section", "(c) Leading edge", "(d) Detail"))):
+    h = (x[1] - x[0]) * asp; draw_cells(ax[n], x, (zc - h / 2, zc + h / 2), s); ax[n].set_title(tt, loc="left")
+    if n:                                                                              # zona ingrandita, sul riquadro precedente
+        k = WIN[n - 1][2] / s; ax[n - 1].add_patch(plt.Rectangle((k * x[0], k * (zc - h / 2)), k * (x[1] - x[0]), k * h, fill=False, ec=C_S, lw=1.1, zorder=5))
+ax[0].set_ylabel(r"$z-z_\mathrm{LE}$ (m)"); ax[2].set_ylabel(r"$z-z_\mathrm{LE}$ (mm)")
+ax[0].set_xticks([-5, 0, 5, 10]); ax[0].set_yticks([-5, 0, 5]); ax[3].set_xticks([-0.5, 0, 0.5, 1]); ax[3].set_yticks([-0.5, 0, 0.5])
+fig.savefig(os.path.join(OUT, "fig_wmles_grid_zoom.pdf"), dpi=600); plt.close(fig)
 
 # ------------------------------------------------------------------ figura 4: zone di celle sopra il dorso, Grid 1 e Grid 2
 WALL = np.load(io.BytesIO(raw("les78/wall_les78.npz"))); up = W[WALL["p1_up"].astype(bool)]
